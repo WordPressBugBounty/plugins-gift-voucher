@@ -3,7 +3,7 @@ Contributors: codemenschen
 Tags: gift cards, gift vouchers, gift certificates, woocommerce gift card, voucher
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.9.8
+Stable tag: 4.9.9
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,10 @@ If you have ideas for the plugin, please [write to us](https://wp-sofa.chat/ "Co
 8. Settings, with one click to set up the pages and sample content.
 
 == Changelog ==
+
+= Version 4.9.9 - Released: December 3, 2026 =
+* Fix: The "Voucher Expiry Value" of a gift card was filled in with 60 days, which replaced the number of days from Settings as soon as the gift card was saved. The field now starts empty, and an empty field uses the value from Settings. The sample gift cards follow Settings too.
+* Note: Gift cards you have already saved keep their own value. If yours say 60 and you want the value from Settings, empty the field and click Update.
 
 = Version 4.9.8 - Released: November 27, 2026 =
 * Tweak: The Gift Card form loads the Poppins font from the plugin instead of Google Fonts, so buyers' browsers no longer contact Google. The cards look the same.

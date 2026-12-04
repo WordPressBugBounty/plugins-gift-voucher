@@ -221,7 +221,7 @@ function wpgv_create_demo_content()
 
         update_post_meta($id, 'wpgv_customize_template_template-style', $style);
         update_post_meta($id, 'wpgv_customize_template_status', 'Active');
-        update_post_meta($id, 'wpgv_customize_template_voucher_expiry_value', 60);
+        // No expiry value of its own: the card follows Settings (fix 19).
 
         if (!empty($categories['card'])) {
             wp_set_object_terms($id, array((int) $categories['card']), WPGV_CATEGORY_TAXONOMY);

@@ -566,14 +566,14 @@ class Template_Voucher
                     break;
 
                   case 'date_expiry':
+                    // Fix 19: no pre-filled 60. An empty value means "use Settings"; a saved one overrides it.
                     $input = sprintf(
-                      '<input %s id="%s" name="%s" type="%s" value="%s" min="1">',
-                      sanitize_text_field(esc_attr($field['type'])) !== esc_html('color') ? esc_html('class="regular-text"') : '',
-                      sanitize_text_field(esc_attr($field['id'])),
-                      sanitize_text_field(esc_attr($field['id'])),
-                      sanitize_text_field(esc_attr($field['type'])) == sanitize_text_field(esc_html('date_expiry')) ? sanitize_text_field(esc_html('number')) : '',
-                      sanitize_text_field(esc_attr($db_value)) == Null ? sanitize_text_field(esc_html('60')) : sanitize_text_field(esc_attr($db_value))
+                      '<input class="regular-text" id="%1$s" name="%1$s" type="number" value="%2$s" placeholder="%3$s" min="1">',
+                      esc_attr($field['id']),
+                      esc_attr($db_value),
+                      esc_attr($this->default_expiry_days())
                     );
+                    $input .= '<p class="description">' . esc_html__('Number of days. Leave empty to use the Voucher Expiry Value from Settings.', 'gift-voucher') . '</p>';
                     break;
                 }
                 $output .= $this->row_format($label, $input);
@@ -613,6 +613,7 @@ class Template_Voucher
                   'type'   => array(),
                   'value'   => array(),
                   'min'   => array(),
+                  'placeholder' => array(),
                 ),
                 'img' => array(
                   'title'   => array(),
@@ -638,6 +639,18 @@ class Template_Voucher
 
               );
               echo '<table class="form-table wpgv-template-box"><tbody>' . wp_kses($output, $arr) . '</tbody></table>';
+            }
+            /**
+             * The number of days set in Settings, shown as the hint of an empty expiry field.
+             *
+             * @return string Empty when Settings use a fixed date.
+             */
+            private function default_expiry_days()
+            {
+              global $wpdb;
+              $settings = $wpdb->get_row("SELECT voucher_expiry_type, voucher_expiry FROM {$wpdb->prefix}giftvouchers_setting WHERE id = 1"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+              return $settings && $settings->voucher_expiry_type === 'days' ? (string) $settings->voucher_expiry : '';
             }
             /**
              * The Template Style chooser: designs grouped by orientation.

@@ -2,6 +2,10 @@
 
 Full release history of Gift Cards (Gift Vouchers and Packages). The plugin page on WordPress.org shows only recent versions.
 
+= Version 4.9.9 - Released: December 3, 2026 =
+* Fix: The "Voucher Expiry Value" of a gift card was filled in with 60 days, which replaced the number of days from Settings as soon as the gift card was saved. The field now starts empty, and an empty field uses the value from Settings. The sample gift cards follow Settings too.
+* Note: Gift cards you have already saved keep their own value. If yours say 60 and you want the value from Settings, empty the field and click Update.
+
 = Version 4.9.8 - Released: November 27, 2026 =
 * Tweak: The Gift Card form loads the Poppins font from the plugin instead of Google Fonts, so buyers' browsers no longer contact Google. The cards look the same.
 * Tweak: The forms no longer load PayPal's JavaScript SDK, which the plugin never used. In test mode it showed an error in the browser console. PayPal payments work as before.
