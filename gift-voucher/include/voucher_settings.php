@@ -1153,7 +1153,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($emailsubject)), 'email_subject', array('media_buttons' => false, 'textarea_rows' => 5)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1163,7 +1163,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($emailbody)), 'email_body', array('wpautop' => false, 'media_buttons' => false)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1173,7 +1173,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($emailbodyperinvoice)), 'email_body_per_invoice', array('wpautop' => false, 'media_buttons' => false)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1183,7 +1183,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($recipientemailsubject)), 'recipient_email_subject', array('media_buttons' => false, 'textarea_rows' => 5)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1193,7 +1193,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($recipientemailbody)), 'recipient_email_body', array('wpautop' => false, 'media_buttons' => false)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1203,7 +1203,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor(($adminemailsubject), 'admin_email_subject', array('media_buttons' => false, 'textarea_rows' => 5)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 								<tr>
@@ -1213,7 +1213,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</th>
 									<td>
 										<?php wp_editor((stripslashes($adminemailbody)), 'admin_email_body', array('wpautop' => false, 'media_buttons' => false)); ?>
-										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
+										<p class="description">{company_name} {website_url} {sender_email} {sender_name} {order_number} {order_type} {amount} {payable_amount} {customer_name} {recipient_name} {customer_email} {customer_address} {customer_postcode} {coupon_code} {pdf_link} {payment_method} {payment_status} {receipt_link}</p>
 									</td>
 								</tr>
 							</tbody>

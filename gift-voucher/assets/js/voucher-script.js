@@ -147,6 +147,8 @@ jQuery(document).ready(function ($) {
                 pay = parseFloat(data.pay).toFixed(2),
                 total = (parseFloat(pay) + parseFloat($website_commission_price.data('price'))).toFixed(2);
             // A fixed price may sit outside the customer range, so drop min/max.
+            // Remember the price paid first: the input handler below reads it.
+            $voucherAmount.data('wpgv-pay', pay);
             $voucherAmount.removeAttr('min').removeAttr('max').prop('readonly', true)
                 .addClass('wpgv-locked').val(price).trigger('input');
             $voucherAmount.removeClass('error').siblings('label.error').remove();
@@ -159,6 +161,7 @@ jQuery(document).ready(function ($) {
                 : $fixedNote.data('fixed')).show();
             $minNote.hide();
         } else {
+            $voucherAmount.removeData('wpgv-pay');
             $voucherAmount.attr('min', amountLimits.min).attr('max', amountLimits.max)
                 .prop('readonly', false).removeClass('wpgv-locked');
             // Coming from a priced template, do not leave its price as if typed.
@@ -171,12 +174,20 @@ jQuery(document).ready(function ($) {
     }
 
     $('#voucherAmount').on('input blur', function () {
+        // The voucher card always shows the value. The price is the value, except
+        // on a locked template with a Special Price: a locked field can still be
+        // focused, and its blur used to put the full value back into the total.
         var dInput = this.value,
-            totalprice = parseFloat(dInput) + parseFloat($website_commission_price.data('price'));
+            locked = $(this).prop('readonly') && $(this).data('wpgv-pay') !== undefined,
+            charge = locked ? $(this).data('wpgv-pay') : dInput,
+            totalprice = parseFloat(charge) + parseFloat($website_commission_price.data('price'));
+        if (locked) {
+            totalprice = totalprice.toFixed(2);
+        }
         $(".voucherValueCard").val(dInput);
         $(".voucherAmountInfo span").html(dInput);
         $wpgv_total_price.val(totalprice);
-        $itempricespan.html(dInput);
+        $itempricespan.html(charge);
         $totalpricespan.html(totalprice);
         $voucherPaymentButtonSpan.html(totalprice);
     });

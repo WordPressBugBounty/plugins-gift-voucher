@@ -6,7 +6,7 @@
  * Plugin URI: https://wp-giftcard.com/
  * Author: Codemenschen GmbH
  * Author URI: https://www.codemenschen.at/
- * Version: 4.9.9
+ * Version: 4.9.10
  * Text Domain: gift-voucher
  * Domain Path: /languages
  * License: GNU General Public License v2.0 or later
@@ -22,7 +22,7 @@
 
 if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 
-define('WPGIFT_VERSION', '4.9.9');
+define('WPGIFT_VERSION', '4.9.10');
 define('WPGIFT__MINIMUM_WP_VERSION', '5.3');
 define('WPGIFT__PLUGIN_DIR', untrailingslashit(plugin_dir_path(__FILE__)));
 define('WPGIFT__PLUGIN_URL', untrailingslashit(plugins_url(basename(plugin_dir_path(__FILE__)), basename(__FILE__))));
@@ -1909,6 +1909,29 @@ function wpgv_em($word)
   return trim($word);
 }
 
+/**
+ * What the buyer pays for an order, for the {payable_amount} mail placeholder.
+ *
+ * {amount} is the voucher's face value. This is the total charged, saved when
+ * the order is created: Special Price instead of the price, plus shipping and
+ * extra charges, with the currency. An order without that record falls back to
+ * its face value, so the placeholder is never left empty.
+ *
+ * @param object $voucher A giftvouchers_list row.
+ * @return string
+ */
+function wpgv_voucher_payable_amount($voucher)
+{
+  if (empty($voucher) || !is_object($voucher)) {
+    return '';
+  }
+  $payable = !empty($voucher->id) ? get_post_meta((int) $voucher->id, 'wpgv_total_payable_amount', true) : '';
+  if (is_string($payable) && $payable !== '') {
+    return $payable;
+  }
+  return (isset($voucher->amount) && $voucher->amount !== '') ? wpgv_price_format($voucher->amount) : '';
+}
+
 function wpgv_mailvarstr_multiple($string, $setting_options, $voucher_options_results, $voucherpdf_link)
 {
 
@@ -1918,6 +1941,7 @@ function wpgv_mailvarstr_multiple($string, $setting_options, $voucher_options_re
   $to_name = null;
   $email = null;
   $amount = null;
+  $payable_amount = '';
 
   // Normalize input: ensure we can iterate and access an example item safely.
   if (empty($voucher_options_results)) {
@@ -1935,6 +1959,8 @@ function wpgv_mailvarstr_multiple($string, $setting_options, $voucher_options_re
       $email = isset($get_value->shipping_email) ? $get_value->shipping_email : '';
     }
     $amount = isset($get_value->amount) ? $get_value->amount : '';
+    // Same record as {amount}, so the two placeholders describe one voucher.
+    $payable_amount = wpgv_voucher_payable_amount($get_value);
   }
 
   // Use the first record as a representative for order-level fields if necessary.
@@ -1948,6 +1974,7 @@ function wpgv_mailvarstr_multiple($string, $setting_options, $voucher_options_re
     '{sender_name}'       => isset($setting_options->sender_name) ? stripslashes($setting_options->sender_name) : '',
     '{order_number}'      => isset($first->id) ? $first->id : '',
     '{amount}'            => $amount,
+    '{payable_amount}'    => $payable_amount,
     '{customer_name}'     => stripslashes($from_name),
     '{recipient_name}'    => stripslashes($to_name),
     '{customer_email}'    => $email,
@@ -1982,6 +2009,7 @@ function wpgv_mailvarstr($string, $setting_options, $voucher_options)
     '{sender_name}'       => $setting_options->sender_name,
     '{order_number}'      => $voucher_options->id,
     '{amount}'            => $voucher_options->amount,
+    '{payable_amount}'    => wpgv_voucher_payable_amount($voucher_options),
     '{customer_name}'     => $voucher_options->from_name,
     '{recipient_name}'    => $voucher_options->to_name,
     '{customer_email}'    => ($voucher_options->email) ? $voucher_options->email : $voucher_options->shipping_email,

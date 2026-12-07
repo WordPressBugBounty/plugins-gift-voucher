@@ -3,7 +3,7 @@ Contributors: codemenschen
 Tags: gift cards, gift vouchers, gift certificates, woocommerce gift card, voucher
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.9.9
+Stable tag: 4.9.10
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,10 @@ If you have ideas for the plugin, please [write to us](https://wp-sofa.chat/ "Co
 8. Settings, with one click to set up the pages and sample content.
 
 == Changelog ==
+
+= Version 4.9.10 - Released: December 7, 2026 =
+* Fix: On the Gift Voucher form, a template with a Special Price showed the full price in the order overview and on the payment button after the locked Voucher Value field was clicked or tabbed through. The overview and the button now always show the Special Price, which is the amount charged.
+* Feature: New email placeholder {payable_amount} - the amount the buyer pays for the order, with the currency (Special Price instead of the price, plus shipping and extra charges). {amount} stays the voucher's face value.
 
 = Version 4.9.9 - Released: December 3, 2026 =
 * Fix: The "Voucher Expiry Value" of a gift card was filled in with 60 days, which replaced the number of days from Settings as soon as the gift card was saved. The field now starts empty, and an empty field uses the value from Settings. The sample gift cards follow Settings too.
