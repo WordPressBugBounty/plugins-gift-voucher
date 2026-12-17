@@ -3,7 +3,7 @@ Contributors: codemenschen
 Tags: gift cards, gift vouchers, gift certificates, woocommerce gift card, voucher
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.9.10
+Stable tag: 4.9.11
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,9 @@ If you have ideas for the plugin, please [write to us](https://wp-sofa.chat/ "Co
 8. Settings, with one click to set up the pages and sample content.
 
 == Changelog ==
+
+= Version 4.9.11 - Released: December 17, 2026 =
+* Fix: Activating the plugin could stop the site with the error "Call to undefined function Safe\class_alias()" when another active plugin contains its own copy of the same PHP library (Safe). The plugin now loads its own copy in that case.
 
 = Version 4.9.10 - Released: December 7, 2026 =
 * Fix: On the Gift Voucher form, a template with a Special Price showed the full price in the order overview and on the payment button after the locked Voucher Value field was clicked or tabbed through. The overview and the button now always show the Special Price, which is the amount charged.

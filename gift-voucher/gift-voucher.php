@@ -6,7 +6,7 @@
  * Plugin URI: https://wp-giftcard.com/
  * Author: Codemenschen GmbH
  * Author URI: https://www.codemenschen.at/
- * Version: 4.9.10
+ * Version: 4.9.11
  * Text Domain: gift-voucher
  * Domain Path: /languages
  * License: GNU General Public License v2.0 or later
@@ -22,7 +22,7 @@
 
 if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 
-define('WPGIFT_VERSION', '4.9.10');
+define('WPGIFT_VERSION', '4.9.11');
 define('WPGIFT__MINIMUM_WP_VERSION', '5.3');
 define('WPGIFT__PLUGIN_DIR', untrailingslashit(plugin_dir_path(__FILE__)));
 define('WPGIFT__PLUGIN_URL', untrailingslashit(plugins_url(basename(plugin_dir_path(__FILE__)), basename(__FILE__))));
@@ -923,10 +923,44 @@ function wpgv_sync_stripe_webhook_secret_option()
   );
 }
 
+/**
+ * Let Composer load our copy of the Safe library when another plugin only claims to have loaded it.
+ *
+ * Composer remembers loaded "files" in a global shared by every plugin, keyed by package and path.
+ * A plugin that ships Safe under its own namespace marks the same keys without defining the
+ * Safe\ functions. Composer then skips our files and dompdf's CSS parser stops the site with
+ * "Call to undefined function Safe\class_alias()". Must run before vendor/autoload.php.
+ *
+ * A file is released only when none of its functions exist: loading it next to a real copy of
+ * Safe would redeclare them. Only the files the CSS parser uses are listed.
+ */
+function wpgv_release_missing_safe_files() {
+  $files = array(
+    'generated/classobj.php' => array('class_alias'),
+    'generated/iconv.php'    => array('iconv_get_encoding', 'iconv_set_encoding', 'iconv'),
+    'generated/pcre.php'     => array('preg_match_all', 'preg_match', 'preg_split'),
+    'lib/special_cases.php'  => array('json_decode', 'apc_fetch', 'apcu_fetch', 'preg_replace', 'readdir', 'openssl_encrypt', 'socket_write'),
+  );
+
+  foreach ($files as $file => $functions) {
+    $key = md5('thecodingmachine/safe:' . $file);
+    if (empty($GLOBALS['__composer_autoload_files'][$key])) {
+      continue;
+    }
+    foreach ($functions as $function) {
+      if (function_exists('Safe\\' . $function)) {
+        continue 2;
+      }
+    }
+    unset($GLOBALS['__composer_autoload_files'][$key]);
+  }
+}
+
 // Load translations and plugin files on init to avoid early translation notice (WP 6.7+)
 add_action('init', function() {
   load_plugin_textdomain('gift-voucher', false, dirname(plugin_basename(__FILE__)) . '/languages');
 
+  wpgv_release_missing_safe_files();
   require_once(WPGIFT__PLUGIN_DIR . '/vendor/autoload.php');
   require_once(WPGIFT__PLUGIN_DIR . '/vendor/sofort/payment/sofortLibSofortueberweisung.inc.php');
   require_once(WPGIFT__PLUGIN_DIR . '/admin.php');

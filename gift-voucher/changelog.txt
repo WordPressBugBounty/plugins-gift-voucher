@@ -2,6 +2,9 @@
 
 Full release history of Gift Cards (Gift Vouchers and Packages). The plugin page on WordPress.org shows only recent versions.
 
+= Version 4.9.11 - Released: December 17, 2026 =
+* Fix: Activating the plugin could stop the site with the error "Call to undefined function Safe\class_alias()" when another active plugin contains its own copy of the same PHP library (Safe). The plugin now loads its own copy in that case.
+
 = Version 4.9.10 - Released: December 7, 2026 =
 * Fix: On the Gift Voucher form, a template with a Special Price showed the full price in the order overview and on the payment button after the locked Voucher Value field was clicked or tabbed through. The overview and the button now always show the Special Price, which is the amount charged.
 * Feature: New email placeholder {payable_amount} - the amount the buyer pays for the order, with the currency (Special Price instead of the price, plus shipping and extra charges). {amount} stays the voucher's face value.
