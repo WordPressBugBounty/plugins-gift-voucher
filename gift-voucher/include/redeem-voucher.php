@@ -29,6 +29,11 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
                 add_filter('woocommerce_order_status_completed', array($this, 'woocommerce_order_status_completed'), 10, 2);
                 add_filter('woocommerce_order_status_cancelled', array($this, 'woocommerce_order_status_cancelled'), 10, 2);
                 add_filter('woocommerce_order_status_refunded', array($this, 'woocommerce_order_status_refunded'), 10, 2);
+                add_action('woocommerce_order_status_failed', array($this, 'woocommerce_order_status_failed'), 10, 2);
+                // Hold the voucher balance when the order is placed, before any payment.
+                add_action('woocommerce_checkout_order_processed', array($this, 'woocommerce_checkout_order_processed'), 10, 3);
+                add_action('woocommerce_store_api_checkout_order_processed', array($this, 'woocommerce_store_api_checkout_order_processed'), 10, 1);
+                add_action('woocommerce_before_pay_action', array($this, 'woocommerce_before_pay_action'), 10, 1);
                 add_filter('woocommerce_get_order_item_totals', array($this, 'woocommerce_get_order_item_totals'), 10, 3);
                 add_action('woocommerce_checkout_create_order', array($this, 'woocommerce_checkout_create_order'), 10, 2);
                 add_action('woocommerce_store_api_checkout_order_created', array($this, 'woocommerce_store_api_checkout_order_created'), 10, 1);
@@ -455,29 +460,127 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
             $this->credit_gift_voucher($order_id, $order, "order_id: $order_id refunded");
         }
 
+        /**
+         * A failed payment gives the held balance back. Paying the order again from its Pay
+         * page holds it again (woocommerce_before_pay_action).
+         */
+        function woocommerce_order_status_failed($order_id, $order)
+        {
+            $this->credit_gift_voucher($order_id, $order, "order_id: $order_id failed");
+        }
+
+        /**
+         * Classic checkout: hold the voucher balance once the order exists and before the
+         * gateway is called. Throwing stops the payment and shows the message to the buyer.
+         */
+        function woocommerce_checkout_order_processed($order_id, $posted_data, $order)
+        {
+            $order = $order instanceof WC_Order ? $order : wc_get_order($order_id);
+            $error = $order ? $this->debit_gift_voucher($order->get_id(), $order, 'order_id: ' . $order->get_id() . ' placed') : '';
+            if ($error !== '') {
+                throw new Exception(esc_html($error));
+            }
+        }
+
+        /**
+         * Blocks checkout and the Blocks Pay page: same hold as the classic checkout.
+         */
+        function woocommerce_store_api_checkout_order_processed($order)
+        {
+            if (!$order instanceof WC_Order) {
+                return;
+            }
+            $error = $this->debit_gift_voucher($order->get_id(), $order, 'order_id: ' . $order->get_id() . ' placed');
+            if ($error === '') {
+                return;
+            }
+            if (class_exists('\Automattic\WooCommerce\StoreApi\Exceptions\RouteException')) {
+                throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('wpgv_voucher_balance', esc_html($error), 400);
+            }
+            throw new Exception(esc_html($error));
+        }
+
+        /**
+         * Classic Pay page of an existing order. An error notice makes WooCommerce skip the payment.
+         */
+        function woocommerce_before_pay_action($order)
+        {
+            if (!$order instanceof WC_Order) {
+                return;
+            }
+            $error = $this->debit_gift_voucher($order->get_id(), $order, 'order_id: ' . $order->get_id() . ' pay page');
+            if ($error !== '') {
+                wc_add_notice(esc_html($error), 'error');
+            }
+        }
+
+        /**
+         * Take each voucher line's amount off its voucher, once per line.
+         *
+         * Runs when the order is placed (the hold) and again when it is paid; a line that is
+         * already debited is skipped, so the second run changes nothing. The balance check and
+         * the debit run under a per-voucher database lock, so two checkouts cannot both spend
+         * the same balance.
+         *
+         * @return string Empty when every line is debited, else a message for the buyer. A line
+         *                that cannot be debited is left as it is and noted on the order.
+         */
         function debit_gift_voucher($order_id, $order, $note)
         {
+            global $wpdb;
+
+            $error = '';
             foreach ($order->get_items('wpgv_gift_voucher') as $order_item_id => $line) {
                 // A voucher applied after the cart was already covered carries 0.
                 // debit() refuses a zero amount with wp_die(), which broke checkout.
-                if ((float) $line->get_amount() <= 0) {
+                $amount = (float) $line->get_amount();
+                if ($amount <= 0 || $line->meta_exists('_wpgv_gift_voucher_debited')) {
                     continue;
                 }
 
                 $gift_voucher = new WPGV_Gift_Voucher($line->get_card_number());
-
-                if ($gift_voucher->get_id()) {
-                    if (!$line->meta_exists('_wpgv_gift_voucher_debited')) {
-                        $gift_voucher->debit(($line->get_amount() * -1), "$note, order_item_id: $order_item_id");
-
-                        $line->add_meta_data('_wpgv_gift_voucher_debited', true);
-                        $line->save();
-                        if (WC()->session) {
-                            WC()->session->set('wpgv-gift-voucher-data', null);
-                        }
-                    }
+                if (!$gift_voucher->get_id()) {
+                    continue;
                 }
+
+                $lock = 'wpgv_voucher_' . (int) $gift_voucher->get_id();
+                $locked = (int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $lock)) === 1;
+
+                $balance = round((float) $gift_voucher->get_balance(), wc_get_price_decimals());
+                $usable = $gift_voucher->get_active() !== 'used' && $balance >= round($amount, wc_get_price_decimals());
+
+                if ($locked && $usable) {
+                    $gift_voucher->debit($amount * -1, "$note, order_item_id: $order_item_id");
+                    $line->add_meta_data('_wpgv_gift_voucher_debited', true);
+                    $line->save();
+                }
+
+                if ($locked) {
+                    $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+                }
+
+                if ($locked && $usable) {
+                    if (WC()->session) {
+                        WC()->session->set('wpgv-gift-voucher-data', null);
+                    }
+                    continue;
+                }
+
+                $error = sprintf(
+                    /* translators: %s: gift voucher code */
+                    __('The gift voucher %s does not have enough balance left for this order. Please remove it and try again.', 'gift-voucher'),
+                    $line->get_card_number()
+                );
+                $order->add_order_note(sprintf(
+                    /* translators: 1: gift voucher code, 2: amount on the order, 3: balance left */
+                    __('Gift voucher %1$s was not debited: the order uses %2$s, the voucher has %3$s left.', 'gift-voucher'),
+                    $line->get_card_number(),
+                    wc_format_decimal($amount, wc_get_price_decimals()),
+                    wc_format_decimal($balance, wc_get_price_decimals())
+                ));
             }
+
+            return $error;
         }
 
         function credit_gift_voucher($order_id, $order, $note)

@@ -3,7 +3,7 @@ Contributors: codemenschen
 Tags: gift cards, gift vouchers, gift certificates, woocommerce gift card, voucher
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.9.11
+Stable tag: 4.9.12
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,10 @@ If you have ideas for the plugin, please [write to us](https://wp-sofa.chat/ "Co
 8. Settings, with one click to set up the pages and sample content.
 
 == Changelog ==
+
+= Version 4.9.12 - Released: December 19, 2026 =
+* Security: A gift voucher used in a WooCommerce order is now reserved when the order is placed, not when it is paid. Before, one voucher balance could be used on several unpaid orders (for example with bank transfer) and every one of them kept the discount. Cancelled, failed and refunded orders give the balance back. Thanks to Gunawan Firmansyah for the responsible report.
+* Fix: Marking an order as paid when its gift voucher no longer has enough balance no longer stops with an error page. The order gets a note saying the voucher was not debited.
 
 = Version 4.9.11 - Released: December 17, 2026 =
 * Fix: Activating the plugin could stop the site with the error "Call to undefined function Safe\class_alias()" when another active plugin contains its own copy of the same PHP library (Safe). The plugin now loads its own copy in that case.
