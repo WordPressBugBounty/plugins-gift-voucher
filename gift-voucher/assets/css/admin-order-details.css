@@ -1,0 +1,172 @@
+/* The order details page: the look and the class names of the details page in Gift Cards Pro 5.7.1. */
+.wpgv-vd { color: var(--wpgv-text); }
+.wpgv-vd__back { margin: 8px 0 4px; }
+.wpgv-vd__back a { text-decoration: none; }
+.wpgv-vd > .notice { margin: 0 0 16px; }
+.wpgv-vd .button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 40px; padding: 0 16px; border-color: #c9d6fb; border-radius: 8px; background: #fff; color: var(--wpgv-accent); font-weight: 500; }
+.wpgv-vd .button:is(:hover, :focus) { border-color: var(--wpgv-accent); background: var(--wpgv-tint); color: var(--wpgv-accent); }
+.wpgv-vd .button:disabled { opacity: .5; cursor: default; }
+.wpgv-vd :is(input[type="text"], input[type="number"], textarea) { margin: 0; border-color: #c3c4c7; border-radius: 8px; color: var(--wpgv-text); }
+.wpgv-vd :is(input[type="text"], input[type="number"], textarea):focus { border-color: var(--wpgv-accent); box-shadow: 0 0 0 1px var(--wpgv-accent); }
+
+/* Head: number, code, status and actions */
+.wpgv-vd__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.wpgv-vd__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-width: 0; }
+.wpgv-vd .wpgv-vd__title { margin: 0; padding: 0; color: var(--wpgv-text); font-size: 22px; font-weight: 600; line-height: 1.3; }
+.wpgv-vd__codebox { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.wpgv-vd__code { box-sizing: border-box; min-height: 30px; margin: 0; padding: 0 8px; border: 1px solid var(--wpgv-border); border-radius: 6px; background: #fff; font-size: 18px; line-height: 28px; letter-spacing: .04em; overflow-wrap: anywhere; }
+.wpgv-vd__codebox .wpgv-vd__copy { width: 30px; height: 30px; }
+.wpgv-vd__badges { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.wpgv-badge { display: inline-flex; align-items: center; box-sizing: border-box; height: 30px; padding: 0 10px; border: 1px solid var(--wpgv-border); border-radius: 6px; background: #f0f0f1; color: var(--wpgv-muted); font-size: 12px; font-weight: 600; line-height: 1; }
+.wpgv-badge--success { border-color: #b8e6bf; background: #edfaef; color: #00632b; }
+.wpgv-badge--warning { border-color: #f0d68a; background: #fcf9e8; color: #7a4a00; }
+.wpgv-badge--info { border-color: #c9d6fb; background: var(--wpgv-tint); color: var(--wpgv-text); }
+.wpgv-vd__head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wpgv-vd .wpgv-vd__icon-btn { width: 40px; padding: 0; }
+.wpgv-vd .wpgv-vd__icon-btn .dashicons { width: 18px; height: 18px; margin: 0; font-size: 18px; line-height: 1; vertical-align: 0; }
+.wpgv-vd .wpgv-vd__delete { border-color: #d9a3a5; color: var(--wpgv-danger); }
+.wpgv-vd .wpgv-vd__delete:is(:hover, :focus) { border-color: var(--wpgv-danger); background: #fcf0f1; color: var(--wpgv-danger); }
+
+/* One line of facts */
+.wpgv-vd__summary { display: flex; flex-wrap: wrap; margin: 0 0 20px; border: 1px solid var(--wpgv-border); border-radius: 12px; background: #fff; }
+.wpgv-vd__summary > div { min-width: 0; padding: 12px 18px; }
+.wpgv-vd__summary > div + div { border-left: 1px solid var(--wpgv-line); }
+.wpgv-vd__summary dt { margin: 0 0 2px; color: var(--wpgv-muted); font-size: 12px; font-weight: 400; }
+.wpgv-vd__summary dd { margin: 0; font-size: 14px; font-weight: 600; }
+.wpgv-vd__summary-balance dd { color: #00632b; font-size: 16px; }
+.wpgv-vd__refrow { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.wpgv-vd__ref { max-width: 180px; overflow: hidden; color: var(--wpgv-muted); font-size: 12px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Panels */
+.wpgv-vd__grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.wpgv-vd__main, .wpgv-vd__side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.wpgv-vd__panel { box-sizing: border-box; min-width: 0; padding: 16px 18px; border: 1px solid var(--wpgv-border); border-radius: 12px; background: #fff; }
+.wpgv-vd__panel h2 { margin: 0 0 12px; color: var(--wpgv-text); font-size: 15px; }
+.wpgv-vd__panel h3 { margin: 18px 0 6px; color: var(--wpgv-text); font-size: 13px; }
+.wpgv-vd__panel p { margin: 0; }
+.wpgv-vd .description { color: var(--wpgv-muted); font-size: 12px; }
+.wpgv-vd__chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1px solid var(--wpgv-line); border-radius: 999px; background: #f5f7fc; color: var(--wpgv-muted); font-size: 12px; line-height: 20px; }
+.wpgv-vd__chip .dashicons { width: 14px; height: 14px; font-size: 14px; }
+.wpgv-vd__chip strong { color: var(--wpgv-text); font-weight: 600; }
+.wpgv-vd .wpgv-vd__error { margin-top: 8px; color: var(--wpgv-danger); }
+
+/* Buyer and recipient */
+.wpgv-vd__panel .wpgv-vd__facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.wpgv-vd__people-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.wpgv-vd__person { margin: 0; }
+.wpgv-vd__person dt { margin: 0 0 2px; color: var(--wpgv-muted); font-size: 12px; font-weight: 400; }
+.wpgv-vd__person dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.wpgv-vd__person .wpgv-vd__person-name { font-weight: 600; }
+.wpgv-vd__person--wide { grid-column: 1 / -1; }
+.wpgv-vd__address { line-height: 1.6; }
+
+/* Card */
+.wpgv-vd__card-body { display: flex; gap: 14px; align-items: flex-start; }
+.wpgv-vd__card-preview { position: relative; display: block; flex: 0 0 96px; overflow: hidden; border: 1px solid var(--wpgv-line); border-radius: 8px; }
+.wpgv-vd__card-preview img { display: block; width: 100%; height: auto; }
+.wpgv-vd__card-preview:focus-visible { outline: 2px solid var(--wpgv-accent); outline-offset: 2px; box-shadow: none; }
+.wpgv-vd__card-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(30, 47, 87, .72); color: #fff; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity .15s; }
+.wpgv-vd__card-preview:is(:hover, :focus-visible) .wpgv-vd__card-overlay { opacity: 1; }
+.wpgv-vd__card-facts { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.wpgv-vd__card-facts a { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; text-decoration: none; }
+.wpgv-vd__card-facts .dashicons { width: 14px; height: 14px; font-size: 14px; }
+
+/* PDF and emails. The icon and the second line are drawn here because admin-script.js replaces
+   the text of the Regenerate PDF button while it works. */
+.wpgv-vd__acts { display: flex; flex-direction: column; gap: 8px; }
+.wpgv-vd .wpgv-vd__act { display: grid; grid-template-columns: 18px minmax(0, 1fr); justify-content: start; gap: 0 10px; width: 100%; min-height: 48px; height: auto; padding: 6px 12px; color: var(--wpgv-text); font-size: 13px; font-weight: 600; line-height: 1.4; text-align: left; }
+.wpgv-vd__act::before { grid-row: 1 / 3; content: "\f463"; font: 18px/1 dashicons; }
+.wpgv-vd__act--receipt::before { content: "\f190"; }
+.wpgv-vd__act--mail::before { content: "\f466"; }
+.wpgv-vd__act::after { grid-column: 2; overflow: hidden; content: attr(data-sub); color: var(--wpgv-muted); font-size: 12px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.wpgv-vd__act:disabled::before { animation: wpgv-ol-spin 1s linear infinite; }
+
+/* Amount and expiry */
+.wpgv-vd__field + .wpgv-vd__field { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--wpgv-line); }
+.wpgv-vd__field > label { display: block; margin-bottom: 6px; font-weight: 600; }
+.wpgv-vd__field .description { margin-top: 8px; }
+.wpgv-vd__inline { display: flex; gap: 8px; }
+.wpgv-vd__inline .button { flex: none; }
+.wpgv-vd__money-input, .wpgv-vd__date-input { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+.wpgv-vd__inline input:is(#data-price, #datepicker) { width: 100%; min-width: 0; height: 40px; min-height: 40px; }
+.wpgv-vd__money-input input { padding-left: 30px; }
+.wpgv-vd__money-input.is-end input { padding-right: 30px; padding-left: 8px; }
+.wpgv-vd__affix { position: absolute; top: 50%; left: 10px; color: var(--wpgv-muted); font-weight: 600; transform: translateY(-50%); pointer-events: none; }
+.wpgv-vd__money-input.is-end .wpgv-vd__affix { right: 10px; left: auto; }
+.wpgv-vd__money-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wpgv-vd__date-input #datepicker { padding-right: 38px; }
+.wpgv-vd__calendar { position: absolute; top: 5px; right: 4px; width: 30px; height: 30px; padding: 5px; border: 0; border-radius: 6px; background: none; color: var(--wpgv-text); cursor: pointer; }
+.wpgv-vd__calendar:is(:hover, :focus-visible) { background: var(--wpgv-tint); color: var(--wpgv-accent); outline: none; }
+/* Only opens the calendar of the browser below the button. */
+.wpgv-vd .wpgv-vd__calendar-date { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.wpgv-vd .wpgv-vd__order-note textarea { display: block; width: 100%; margin-bottom: 8px; }
+.wpgv-vd .wpgv-vd__order-note .wpgv-vd__error { margin: 0 0 8px; }
+
+/* Timeline */
+.wpgv-vd__note { margin: 0 0 14px; }
+.wpgv-vd__note textarea { display: block; width: 100%; padding: 8px 10px; }
+.wpgv-vd__note.is-collapsed textarea { height: 38px; min-height: 38px; overflow: hidden; resize: none; }
+.wpgv-vd__note.is-collapsed .wpgv-vd__note-row { display: none; }
+.wpgv-vd__note-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; }
+.wpgv-vd .wpgv-feed__empty { margin-bottom: 12px; }
+.wpgv-feed__filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.wpgv-feed__chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--wpgv-border); border-radius: 999px; background: #fff; color: var(--wpgv-text); font-size: 13px; cursor: pointer; }
+.wpgv-feed__chip:is(:hover, :focus-visible) { border-color: var(--wpgv-accent); color: var(--wpgv-accent); outline: none; }
+.wpgv-feed__chip.is-active { border-color: var(--wpgv-text); background: var(--wpgv-text); color: #fff; }
+.wpgv-feed__chip:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wpgv-accent); }
+.wpgv-feed__chip:disabled { opacity: .5; cursor: default; }
+.wpgv-feed__count { min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: rgba(30, 47, 87, .08); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
+.wpgv-feed__chip.is-active .wpgv-feed__count { background: rgba(255, 255, 255, .2); }
+.wpgv-feed__day + .wpgv-feed__day { margin-top: 14px; }
+.wpgv-vd .wpgv-feed__date { margin: 0 0 8px; color: var(--wpgv-muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.wpgv-feed__list { position: relative; margin: 0; padding: 0; list-style: none; }
+.wpgv-feed__list::before { position: absolute; top: 14px; bottom: 14px; left: 15px; width: 2px; background: var(--wpgv-line); content: ""; }
+.wpgv-feed__item { position: relative; display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 8px 0; }
+.wpgv-feed__item[hidden] { display: none; }
+.wpgv-feed__icon { display: inline-flex; flex: 0 0 32px; align-items: center; justify-content: center; box-sizing: border-box; height: 32px; border: 2px solid #fff; border-radius: 50%; background: #f0f0f1; color: var(--wpgv-muted); }
+.wpgv-feed__icon .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.wpgv-feed__item.is-info .wpgv-feed__icon { background: var(--wpgv-tint); color: #1e4fbf; }
+.wpgv-feed__item.is-success .wpgv-feed__icon { background: #edfaef; color: #00632b; }
+.wpgv-feed__item.is-warning .wpgv-feed__icon { background: #fcf3e6; color: #9a3d07; }
+.wpgv-feed__item.is-note .wpgv-feed__icon { background: #fcf6dc; color: #7a5c00; }
+.wpgv-feed__item.is-danger .wpgv-feed__icon { background: #fcf0f1; color: #8a1f1f; }
+.wpgv-feed__body { flex: 1 1 0; min-width: 0; padding-top: 5px; }
+.wpgv-feed__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.wpgv-feed__title { font-size: 13px; }
+.wpgv-feed__meta { color: var(--wpgv-muted); font-size: 12px; }
+.wpgv-vd .wpgv-feed__note { margin-top: 2px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.wpgv-feed__item.is-note .wpgv-feed__note { margin-top: 4px; padding: 6px 10px; border: 1px solid #f3e6b5; border-radius: 8px; background: #fffbea; }
+.wpgv-feed__money { padding-top: 5px; text-align: right; }
+.wpgv-feed__amount { display: block; font-size: 13px; font-weight: 600; }
+.wpgv-feed__amount.is-positive { color: #00632b; }
+.wpgv-feed__amount.is-negative { color: #9a3d07; }
+.wpgv-feed__balance { display: block; color: var(--wpgv-muted); font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wpgv-vd__card-overlay { transition: none; }
+    .wpgv-vd__act:disabled::before { animation: none; }
+}
+
+/* One column: the actions come before the long timeline. */
+@media (max-width: 1100px) {
+    .wpgv-vd__grid { display: flex; flex-direction: column; align-items: stretch; }
+    .wpgv-vd__main, .wpgv-vd__side { display: contents; }
+    .wpgv-vd__card { order: 1; }
+    .wpgv-vd__emails { order: 2; }
+    .wpgv-vd__people { order: 3; }
+    .wpgv-vd__money { order: 4; }
+    .wpgv-vd__order-note { order: 5; }
+    .wpgv-vd__timeline { order: 6; }
+}
+
+@media (max-width: 782px) {
+    .wpgv-vd__summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wpgv-vd__summary > div + div { border-left: 0; }
+    .wpgv-vd__people-view { grid-template-columns: minmax(0, 1fr); }
+    .wpgv-vd__head-actions { width: 100%; }
+    .wpgv-vd__codebox .wpgv-vd__copy { width: 40px; height: 40px; }
+    .wpgv-feed__chip { height: 36px; }
+    .wpgv-feed__item { flex-wrap: wrap; }
+    .wpgv-feed__money { flex-basis: 100%; padding: 0 0 0 44px; text-align: left; }
+    .wpgv-feed__amount, .wpgv-feed__balance { display: inline; margin-right: 8px; }
+}

@@ -97,7 +97,7 @@ function wpgv_giftitems_shortcode($atts = '')
     $wpgv_leftside_notice = (get_option('wpgv_leftside_notice') != '') ? get_option('wpgv_leftside_notice') : __('Cash payment is not possible. The terms and conditions apply.', 'gift-voucher');
 
     $voucher_value_html = (!$wpgv_hide_price) ? '<div class="voucherValueForm">
-                        <label>' . __('Voucher Value', 'gift-voucher') . '</label>
+                        <label>' . __('Gift Card Value', 'gift-voucher') . '</label>
                         <span class="currencySymbol"> ' . $setting_options->currency . ' </span>
                         <input type="text" name="voucherValueCard" class="voucherValueCard" readonly>
                     </div>' : '';
@@ -352,18 +352,18 @@ function wpgv_giftitems_shortcode($atts = '')
     $open_currency = '<span class="wpgv-amount-currency" aria-hidden="true">' . esc_html($setting_options->currency) . '</span>';
     $open_currency_left = ($setting_options->currency_position !== 'Right');
     $open_amount_html = '<div class="wpgv-form-fields" id="wpgv-item_amount" style="display:none">
-                    <label for="item_amount">' . esc_html__('Voucher Value', 'gift-voucher') . ' <sup>*</sup></label>
+                    <label for="item_amount">' . esc_html__('Gift Card Value', 'gift-voucher') . ' <sup>*</sup></label>
                     <span class="error" id="item_amount_error" role="alert"></span>
                     <div class="wpgv-amount-input' . ($open_currency_left ? '' : ' wpgv-amount-input--right') . '">'
                     . ($open_currency_left ? $open_currency : '')
                     . '<input type="number" name="item_amount" id="item_amount" class="form-field" step="0.01" inputmode="decimal" placeholder="0.00"'
                     . ' aria-describedby="item_amount_hint item_amount_error"'
                     . ' data-min="' . esc_attr($open_min) . '" data-max="' . esc_attr($open_max) . '"'
-                    . ' data-msg-empty="' . esc_attr__('Please enter a voucher value.', 'gift-voucher') . '"'
+                    . ' data-msg-empty="' . esc_attr__('Please enter a gift card value.', 'gift-voucher') . '"'
                     /* translators: %s: minimum voucher value */
-                    . ' data-msg-min="' . esc_attr(sprintf(__('The voucher value must be at least %s.', 'gift-voucher'), $open_min_label)) . '"'
+                    . ' data-msg-min="' . esc_attr(sprintf(__('The gift card value must be at least %s.', 'gift-voucher'), $open_min_label)) . '"'
                     /* translators: %s: maximum voucher value */
-                    . ' data-msg-max="' . esc_attr(sprintf(__('The voucher value must not exceed %s.', 'gift-voucher'), $open_max_label)) . '"'
+                    . ' data-msg-max="' . esc_attr(sprintf(__('The gift card value must not exceed %s.', 'gift-voucher'), $open_max_label)) . '"'
                     . ($open_min > 0 ? ' min="' . esc_attr($open_min) . '"' : ' min="0.01"')
                     . ($open_max > 0 ? ' max="' . esc_attr($open_max) . '"' : '') . '>'
                     . ($open_currency_left ? '' : $open_currency)
@@ -470,7 +470,7 @@ function wpgv_giftitems_shortcode($atts = '')
                     <input type="hidden" name="shipping" id="shipping" value="shipping_as_email">
                 </div>
                 <div class="wpgv-form-fields" id="wpgv-shipping_email">
-                    <label>' . __('Send the voucher to recipient email here', 'gift-voucher') . '</label>
+                    <label>' . __('Send the gift card to recipient email here', 'gift-voucher') . '</label>
                     <span class="error">' . __('Required', 'gift-voucher') . '</span>
                     <input type="email" name="shipping_email" id="shipping_email" class="form-field">
                 </div>
@@ -534,7 +534,7 @@ function wpgv_giftitems_shortcode($atts = '')
         $html .= '<div id="wpgv-giftitems-step3" class="wpgv-items-wrap">
                 <input type="hidden" name="shipping" id="shipping" value="shipping_as_email">
                 <div class="wpgv-form-fields" id="wpgv-shipping_email">
-                    <label>' . __('Send the voucher to recipient email here', 'gift-voucher') . '</label>
+                    <label>' . __('Send the gift card to recipient email here', 'gift-voucher') . '</label>
                     <span class="error">' . __('Required', 'gift-voucher') . '</span>
                     <input type="email" name="shipping_email" id="shipping_email" class="form-field">
                 </div>
@@ -608,7 +608,7 @@ function wpgv_giftitems_shortcode($atts = '')
                             <div class="termsCard">* ' . $wpgv_leftside_notice . '</div>
                         </div>
                     </div>
-                    <h3>' . __('Voucher Preview', 'gift-voucher') . '</h3>
+                    <h3>' . __('Gift Card Preview', 'gift-voucher') . '</h3>
                 </div>
         </div>';
 
@@ -649,7 +649,7 @@ function wpgv_giftitems_shortcode($atts = '')
                             <div class="termsCard">* ' . $wpgv_leftside_notice . '</div>
                         </div>
                     </div>
-                    <h3>' . __('Voucher Preview', 'gift-voucher') . '</h3>
+                    <h3>' . __('Gift Card Preview', 'gift-voucher') . '</h3>
                 </div>
         </div>';
 
@@ -690,7 +690,7 @@ function wpgv_giftitems_shortcode($atts = '')
                             <div class="termsCard">* ' . $wpgv_leftside_notice . '</div>
                         </div>
                     </div>
-                    <h3>' . __('Voucher Preview', 'gift-voucher') . '</h3>
+                    <h3>' . __('Gift Card Preview', 'gift-voucher') . '</h3>
                 </div>
         </div>';
 
@@ -755,7 +755,7 @@ function wpgv__doajax_get_item_data()
     // Same guard as the purchase handler, so the two cannot drift apart after
     // gift items move into the shared post type.
     if (!wpgv_is_purchasable_gift_item($item_id)) {
-        wp_send_json_error(array('message' => __('Invalid item.', 'gift-voucher')), 400);
+        wp_send_json_error(array('message' => __('Invalid gift card.', 'gift-voucher')), 400);
     }
 
     $image_styles = array();

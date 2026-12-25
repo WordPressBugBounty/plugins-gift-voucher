@@ -1729,3 +1729,38 @@ msgstr "Dette er en forhåndsvisningskupon."
 
 #~ msgid "Pincode"
 #~ msgstr "Angiv en pinkode til gavekortet"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Vælg et design"
+
+#: front.php
+msgid "Sort by"
+msgstr "Sortér efter"
+
+#: front.php
+msgid "Default"
+msgstr "Standard"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Pris: lav til høj"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Pris: høj til lav"
+
+#: front.php
+msgid "Selected design"
+msgstr "Valgt design"
+
+#: front.php
+msgid "View larger"
+msgstr "Vis større"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s design"
+msgstr[1] "%s designs"

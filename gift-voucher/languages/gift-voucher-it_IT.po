@@ -2288,3 +2288,38 @@ msgstr ""
 
 #~ msgid "Check Gift Card Balance"
 #~ msgstr "Controlla il saldo del buono regalo"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Scegli un design"
+
+#: front.php
+msgid "Sort by"
+msgstr "Ordina per"
+
+#: front.php
+msgid "Default"
+msgstr "Predefinito"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Prezzo: dal più basso"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Prezzo: dal più alto"
+
+#: front.php
+msgid "Selected design"
+msgstr "Design selezionato"
+
+#: front.php
+msgid "View larger"
+msgstr "Ingrandisci"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s design"
+msgstr[1] "%s design"

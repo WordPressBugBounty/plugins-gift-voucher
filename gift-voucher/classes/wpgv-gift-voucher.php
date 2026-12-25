@@ -72,7 +72,7 @@ if (! class_exists('WPGV_Gift_Voucher')) :
                     $this->payment_status   = $result->payment_status;
                     $this->expiration_date  = $result->expiry;
                 } else {
-                    $this->error_message = __('Gift Voucher does not exist.', 'gift-voucher');
+                    $this->error_message = __('Gift card does not exist.', 'gift-voucher');
                 }
             } else {
                 $this->error_message = __('Enter a card number.', 'gift-voucher');

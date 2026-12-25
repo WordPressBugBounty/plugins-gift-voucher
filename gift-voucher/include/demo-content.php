@@ -140,12 +140,12 @@ function wpgv_demo_template_styles()
 function wpgv_demo_card_title($style, $position)
 {
     $names = array(
-        'template-voucher-lanscape-4.png'  => __('Elegant Gift Voucher', 'gift-voucher'),
-        'template-voucher-lanscape-8.png'  => __('Navy and Gold Gift Voucher', 'gift-voucher'),
+        'template-voucher-lanscape-4.png'  => __('Elegant Gift Card', 'gift-voucher'),
+        'template-voucher-lanscape-8.png'  => __('Navy and Gold Gift Card', 'gift-voucher'),
         'template-voucher-lanscape-10.png' => __("Valentine's Day Gift Card", 'gift-voucher'),
         'template-voucher-portail-1.png'   => __('A Gift For You', 'gift-voucher'),
-        'template-voucher-portail-2.png'   => __('Evergreen Gift Voucher', 'gift-voucher'),
-        'template-voucher-portail-6.png'   => __('Red Ribbon Gift Voucher', 'gift-voucher'),
+        'template-voucher-portail-2.png'   => __('Evergreen Gift Card', 'gift-voucher'),
+        'template-voucher-portail-6.png'   => __('Red Ribbon Gift Card', 'gift-voucher'),
     );
 
     if (isset($names[$style])) {
@@ -247,7 +247,7 @@ function wpgv_create_demo_content()
 
     // --- One voucher template ------------------------------------------------
 
-    $template = $ensure('template', __('Classic Voucher', 'gift-voucher'), 'template');
+    $template = $ensure('template', __('Classic Gift Card', 'gift-voucher'), 'template');
 
     if ($template && function_exists('wpgv_sync_template_to_legacy_table')) {
         // Reuse the row a previous sample template was given, if it is still

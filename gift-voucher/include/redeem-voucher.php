@@ -139,14 +139,14 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
         {
             return array(
                 'applied_vouchers' => array(
-                    'description' => esc_html__('Applied voucher codes and server-calculated amounts.', 'gift-voucher'),
+                    'description' => esc_html__('Applied gift card codes and server-calculated amounts.', 'gift-voucher'),
                     'type'        => 'array',
                     'readonly'    => true,
                     'items'       => array(
                         'type'       => 'object',
                         'properties' => array(
                             'code' => array(
-                                'description' => esc_html__('Applied voucher code.', 'gift-voucher'),
+                                'description' => esc_html__('Applied gift card code.', 'gift-voucher'),
                                 'type'        => 'string',
                                 'readonly'    => true,
                             ),
@@ -192,7 +192,7 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
         {
             throw new WC_REST_Exception(
                 'wpgv_voucher_update_failed',
-                esc_html__('Unable to update this voucher.', 'gift-voucher'),
+                esc_html__('Unable to update this gift card.', 'gift-voucher'),
                 400
             );
         }
@@ -210,14 +210,14 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
 
         function woocommerce_account_menu_items($items)
         {
-            $items['check-voucher-balance'] = esc_html__('Check Voucher Balance', 'gift-voucher');
+            $items['check-voucher-balance'] = esc_html__('Check Gift Card Balance', 'gift-voucher');
             return $items;
         }
 
         function check_voucher_balance_endpoint()
         {
             echo '<h3>';
-            esc_html_e('Check Voucher Balance', 'gift-voucher');
+            esc_html_e('Check Gift Card Balance', 'gift-voucher');
             echo '</h3>';
             // Not through wp_kses_post(): it strips the form and its input, which left this tab empty.
             // The shortcode escapes everything it prints itself.
@@ -568,12 +568,12 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
 
                 $error = sprintf(
                     /* translators: %s: gift voucher code */
-                    __('The gift voucher %s does not have enough balance left for this order. Please remove it and try again.', 'gift-voucher'),
+                    __('The gift card %s does not have enough balance left for this order. Please remove it and try again.', 'gift-voucher'),
                     $line->get_card_number()
                 );
                 $order->add_order_note(sprintf(
                     /* translators: 1: gift voucher code, 2: amount on the order, 3: balance left */
-                    __('Gift voucher %1$s was not debited: the order uses %2$s, the voucher has %3$s left.', 'gift-voucher'),
+                    __('Gift card %1$s was not debited: the order uses %2$s, the gift card has %3$s left.', 'gift-voucher'),
                     $line->get_card_number(),
                     wc_format_decimal($amount, wc_get_price_decimals()),
                     wc_format_decimal($balance, wc_get_price_decimals())
@@ -613,7 +613,7 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
 
                 if (!empty($gift_voucher_total)) {
                     // Determine the label based on the count
-                    $label = _n('Gift Voucher:', 'Gift Vouchers:', $gift_voucher_count, 'gift-voucher');
+                    $label = _n('Gift Card:', 'Gift Cards:', $gift_voucher_count, 'gift-voucher');
 
                     // Order totals labels are escaped by WooCommerce templates;
                     // keep the voucher codes as plain text instead of injecting HTML.
@@ -699,7 +699,7 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
             if ($session_vouchers && count($order_voucher_items) < count($session_vouchers)) {
                 $validation_errors->add(
                     'wpgv_voucher_order_sync_failed',
-                    esc_html__('Unable to synchronize the voucher with this order. Please refresh the checkout and try again.', 'gift-voucher')
+                    esc_html__('Unable to synchronize the gift card with this order. Please refresh the checkout and try again.', 'gift-voucher')
                 );
             }
         }
@@ -758,7 +758,7 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
         function wpgv_ajax_redeem()
         {
             if (!wpgv_is_woocommerce_redeem_form_enabled()) {
-                wp_send_json_error(array('message' => esc_html__('Voucher redemption is currently unavailable.', 'gift-voucher')), 403);
+                wp_send_json_error(array('message' => esc_html__('Gift card redemption is currently unavailable.', 'gift-voucher')), 403);
             }
 
             check_ajax_referer('wpgv_gift_voucher_session', 'nonce');
@@ -779,7 +779,7 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
         function wpgv_ajax_remove()
         {
             if (!wpgv_is_woocommerce_enable()) {
-                wp_send_json_error(array('message' => esc_html__('Voucher redemption is currently unavailable.', 'gift-voucher')), 403);
+                wp_send_json_error(array('message' => esc_html__('Gift card redemption is currently unavailable.', 'gift-voucher')), 403);
             }
 
             check_ajax_referer('wpgv_gift_voucher_session', 'nonce');
@@ -815,10 +815,10 @@ if (! class_exists('WPGV_Redeem_Voucher')) :
                         WC()->session->set(WPGIFT_SESSION_KEY, $session_data);
                         return true;
                     } else {
-                        $error_message = esc_html__('Your voucher has expired.', 'gift-voucher');
+                        $error_message = esc_html__('Your gift card has expired.', 'gift-voucher');
                     }
                 } else {
-                    $error_message = esc_html__('This gift voucher has a zero balance.', 'gift-voucher');
+                    $error_message = esc_html__('This gift card has a zero balance.', 'gift-voucher');
                 }
             } else {
                 $error_message = $gift_voucher->get_error_message();

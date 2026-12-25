@@ -3,7 +3,7 @@ Contributors: codemenschen
 Tags: gift cards, gift vouchers, gift certificates, woocommerce gift card, voucher
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.9.12
+Stable tag: 5.0.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ Sell gift cards, gift vouchers and gift packages on your WordPress site. Custome
 
 Gift Cards by **Codemenschen** lets you sell gift cards for your services, products and experiences. It works on any WordPress site, with or without WooCommerce.
 
-Your customers pick a design, enter the amount and a personal message, and see a live preview of the card. After payment they receive the gift card as a PDF by email, or you send a printed card by post. The voucher code can later be redeemed in your shop or at your counter.
+Your customers pick a design, enter the amount and a personal message, and see a live preview of the card. After payment they receive the gift card as a PDF by email, or you send a printed card by post. The gift card code can later be redeemed in your shop or at your counter.
 
 A spa, a restaurant, a hotel, a fitness studio or an online shop can be set up in a few minutes. One click in Settings creates the pages and sample content, so the forms work right away.
 
@@ -22,24 +22,24 @@ A spa, a restaurant, a hotel, a fitness studio or an online shop can be set up i
 
 = Three ways to sell =
 
-* **Gift Cards** `[wpgv_giftcard]`: customers choose one of six designed templates, in landscape or portrait format. They fill in the value, the names and a message, and watch the card update as they type.
-* **Gift Items** `[wpgv_giftitems]`: sell fixed packages such as "60 minute massage" or "Dinner for two", grouped in categories. An item without a price becomes "Enter your amount", so the customer chooses the value.
-* **Gift Vouchers** `[wpgv_giftvoucher]`: a simple voucher form. Set a price on a Gift Voucher to sell it at a fixed value, or leave it empty and let customers type any amount between your minimum and maximum.
+* **Designed gift cards** `[wpgv_giftcard]`: customers choose one of twelve designed templates, in landscape or portrait format. They fill in the value, the names and a message, and watch the card update as they type.
+* **Gift cards in categories** `[wpgv_giftitems]`: use your own pictures and sell fixed packages such as "60 minute massage" or "Dinner for two", grouped in categories. A gift card without a price becomes "Enter your amount", so the customer chooses the value.
+* **Gift cards in one simple form** `[wpgv_giftvoucher]`: use your own pictures. Set a price on a gift card to sell it at a fixed value, or leave it empty and let customers type any amount between your minimum and maximum.
 
 = Features =
 
 * Live preview of the gift card while the customer types.
-* Six ready-made gift card designs: three in landscape and three in portrait format.
+* Twelve ready-made gift card designs, six in landscape and six in portrait format, including Christmas and New Year.
 * Ready-made quotes that customers can add to their message with one click.
-* PDF voucher sent to the buyer and the recipient by email.
+* PDF gift card sent to the buyer and the recipient by email.
 * Postal delivery with your own shipping methods, if you also send printed cards.
 * Payments with Stripe, PayPal, Sofort and bank transfer or invoice.
 * Expiry date as a fixed date or a number of days after purchase.
-* Redeem vouchers at the WooCommerce checkout.
-* A balance check page. Logged-in customers see what is left on their own vouchers, and admins can look up any code.
-* One Orders list for gift cards, gift items and gift vouchers, with a Type filter and search.
+* Redeem gift cards at the WooCommerce checkout.
+* A balance check page. Logged-in customers see what is left on their own gift cards, and admins can look up any code.
+* One Orders list for all gift cards, with search.
 * Mark orders as paid or used, resend the email and regenerate the PDF from the order list.
-* Create paid orders by hand for counter sales, presents or refunds, and email the voucher right away.
+* Create paid orders by hand for counter sales, presents or refunds, and email the gift card right away.
 * Export the complete gift card database to a JSON file and import it on another site.
 * Editable emails for the buyer, the recipient and the admin.
 * Translated into Czech, Danish, French, German, Hindi, Spanish, Swedish and more.
@@ -131,6 +131,26 @@ If you have ideas for the plugin, please [write to us](https://wp-sofa.chat/ "Co
 8. Settings, with one click to set up the pages and sample content.
 
 == Changelog ==
+
+= Version 5.0.0 - Released: December 25, 2026 =
+* Improvement: Everything the plugin sells is now simply called a gift card. The names Gift Voucher and Gift Item are gone from the forms, the PDF, the default emails, WooCommerce and the admin area. In the Gift Cards list and on the edit screen, Type is now Design: Designer, or Image for a card with your own picture. Your shortcodes, page addresses, settings, saved emails, orders and PDFs do not change, and existing translations keep working.
+* Improvement: The form [wpgv_giftvoucher] has a new, clearer look. Each card shows its whole picture with title and price, can be enlarged and sorted by price, the chosen card stays in view, messages stand under their field, and the form uses your Border & Button colour. The steps and the order stay the same.
+* Improvement: The Settings page is easier to use. A menu on the left groups the settings (Store, Payments, Messages, Advanced), each section is split into small titled boxes, and on/off settings are switches. Your saved settings and the way they work do not change.
+* Improvement: The settings of a payment method show only while the method is on. Its keys are kept when you switch it off.
+* Improvement: The Save button is always visible and shows when there are unsaved changes. After saving, the page stays on the section you were in.
+* Improvement: The PayPal and Stripe secret keys are hidden on the Settings page, with a button to show them. Each voucher color has its own field with its color code, and a note tells you when the text is hard to read on the background.
+* Improvement: The Add Order page has three clear steps (gift card, buyer and recipient, value and details) and an order box that stays in view. Gift cards are chosen by their picture, with search and filters when there are more than 8, and a mistake is explained under its field.
+* New: Designer gift cards can be sold on the Add Order page too, with a preview of the finished card. The PDF looks like the one a customer gets in your shop.
+* New: Six more designs for Designer gift cards, three in landscape and three in portrait format: Christmas, Santa Claus and New Year.
+* Improvement: The Orders page is easier to read. Each order shows its status, balance, expiry date, buyer, recipient and payment in five columns, with clear buttons. Copy a gift card code or payment reference, and use the list on a phone.
+* Improvement: The Orders page asks before an order is deleted, marked as paid or marked as used.
+* Improvement: The notices about PayPal test mode and missing payment keys can be closed. They come back on the next page while the setting stays the same.
+* Improvement: The order details page shows the status, balance, payment, buyer, recipient and card at a glance, with the timeline as a list you can filter. Change the amount, expiry date and order note directly on the page, and mark the order as paid or used, send its emails or make its PDF again without going back to the list.
+* Improvement: The Gift Cards list shows the picture, price and status of each card. Prices and pictures on the edit screen are easier to fill in, also on a phone.
+* Fix: The order details page suggested 01.01.1970 as the new expiry date of a voucher without an expiry date.
+* Fix: Regenerate PDF on Designer gift cards could draw the company name and the note in the wrong font.
+* Fix: Send Mail, Mark as Paid, Mark as Used and Delete on the Orders page gave no message. The page now says what was done, or that the email could not be sent.
+* Fix: An "&" in the description of a gift item was shown as "&amp;" when the item was opened for editing.
 
 = Version 4.9.12 - Released: December 19, 2026 =
 * Security: A gift voucher used in a WooCommerce order is now reserved when the order is placed, not when it is paid. Before, one voucher balance could be used on several unpaid orders (for example with bank transfer) and every one of them kept the discount. Cancelled, failed and refunded orders give the balance back. Thanks to Gunawan Firmansyah for the responsible report.

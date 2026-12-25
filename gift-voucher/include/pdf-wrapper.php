@@ -879,7 +879,7 @@ function wpgv_mark_voucher_order_pending($voucher_id, $reason = '')
 function wpgv_get_standard_pdf_args_for_voucher($voucher_data, $style = null)
 {
     if (!$voucher_data || empty($voucher_data->order_type)) {
-        return new WP_Error('wpgv_standard_pdf_missing_voucher', 'Voucher data is missing.');
+        return new WP_Error('wpgv_standard_pdf_missing_voucher', 'Gift card data is missing.');
     }
 
     global $wpdb;
@@ -889,7 +889,7 @@ function wpgv_get_standard_pdf_args_for_voucher($voucher_data, $style = null)
     $setting_options = $wpdb->get_row($wpdb->prepare("SELECT * FROM $setting_table WHERE id = %d", 1));
 
     if (!$setting_options) {
-        return new WP_Error('wpgv_standard_pdf_missing_settings', 'Voucher settings could not be loaded.');
+        return new WP_Error('wpgv_standard_pdf_missing_settings', 'Gift card settings could not be loaded.');
     }
 
     $resolved_style = is_null($style)
@@ -922,7 +922,7 @@ function wpgv_get_standard_pdf_args_for_voucher($voucher_data, $style = null)
         case 'items':
             $item_id = !empty($voucher_data->item_id) ? intval($voucher_data->item_id) : intval($voucher_data->template_id);
             if ($item_id <= 0) {
-                return new WP_Error('wpgv_standard_pdf_missing_item', 'Gift item could not be resolved.');
+                return new WP_Error('wpgv_standard_pdf_missing_item', 'Gift card could not be resolved.');
             }
 
             $style_image = get_post_meta($item_id, 'style' . ($resolved_style + 1) . '_image', true);
@@ -941,7 +941,7 @@ function wpgv_get_standard_pdf_args_for_voucher($voucher_data, $style = null)
         case 'gift_voucher_product':
             $product_id = intval($voucher_data->product_id);
             if ($product_id <= 0) {
-                return new WP_Error('wpgv_standard_pdf_missing_product', 'Voucher product could not be resolved.');
+                return new WP_Error('wpgv_standard_pdf_missing_product', 'Gift card product could not be resolved.');
             }
 
             $image_path = get_attached_file(get_post_thumbnail_id($product_id));
@@ -958,12 +958,12 @@ function wpgv_get_standard_pdf_args_for_voucher($voucher_data, $style = null)
         case 'vouchers':
             $template_id = intval($voucher_data->template_id);
             if ($template_id <= 0) {
-                return new WP_Error('wpgv_standard_pdf_missing_template', 'Voucher template could not be resolved.');
+                return new WP_Error('wpgv_standard_pdf_missing_template', 'Gift card template could not be resolved.');
             }
 
             $template_options = $wpdb->get_row($wpdb->prepare("SELECT * FROM $template_table WHERE id = %d", $template_id));
             if (!$template_options) {
-                return new WP_Error('wpgv_standard_pdf_missing_template_row', 'Voucher template row could not be loaded.');
+                return new WP_Error('wpgv_standard_pdf_missing_template_row', 'Gift card template row could not be loaded.');
             }
 
             $images = !empty($template_options->image_style) ? json_decode($template_options->image_style) : array('', '', '');

@@ -6,7 +6,7 @@ global $wpdb;
 $template_table = $wpdb->prefix . 'giftvouchers_template';
 ?>
 <div class="wrap">
-	<h1><?php echo esc_html_e('Voucher Templates', 'gift-voucher' ); ?> <a class="page-title-action" id="add_new_template" href="<?php echo esc_url(admin_url( 'admin.php' )); ?>?page=new-voucher-template"><?php echo esc_html_e('Add New Template', 'gift-voucher' ) ?></a></h1>
+	<h1><?php echo esc_html_e('Gift Card Templates', 'gift-voucher' ); ?> <a class="page-title-action" id="add_new_template" href="<?php echo esc_url(admin_url( 'admin.php' )); ?>?page=new-voucher-template"><?php echo esc_html_e('Add New Template', 'gift-voucher' ) ?></a></h1>
 	<div class="content">
 		<div id="post-body" class="metabox-holder">
 			<div id="post-body-content">

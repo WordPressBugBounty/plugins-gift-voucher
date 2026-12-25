@@ -14,8 +14,8 @@ if (! class_exists('wpgv_gift_voucher_product')) :
 
             global $wpdb;
 
-            define('WPGV_DENOMINATION_ATTRIBUTE_NAME', __('Gift Voucher Amount', 'gift-voucher'));
-            define('WPGV_GIFT_VOUCHER_NUMBER_META_DISPLAY_NAME', __('Gift Voucher', 'gift-voucher'));
+            define('WPGV_DENOMINATION_ATTRIBUTE_NAME', __('Gift Voucher Amount', 'gift-voucher')); // Stored in products: never rename.
+            define('WPGV_GIFT_VOUCHER_NUMBER_META_DISPLAY_NAME', __('Gift Card', 'gift-voucher'));
             define('WPGV_AMOUNT_META_DISPLAY_NAME', __('Amount', 'gift-voucher'));
             define('WPGV_YOUR_NAME_META_DISPLAY_NAME', __('Your Name', 'gift-voucher'));
             define('WPGV_RECIPIENT_NAME_META_DISPLAY_NAME', __('Recipient Name', 'gift-voucher'));
@@ -32,7 +32,15 @@ if (! class_exists('wpgv_gift_voucher_product')) :
                 WPGV_MESSAGE_META_KEY                   => WPGV_MESSAGE_META_DISPLAY_NAME,
             );
 
+            add_filter('woocommerce_attribute_label', array($this, 'attribute_label'));
+
             require_once(WPGIFT__PLUGIN_DIR . '/classes/wpgv-gift-voucher-cart-process.php');
+        }
+
+        /** Shows the amounts of a gift card product under the current name; the stored name stays. */
+        function attribute_label($label)
+        {
+            return 'Gift Voucher Amount' === $label ? __('Gift Card Amount', 'gift-voucher') : $label;
         }
 
 

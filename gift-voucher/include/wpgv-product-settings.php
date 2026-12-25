@@ -64,7 +64,7 @@ if ($options->is_woocommerce_enable) {
 
         // Key should be exactly the same as in the class product_type
         $tabs['gift_voucher'] = array(
-            'label'     => __('Gift Voucher', 'gift-voucher'),
+            'label'     => __('Gift Card', 'gift-voucher'),
             'target' => 'gift_voucher_options',
             'class'  => ('show_if_gift_voucher'),
         );
@@ -95,7 +95,7 @@ if ($options->is_woocommerce_enable) {
                 woocommerce_wp_text_input(array(
                     'id'                => 'wpgv_price',
                     'value'             => '',
-                    'label'             => __('Gift Voucher Price', 'gift-voucher') . ' (' . get_woocommerce_currency_symbol() . ')',
+                    'label'             => __('Gift Card Price', 'gift-voucher') . ' (' . get_woocommerce_currency_symbol() . ')',
                     'data_type'         => 'price',
                     'class'             => 'wpgv-price',
                     'desc_tip'          => 'true',
@@ -199,12 +199,12 @@ if ($options->is_woocommerce_enable) {
                         if (response.success && response.data.succsess == 1) {
                             $('#wpgv_variation_price_main').html(response.data.variations_html);
                             $('#wpgv_price').val('');
-                            $('#wpgv-price-notice').removeClass('notice-error').addClass('notice-success').find('p').text('<?php echo esc_js(__('Voucher amount added.', 'gift-voucher')); ?>').end().show();
+                            $('#wpgv-price-notice').removeClass('notice-error').addClass('notice-success').find('p').text('<?php echo esc_js(__('Gift card amount added.', 'gift-voucher')); ?>').end().show();
                         } else {
-                            $('#wpgv-price-notice').removeClass('notice-success').addClass('notice-error').find('p').text(response.data && response.data.message ? response.data.message : '<?php echo esc_js(__('Could not add voucher amount.', 'gift-voucher')); ?>').end().show();
+                            $('#wpgv-price-notice').removeClass('notice-success').addClass('notice-error').find('p').text(response.data && response.data.message ? response.data.message : '<?php echo esc_js(__('Could not add gift card amount.', 'gift-voucher')); ?>').end().show();
                         }
                     }, 'json').fail(function() {
-                        $('#wpgv-price-notice').removeClass('notice-success').addClass('notice-error').find('p').text('<?php echo esc_js(__('Could not add voucher amount.', 'gift-voucher')); ?>').end().show();
+                        $('#wpgv-price-notice').removeClass('notice-success').addClass('notice-error').find('p').text('<?php echo esc_js(__('Could not add gift card amount.', 'gift-voucher')); ?>').end().show();
                     });
                 });
 

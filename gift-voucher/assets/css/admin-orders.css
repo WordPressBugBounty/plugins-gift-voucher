@@ -1,0 +1,160 @@
+/* The Orders page: the look and the class names of Purchase History in Gift Cards Pro 5.7.1. */
+#wpwrap { background: var(--wpgv-soft); }
+.wpgv-orders > h1 { color: var(--wpgv-text); font-weight: 600; }
+.wpgv-orders > h1 + br { display: none; }
+.wpgv-orders .image-banner { margin-top: 12px; }
+
+/* Figures and search */
+.wpgv-ol-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 12px 0 18px; padding: 16px 20px; border-radius: 12px; background: #ecf1f7; color: var(--wpgv-text); }
+.wpgv-ol-stats { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+.wpgv-ol-stat { display: flex; flex-direction: column; min-width: 0; }
+.wpgv-ol-stat__value { font-size: 28px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.wpgv-ol-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wpgv-ol-search__field { position: relative; display: inline-flex; align-items: center; }
+.wpgv-ol-search__field .dashicons { position: absolute; left: 10px; color: var(--wpgv-muted); pointer-events: none; }
+.wpgv-ol-search input[type="search"] { width: 300px; max-width: 100%; min-height: 38px; margin: 0; padding: 0 10px 0 34px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; font-size: 14px; }
+.wpgv-ol-search input[type="search"]:focus { border-color: var(--wpgv-accent); box-shadow: 0 0 0 1px var(--wpgv-accent); outline: none; }
+.wpgv-orders .button.wpgv-ol-search__submit { min-height: 38px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--wpgv-accent); color: #fff; font-weight: 600; }
+.wpgv-orders .button.wpgv-ol-search__submit:is(:hover, :focus) { background: var(--wpgv-accent-dark); }
+
+/* Tabs on the left, tools on the right */
+.wpgv-ol-nav { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; border-bottom: 1px solid var(--wpgv-border); }
+.wpgv-orders .wpgv-ol-nav .nav-tab-wrapper { margin: 0; padding: 0; border: 0; }
+.wpgv-orders .nav-tab-wrapper .nav-tab { margin: 0 18px -1px 0; padding: 10px 2px 9px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--wpgv-muted); font-size: 14px; font-weight: 500; }
+.wpgv-orders .nav-tab-wrapper .nav-tab:hover { color: var(--wpgv-accent); }
+.wpgv-orders .nav-tab-wrapper .nav-tab.nav-tab-active { border-bottom-color: var(--wpgv-accent); color: var(--wpgv-accent); font-weight: 600; }
+.wpgv-orders .nav-tab-wrapper .nav-tab:focus { box-shadow: none; }
+.wpgv-orders .nav-tab-wrapper .nav-tab:focus-visible { box-shadow: inset 0 -2px 0 var(--wpgv-accent); }
+.wpgv-ol-tools { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
+.wpgv-orders .wpgv-ol-tools .nav-tab { display: inline-flex; align-items: center; float: none; min-height: 30px; margin: 0; padding: 0 12px; border: 1px solid var(--wpgv-border); border-radius: 6px; background: #fff; color: var(--wpgv-text); font-size: 13px; font-weight: 500; line-height: 1.2; }
+.wpgv-orders .wpgv-ol-tools .nav-tab:is(:hover, :focus-visible, .nav-tab-active) { border-color: var(--wpgv-accent); color: var(--wpgv-accent); }
+
+/* Bulk actions, type chips and pages */
+.wpgv-orders .metabox-holder { padding-top: 0; }
+.wpgv-orders .tablenav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; height: auto; margin: 13px 0; padding: 0; }
+.wpgv-orders .tablenav .actions { display: flex; align-items: center; gap: 8px; float: none; margin: 0; padding: 0; overflow: visible; }
+.wpgv-orders .tablenav .actions select { float: none; min-height: 38px; margin: 0; border-color: var(--wpgv-border); border-radius: 8px; color: var(--wpgv-text); }
+.wpgv-orders .tablenav .button { min-height: 38px; margin: 0; padding: 0 18px; border-color: #c9d6fb; border-radius: 8px; background: #fff; color: var(--wpgv-accent); font-weight: 500; }
+.wpgv-orders .tablenav .button:hover { border-color: var(--wpgv-accent); background: var(--wpgv-tint); }
+.wpgv-orders .tablenav br.clear { display: none; }
+.wpgv-orders .tablenav .wpgv-payment-filters { flex-wrap: wrap; }
+.wpgv-filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--wpgv-tint); box-shadow: inset 0 0 0 1px rgba(44, 75, 217, .14); color: var(--wpgv-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.wpgv-filter-chip:is(:hover, :focus-visible) { background: #dde8ff; color: var(--wpgv-text); }
+.wpgv-filter-chip:focus-visible { outline: 2px solid var(--wpgv-accent); outline-offset: 2px; }
+.wpgv-orders .wpgv-voucher-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; float: none; margin: 0 0 0 auto; }
+.wpgv-voucher-pagination__summary { color: var(--wpgv-muted); font-size: 12px; }
+.wpgv-voucher-pagination__links { display: inline-flex; max-width: 100%; overflow-x: auto; }
+.wpgv-voucher-pagination .page-numbers { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 34px; min-height: 34px; padding: 0 10px; border: 1px solid #d7deea; border-left: 0; background: #fff; color: #53627b; font-size: 12px; font-weight: 500; text-decoration: none; }
+.wpgv-voucher-pagination .page-numbers:first-child { border-left: 1px solid #d7deea; border-radius: 6px 0 0 6px; }
+.wpgv-voucher-pagination .page-numbers:last-child { border-radius: 0 6px 6px 0; }
+.wpgv-voucher-pagination .page-numbers.current { border-color: var(--wpgv-accent); background: var(--wpgv-accent); color: #fff; font-weight: 600; }
+.wpgv-voucher-pagination a.page-numbers:hover { background: var(--wpgv-soft); color: var(--wpgv-accent); }
+
+/* Table */
+.wpgv-orders .wp-list-table { overflow: hidden; border: 1px solid var(--wpgv-border); border-radius: 12px; border-collapse: separate; border-spacing: 0; box-shadow: none; }
+.wpgv-orders .wp-list-table :is(thead, tfoot) :is(th, td) { height: 32px; padding-top: 8px; padding-bottom: 8px; border-color: var(--wpgv-line); background: var(--wpgv-soft); color: var(--wpgv-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; vertical-align: middle; }
+.wpgv-orders .wp-list-table #the-list :is(th, td) { padding-top: 12px; padding-bottom: 12px; border-top: 1px solid var(--wpgv-line); color: var(--wpgv-text); font-size: 13px; line-height: 1.45; vertical-align: top; }
+.wpgv-orders .wp-list-table #the-list tr:first-child :is(th, td) { border-top: 0; }
+.wpgv-orders .wp-list-table.striped > tbody > tr { background: #fff; }
+.wpgv-orders .wp-list-table.striped > tbody > tr:hover { background: var(--wpgv-soft); }
+.wpgv-orders .wp-list-table .column-id { width: 13%; }
+.wpgv-orders .wp-list-table .column-couponcode { width: 21%; }
+.wpgv-orders .wp-list-table .column-payment { width: 17%; }
+.wpgv-orders .wp-list-table .column-action { width: 20%; }
+
+/* Order */
+.wpgv-order-id { display: block; font-size: 15px; }
+.wpgv-order-date { display: block; color: var(--wpgv-muted); }
+.wpgv-order-date { margin-top: 2px; }
+.wpgv-order-date abbr { text-decoration: none; }
+.wpgv-order-status-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wpgv-status-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .02em; }
+.wpgv-status-badge-paid { background: #e3f5ea; color: #137a40; }
+.wpgv-status-badge-not-paid { background: #ffe9e6; color: #b93a2b; }
+.wpgv-status-badge-used { background: #e9eeff; color: var(--wpgv-accent); }
+.wpgv-status-badge-unused { background: #fff4d6; color: #8a5a00; }
+.wpgv-order-summary { display: none; }
+.wpgv-order-actions { display: flex; gap: 6px; margin-top: 10px; }
+.wpgv-order-action { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 30px; height: 30px; border: 1px solid #c3c4c7; border-radius: 6px; background: #fff; color: var(--wpgv-text); text-decoration: none; }
+.wpgv-order-action .dashicons { width: 18px; height: 18px; font-size: 18px; }
+.wpgv-order-action:is(:hover, :focus-visible) { border-color: var(--wpgv-accent); color: var(--wpgv-accent); }
+.wpgv-order-action:focus-visible { outline: 2px solid var(--wpgv-accent); outline-offset: 1px; box-shadow: none; }
+.wpgv-order-action--delete { color: var(--wpgv-danger); }
+.wpgv-order-action--delete:is(:hover, :focus-visible) { border-color: var(--wpgv-danger); background: #fcf0f1; color: var(--wpgv-danger); }
+
+/* Gift card */
+.wpgv-ol-code { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.wpgv-ol-code strong { min-width: 0; overflow: hidden; font-size: 15px; letter-spacing: .3px; text-overflow: ellipsis; white-space: nowrap; }
+.wpgv-ol-balance { margin-top: 4px; color: var(--wpgv-muted); }
+.wpgv-ol-balance.is-unpaid { color: #8a6d1f; }
+.wpgv-order-balance { color: var(--wpgv-text); }
+.wpgv-ol-meter { display: block; max-width: 180px; height: 4px; margin-top: 4px; overflow: hidden; border-radius: 6px; background: #e3e8f0; }
+.wpgv-ol-meter > span { display: block; height: 100%; border-radius: 6px; background: #2f9e5b; }
+.wpgv-ol-expiry { display: flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--wpgv-muted); font-size: 12px; }
+.wpgv-ol-expiry.is-soon { color: #8a5a00; }
+.wpgv-ol-expiry.is-past { color: #8a1f1f; }
+:is(.wpgv-ol-expiry, .wpgv-ol-meta, .wpgv-ol-pdf) .dashicons { flex: none; width: 14px; height: 14px; font-size: 14px; }
+
+/* Copy buttons */
+.wpgv-vd__copy { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--wpgv-border); border-radius: 6px; background: #fff; color: var(--wpgv-text); cursor: pointer; }
+.wpgv-vd__copy .dashicons { width: 14px; height: 14px; font-size: 14px; }
+.wpgv-vd__copy:is(:hover, :focus-visible) { border-color: var(--wpgv-accent); color: var(--wpgv-accent); outline: none; }
+.wpgv-vd__copy.is-copied { border-color: #b8e6bf; background: #edfaef; color: #00632b; }
+.wpgv-vd__copy.is-copy-failed { border-color: #f2b8bb; background: #fcf0f1; color: #8a1f1f; }
+.wpgv-vd__copy-tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 5; padding: 3px 8px; border-radius: 6px; background: #1e5e2e; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.wpgv-vd__copy.is-copy-failed .wpgv-vd__copy-tip { background: #8a2424; }
+
+/* Buyer and recipient */
+.wpgv-ol-person { display: flex; flex-direction: column; min-width: 0; }
+.wpgv-ol-person--to { position: relative; margin-top: 6px; padding-left: 18px; }
+.wpgv-ol-person__arrow { position: absolute; top: 0; left: 0; color: var(--wpgv-muted); }
+.wpgv-ol-person__name { font-weight: 600; overflow-wrap: anywhere; }
+:is(.wpgv-ol-person__email, .wpgv-ol-meta__text, .wpgv-ol-ref__text) { min-width: 0; overflow: hidden; color: var(--wpgv-muted); text-overflow: ellipsis; white-space: nowrap; }
+.wpgv-ol-meta { margin: 8px 0 0; }
+.wpgv-ol-meta li { display: flex; align-items: center; gap: 5px; margin: 0 0 2px; color: var(--wpgv-muted); font-size: 12px; }
+
+/* Payment */
+.wpgv-ol-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; }
+.wpgv-ol-tag { padding: 0 6px; border: 1px solid #f0d58a; border-radius: 6px; background: #fff8e1; color: #7a5b00; font-size: 11px; line-height: 16px; text-transform: uppercase; letter-spacing: .4px; cursor: help; }
+.wpgv-ol-total { margin-top: 2px; font-size: 14px; font-weight: 600; }
+.wpgv-ol-ref { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 6px; }
+.wpgv-ol-ref__text { font-family: Consolas, Monaco, monospace; font-size: 12px; }
+
+/* Actions */
+.wpgv-ol-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.wpgv-ol-btn { display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; height: 30px; padding: 0 10px; border: 1px solid var(--wpgv-border); border-radius: 6px; background: #fff; color: var(--wpgv-text); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.wpgv-ol-btn .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.wpgv-ol-btn--paid { border-color: var(--wpgv-accent); color: var(--wpgv-accent); }
+.wpgv-ol-btn:is(:hover, :focus-visible) { border-color: var(--wpgv-accent); color: var(--wpgv-accent); outline: none; }
+.wpgv-ol-btn:focus-visible { box-shadow: 0 0 0 1px var(--wpgv-accent); }
+/* The icon is drawn here because admin-script.js replaces the text of this button while it works. */
+.wpgv-ol-btn--pdf::before { content: "\f463"; font: 16px/1 dashicons; }
+.wpgv-ol-btn--pdf:disabled { opacity: .7; cursor: progress; }
+.wpgv-ol-btn--pdf:disabled::before { animation: wpgv-ol-spin 1s linear infinite; }
+@keyframes wpgv-ol-spin { to { transform: rotate(360deg); } }
+.wpgv-action-inline-msg { display: block; margin-top: 4px; font-size: 12px; }
+.wpgv-ol-pdfs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; }
+.wpgv-ol-pdf { display: inline-flex; align-items: center; gap: 3px; color: var(--wpgv-accent); font-size: 12px; text-decoration: none; }
+.wpgv-ol-pdf .dashicons { color: var(--wpgv-danger); }
+.wpgv-ol-pdf:is(:hover, :focus-visible) { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wpgv-ol-btn--pdf:disabled::before { animation: none; }
+}
+
+/* Phone: WordPress shows the first column and opens the rest of a row on request. */
+@media screen and (max-width: 782px) {
+    .wpgv-ol-head { padding: 14px; }
+    .wpgv-ol-stat__value { font-size: 24px; }
+    .wpgv-ol-search { width: 100%; }
+    .wpgv-ol-search__field { flex: 1 1 0; min-width: 0; }
+    .wpgv-ol-search input[type="search"] { width: 100%; min-height: 40px; }
+    .wpgv-orders .button.wpgv-ol-search__submit { min-height: 40px; }
+    .wpgv-orders .wp-list-table :is(.column-id, .column-couponcode, .column-payment, .column-action) { width: auto; }
+    .wpgv-order-summary { display: block; margin-top: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+    .wpgv-orders .wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.column-primary):not(.check-column) { padding-left: 46px; }
+    .wpgv-orders .wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.column-primary):not(.check-column)::before { position: static; display: block; width: auto; margin-bottom: 4px; color: var(--wpgv-muted); font-size: 12px; font-weight: 600; }
+    .wpgv-order-action { width: 40px; height: 40px; }
+    .wpgv-ol-btn { height: 40px; padding: 0 12px; }
+    .wpgv-vd__copy { width: 32px; height: 32px; }
+}

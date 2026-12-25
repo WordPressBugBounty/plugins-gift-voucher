@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 
 ?>
 <div class="woocommerce-form-coupon-toggle">
-	<?php wc_print_notice(__('Have a gift voucher?', 'gift-voucher') . ' <a href="#" id="wpgv_show-gift-card">' . __('Click here to enter your gift voucher code', 'gift-voucher') . '</a>', 'notice'); ?>
+	<?php wc_print_notice(__('Have a gift card?', 'gift-voucher') . ' <a href="#" id="wpgv_show-gift-card">' . __('Click here to enter your gift card code', 'gift-voucher') . '</a>', 'notice'); ?>
 </div>
 
 <style>
@@ -31,7 +31,7 @@ if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 	<p><?php esc_html_e('If you have a gift card number, please apply it below.', 'gift-voucher'); ?></p>
 
 	<p class="form-row form-row-first">
-		<input type="text" name="wpgv_gift_card_number" class="input-text" placeholder="<?php esc_attr_e('Gift voucher code', 'gift-voucher'); ?>" id="wpgv-redeem-gift-voucher-number" value="" />
+		<input type="text" name="wpgv_gift_card_number" class="input-text" placeholder="<?php esc_attr_e('Gift card code', 'gift-voucher'); ?>" id="wpgv-redeem-gift-voucher-number" value="" />
 	</p>
 
 	<p class="form-row form-row-last">

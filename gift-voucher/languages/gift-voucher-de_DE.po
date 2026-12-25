@@ -1721,3 +1721,38 @@ msgstr "Dies ist ein Vorschau-Gutschein."
 
 #~ msgid "Pincode"
 #~ msgstr "Pincode"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Design auswählen"
+
+#: front.php
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+#: front.php
+msgid "Default"
+msgstr "Standard"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Preis: aufsteigend"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Preis: absteigend"
+
+#: front.php
+msgid "Selected design"
+msgstr "Ausgewähltes Design"
+
+#: front.php
+msgid "View larger"
+msgstr "Größer anzeigen"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s Design"
+msgstr[1] "%s Designs"

@@ -155,7 +155,7 @@ function wpgv_db_import_read_uploaded_payload()
 	if ($format > WPGV_DB_TRANSFER_FORMAT) {
 		return new WP_Error(
 			'wpgv_future_format',
-			__('This file was created by a newer version of the plugin. Please update Gift Voucher before importing it.', 'gift-voucher')
+			__('This file was created by a newer version of the plugin. Please update the plugin before importing it.', 'gift-voucher')
 		);
 	}
 
@@ -472,7 +472,7 @@ function wpgv_render_giftcard_db_import_panel($result = null)
 				<p>
 					<label>
 						<input type="checkbox" name="wpgv_import_db_remap" value="1" checked>
-						<?php esc_html_e('Try to reconnect gift cards to local templates and items with the same name.', 'gift-voucher'); ?>
+						<?php esc_html_e('Try to reconnect orders to the gift cards with the same name on this site.', 'gift-voucher'); ?>
 					</label>
 				</p>
 
@@ -481,7 +481,7 @@ function wpgv_render_giftcard_db_import_panel($result = null)
 					<ul>
 						<li><?php esc_html_e('Back up your database. Existing gift cards with the same ID will be overwritten in Merge mode.', 'gift-voucher'); ?></li>
 						<li><?php esc_html_e('PDF files are not part of the export. Copy wp-content/uploads/voucherpdfuploads/ across as well, otherwise PDF links will not open.', 'gift-voucher'); ?></li>
-						<li><?php esc_html_e('Plugin settings, templates and items are not imported. Set those up on this site first so gift cards can be reconnected to them.', 'gift-voucher'); ?></li>
+						<li><?php esc_html_e('Plugin settings and gift card designs are not imported. Set those up on this site first so orders can be reconnected to them.', 'gift-voucher'); ?></li>
 					</ul>
 				</div>
 
@@ -548,7 +548,7 @@ function wpgv_render_giftcard_db_import_result($result)
 	if ($result['references_remapped'] > 0) {
 		$lines[] = sprintf(
 			/* translators: %d: number of reconnected references. */
-			__('%d template, item or product reference was reconnected to this site.', 'gift-voucher'),
+			__('%d gift card or product reference was reconnected to this site.', 'gift-voucher'),
 			(int) $result['references_remapped']
 		);
 	}
@@ -564,7 +564,7 @@ function wpgv_render_giftcard_db_import_result($result)
 	if ($result['references_broken'] > 0) {
 		$lines[] = sprintf(
 			/* translators: %d: number of unresolved references. */
-			__('%d gift card reference could not be matched to a template, item or product on this site. Those gift cards may not render a PDF until you reassign them.', 'gift-voucher'),
+			__('%d order reference could not be matched to a gift card or product on this site. Those orders may not render a PDF until you reassign them.', 'gift-voucher'),
 			(int) $result['references_broken']
 		);
 	}

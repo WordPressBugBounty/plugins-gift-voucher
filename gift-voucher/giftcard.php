@@ -17,9 +17,9 @@ function wpgv_voucher_template_shortcode()
     $type_mode = get_value_mode_gift_card_function();
     //check show template mode giftcard
     if ($type_mode == 'landscape_giftcard') {
-        $mode_template_giftcard = $setting_options->landscape_mode_templates;
+        $mode_template_giftcard = wpgv_card_designs_on_sale($setting_options, 'landscape');
     } else {
-        $mode_template_giftcard = $setting_options->portrait_mode_templates;
+        $mode_template_giftcard = wpgv_card_designs_on_sale($setting_options, 'portrait');
     }
     $max_price_value = !empty($setting_options->voucher_max_value) ? $setting_options->voucher_max_value : 10000;
     $min_price_value = !empty($setting_options->voucher_min_value) ? $setting_options->voucher_min_value : 1;
@@ -176,6 +176,24 @@ function get_data_settings_voucher()
     return $setting_options;
 }
 
+/**
+ * The designs whose cards the [wpgv_giftcard] form shows: the list saved in the settings, and the
+ * designs added in 5.0.0. Those are added here, so an existing site can sell them without a change
+ * to its saved settings.
+ *
+ * @param object $settings    Row of the settings table.
+ * @param string $orientation 'landscape' or 'portrait'.
+ * @return string Filenames, separated by commas.
+ */
+function wpgv_card_designs_on_sale($settings, $orientation)
+{
+    $added = 'landscape' === $orientation
+        ? 'template-voucher-lanscape-16.png, template-voucher-lanscape-24.png, template-voucher-lanscape-32.png'
+        : 'template-voucher-portail-5.png, template-voucher-portail-14.png, template-voucher-portail-22.png';
+
+    return trim($settings->{$orientation . '_mode_templates'} . ', ' . $added, ', ');
+}
+
 // function get template voucher portail
 function get_data_template_voucher($type, $template_voucher, $category_voucher)
 {
@@ -252,7 +270,7 @@ function get_data_template_voucher($type, $template_voucher, $category_voucher)
         wp_reset_postdata();
         $html .= '</div>';
     } else {
-        $html .= '<div class="wpgv_no_voucher_found"><span>' . __('No Gift Voucher Found!', 'gift-voucher') . '</span></div>';
+        $html .= '<div class="wpgv_no_voucher_found"><span>' . __('No Gift Card Found!', 'gift-voucher') . '</span></div>';
     }
     return $html;
 }
@@ -260,8 +278,8 @@ function get_data_template_voucher($type, $template_voucher, $category_voucher)
 function getTemplateVoucherSlider()
 {
     $setting_options = get_data_settings_voucher(); // get data settings option
-    $portail_mode_templates = $setting_options->portrait_mode_templates;
-    $landscape_mode_templates = $setting_options->landscape_mode_templates;
+    $portail_mode_templates = wpgv_card_designs_on_sale($setting_options, 'portrait');
+    $landscape_mode_templates = wpgv_card_designs_on_sale($setting_options, 'landscape');
     $dataType = !empty($_POST['dataType']) ? sanitize_text_field($_POST['dataType']) : 'portrait';
     $dataCategory = !empty($_POST['dataCategory']) ? sanitize_text_field($_POST['dataCategory']) : '0';
     if ($dataType == 'landscape') {
@@ -547,7 +565,7 @@ function show_order_detail_voucher()
     $html .= '</div>';
     $html .= '<div class="order-info">';
     $html .= '<div class="order-info-content name-voucher">';
-    $html .= '<h5 class="title-order">' . __('Gift voucher', 'gift-voucher') . '</h5>';
+    $html .= '<h5 class="title-order">' . __('Gift card', 'gift-voucher') . '</h5>';
     $html .= '</div>';
     $html .= '<div class="price-voucher ' . get_position_currency_giftcard() . '">';
     $html .= '<span class="currency">' . $setting_options->currency . '</span>';
@@ -588,7 +606,7 @@ function show_overview_voucher_template()
     $html = '';
     $html .= '<div class="overview_voucher_template">';
     $html .= '<div class="order-voucher order-voucher-price ' . get_position_currency_giftcard() . '">';
-    $html .= '<span>' . __('Voucher value', 'gift-voucher') . '</span>';
+    $html .= '<span>' . __('Gift card value', 'gift-voucher') . '</span>';
     $html .= '<p class="value-price-voucher">' . $setting_options->currency . '<span class="price"></span></p>';
     $html .= '</div>';
     $html .= '<div class="order-voucher order-voucher-email">';

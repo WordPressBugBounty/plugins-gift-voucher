@@ -2,6 +2,8 @@
 
 if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 
+require_once(WPGIFT__PLUGIN_DIR . '/include/form-style.php');
+
 /**
  * What [wpgv_giftvoucher] shows when no voucher can be bought.
  *
@@ -16,17 +18,17 @@ if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 function wpgv_voucher_form_unavailable_html()
 {
     $html = '<div class="wpgv-form-unavailable"><p>'
-        . esc_html__('Gift vouchers are not available for purchase at the moment. Please check back later.', 'gift-voucher')
+        . esc_html__('Gift cards are not available for purchase at the moment. Please check back later.', 'gift-voucher')
         . '</p>';
 
     if (current_user_can('manage_options')) {
         if (wpgv_unified_cpt_enabled()) {
-            $how = __('Add a new gift card, set its Type to Gift Voucher and publish it.', 'gift-voucher');
+            $how = __('Add a new gift card, choose the design Image · [wpgv_giftvoucher] and publish it.', 'gift-voucher');
             $add_url = admin_url('post-new.php?post_type=voucher_template');
             $add_label = __('Add New Gift Card', 'gift-voucher');
             $list_url = admin_url('edit.php?post_type=voucher_template&wpgv_kind=template');
         } else {
-            $how = __('Add a voucher template and set it to Active.', 'gift-voucher');
+            $how = __('Add a template and set it to Active.', 'gift-voucher');
             $add_url = admin_url('admin.php?page=new-voucher-template');
             $add_label = __('Add New Template', 'gift-voucher');
             $list_url = admin_url('admin.php?page=voucher-templates');
@@ -34,14 +36,97 @@ function wpgv_voucher_form_unavailable_html()
 
         $html .= '<p class="wpgv-form-unavailable-admin"><strong>'
             . esc_html__('Only administrators see this:', 'gift-voucher') . '</strong> '
-            . esc_html__('this form has no gift voucher to offer, so nobody can buy from it.', 'gift-voucher') . ' '
+            . esc_html__('this form has no gift card to offer, so nobody can buy from it.', 'gift-voucher') . ' '
             . esc_html($how) . '<br>'
             . '<a href="' . esc_url($add_url) . '">' . esc_html($add_label) . '</a> | '
-            . '<a href="' . esc_url($list_url) . '">' . esc_html__('Check existing gift vouchers', 'gift-voucher') . '</a>'
+            . '<a href="' . esc_url($list_url) . '">' . esc_html__('Check existing gift cards', 'gift-voucher') . '</a>'
             . '</p>';
     }
 
     return $html . '</div>';
+}
+
+/**
+ * Step 1 of the form: the cards on sale, each with its whole picture, title, description and price,
+ * and the bar that shows the chosen card at the foot of the screen (voucher-script.js).
+ *
+ * @param object[] $cards   Rows of WPGV_Template_Repository::get_active_standard().
+ * @param int      $columns Cards per row, 3 or 4.
+ */
+function wpgv_voucher_form_cards_html($cards, $columns)
+{
+    $list = '';
+    $priced = 0;
+    foreach (array_values($cards) as $position => $card) {
+        $images = $card->image_style ? json_decode($card->image_style) : array();
+        $image_id = isset($images[0]) ? $images[0] : 0;
+        $image = wp_get_attachment_image_src($image_id, 'voucher-medium');
+        $image = $image ? $image[0] : get_option('wpgv_demoimageurl');
+        $full = wp_get_attachment_image_src($image_id, 'full');
+        $full = $full ? $full[0] : $image;
+
+        // Description and price come from the card's post; a card without one shows its title only.
+        $post_id = wpgv_find_post_by_legacy_template_id($card->id);
+        $description = $post_id ? (string) wpgv_item_meta($post_id, 'description') : '';
+        $price_html = '';
+        $pay = '';
+        $badge = '';
+        if ($post_id) {
+            $price = wpgv_item_meta($post_id, 'price');
+            $special = wpgv_item_meta($post_id, 'special_price');
+            $price_html = '<span class="wpgv-template-price">' . wpgv_item_price_html($post_id, $price, $special) . '</span>';
+            if (!wpgv_item_is_open_price($post_id)) {
+                $priced++;
+                $pay = (float) ($special ? $special : $price);
+                $discount = $special && (float) $price > 0 ? (int) round((1 - (float) $special / (float) $price) * 100) : 0;
+                if ($discount > 0) {
+                    $badge = '<span class="wpgv-template-badge">−' . esc_html(number_format_i18n($discount)) . '%</span>';
+                }
+            }
+        }
+
+        $list .= '<div class="vouchercol' . esc_attr($columns) . '" data-position="' . esc_attr($position) . '" data-price="' . esc_attr($pay) . '"><div class="sin-template">'
+            . '<label for="template_id' . esc_attr($card->id) . '">';
+        if ($image) {
+            $list .= '<span class="wpgv-template-media">'
+                . '<span class="wpgv-template-backdrop" aria-hidden="true" style="background-image:url(\'' . esc_url($image) . '\')"></span>'
+                . '<img src="' . esc_url($image) . '" alt="' . esc_attr($card->title) . '" loading="lazy">'
+                . $badge
+                . '<button type="button" class="wpgv-template-zoom" data-image="' . esc_url($full) . '" data-close-label="' . esc_attr__('Close', 'default') . '" aria-label="' . esc_attr__('View larger', 'gift-voucher') . '">' . wpgv_form_icon('zoom') . '</button>'
+                . '</span>';
+        } else {
+            $list .= '<span class="wpgv-template-placeholder" aria-hidden="true"></span>';
+        }
+        $list .= '<span class="wpgv-template-caption"><span class="wpgv-template-text">'
+            . '<span class="wpgv-template-title">' . esc_html($card->title) . '</span>'
+            . ($description !== '' ? '<span class="wpgv-template-desc">' . esc_html($description) . '</span>' : '')
+            . '</span>' . $price_html . '</span></label>'
+            . '<input type="radio" name="template_id" value="' . esc_attr($card->id) . '" id="template_id' . esc_attr($card->id) . '" class="required">'
+            . '</div></div>';
+    }
+
+    $count = count($cards);
+    /* translators: %s: number of gift card designs */
+    $count_text = sprintf(_n('%s design', '%s designs', $count, 'gift-voucher'), number_format_i18n($count));
+    $html = '<div class="wpgv-template-toolbar"><div>'
+        . '<span class="wpgv-template-heading-title">' . esc_html__('Choose a design', 'gift-voucher') . '</span>'
+        . '<span class="wpgv-template-heading-count">' . esc_html($count_text) . '</span></div>';
+    if ($priced > 1) {
+        // No name: the order is only for the eye and is not sent with the form.
+        $html .= '<label class="wpgv-template-sort"><span>' . esc_html__('Sort by', 'gift-voucher') . '</span><select class="wpgv-template-sort-select">'
+            . '<option value="default">' . esc_html__('Default', 'gift-voucher') . '</option>'
+            . '<option value="asc">' . esc_html__('Price: low to high', 'gift-voucher') . '</option>'
+            . '<option value="desc">' . esc_html__('Price: high to low', 'gift-voucher') . '</option>'
+            . '</select></label>';
+    }
+
+    return $html . '</div><div class="voucher-row">' . $list . '</div>'
+        . '<div class="wpgv-template-bar" aria-live="polite" hidden><div class="wpgv-template-bar-inner">'
+        . '<img class="wpgv-template-bar-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">'
+        . '<span class="wpgv-template-bar-text"><span class="wpgv-template-bar-label">' . esc_html__('Selected design', 'gift-voucher') . '</span><span class="wpgv-template-bar-title"></span></span>'
+        . '<span class="wpgv-template-bar-price"></span>'
+        . '<button type="button" class="wpgv-template-bar-next">' . esc_html__('Continue', 'gift-voucher') . wpgv_form_icon('arrow') . '</button>'
+        . '</div></div>';
 }
 
 // Add Voucher Shortcode
@@ -54,6 +139,7 @@ function wpgv_voucher_shortcode()
     $siteURL = str_replace($find, $replace, get_site_url());
     $voucher_table     = $wpdb->prefix . 'giftvouchers_list';
     $setting_table     = $wpdb->prefix . 'giftvouchers_setting';
+    wp_enqueue_style('wpgv-voucher-template-fonts-css'); // Poppins, served by the plugin
     wp_enqueue_style('wpgv-voucher-style');
 
     $template_options = WPGV_Template_Repository::get_active_standard();
@@ -83,11 +169,11 @@ function wpgv_voucher_shortcode()
                 <label>' . __('Buying For', 'gift-voucher') . '</label>
                 <div class="buying-options">
                     <div class="someone_else selected" data-value="someone_else">
-                        <img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/giftbox.png') . '">
+                        ' . wpgv_form_icon('gift') . '
                         <span>' . __('Someone Else', 'gift-voucher') . '</span>
                     </div>
                     <div class="yourself" data-value="yourself">
-                        <img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/users.png') . '">
+                        ' . wpgv_form_icon('users') . '
                         <span>' . __('Yourself', 'gift-voucher') . '</span>
                     </div>
                 </div>
@@ -125,7 +211,7 @@ function wpgv_voucher_shortcode()
     $wpgv_leftside_notice = (get_option('wpgv_leftside_notice') != '') ? get_option('wpgv_leftside_notice') : __('Cash payment is not possible. The terms and conditions apply.', 'gift-voucher');
 
     $voucher_value_html = (!$wpgv_hide_price) ? '<div class="voucherValueForm">
-                        <label>' . __('Voucher Value', 'gift-voucher') . '</label>
+                        <label>' . __('Gift Card Value', 'gift-voucher') . '</label>
                         <span class="currencySymbol"> ' . esc_attr($setting_options->currency) . ' </span>
                         <input type="text" name="voucherValueCard" class="voucherValueCard" readonly>
                     </div>' : '';
@@ -136,7 +222,7 @@ function wpgv_voucher_shortcode()
 
     $minVoucherValue = $setting_options->voucher_min_value ? $setting_options->voucher_min_value : 1;
     // translators: %s: minimum voucher value
-    $minVoucherValueMsg = $setting_options->voucher_min_value ? sprintf(__('(Min Voucher Value %s)', 'gift-voucher'), wpgv_price_format($setting_options->voucher_min_value)) : '';
+    $minVoucherValueMsg = $setting_options->voucher_min_value ? sprintf(__('(Min Gift Card Value %s)', 'gift-voucher'), wpgv_price_format($setting_options->voucher_min_value)) : '';
 
     $maxVoucherValue = $setting_options->voucher_max_value ? $setting_options->voucher_max_value : 10000;
     $custom_loader = $setting_options->custom_loader ? $setting_options->custom_loader : WPGIFT__PLUGIN_URL . '/assets/img/loader.gif';
@@ -172,12 +258,12 @@ function wpgv_voucher_shortcode()
         .buying-options div.selected, .shipping-options div.selected {
             background-color: #' . esc_attr($voucher_brcolor) . '!important;
         }
-        #voucher-multistep-form .content .voucherform .form-group input[type="text"],
-        #voucher-multistep-form .content .form-group input[type="email"],
-        #voucher-multistep-form .content .form-group input[type="tel"],
-        #voucher-multistep-form .content .form-group input[type="number"],
-        #voucher-multistep-form .content .form-group select,
-        #voucher-multistep-form .content .form-group textarea,
+        #voucher-multistep-form .content .voucherform .form-group input[type="text"]:focus,
+        #voucher-multistep-form .content .form-group input[type="email"]:focus,
+        #voucher-multistep-form .content .form-group input[type="tel"]:focus,
+        #voucher-multistep-form .content .form-group input[type="number"]:focus,
+        #voucher-multistep-form .content .form-group select:focus,
+        #voucher-multistep-form .content .form-group textarea:focus,
         #voucher-multistep-form .content .sin-template label.selectImage {
             border-color: #' . esc_attr($voucher_brcolor) . '!important;
         }
@@ -192,12 +278,12 @@ function wpgv_voucher_shortcode()
         #voucher-multistep-form.wizard>.content>.body.loading.current:after {
             content: url(' . esc_url($custom_loader) . ') !important;
         }
-    </style>';
+    </style>' . wpgv_form_accent_css('#voucher-multistep-form', $voucher_brcolor);
 
     $chooseStyle = '';
     if ($setting_options->is_style_choose_enable) {
         $voucher_styles = json_decode($setting_options->voucher_style);
-        $chooseStyle = '<label for="chooseStyle">' . __('Choose Voucher Style', 'gift-voucher') . ' <sup>*</sup></label><select name="chooseStyle" id="chooseStyle" class="required">';
+        $chooseStyle = '<label for="chooseStyle">' . __('Choose Gift Card Style', 'gift-voucher') . ' <sup>*</sup></label><select name="chooseStyle" id="chooseStyle" class="required">';
         foreach ($voucher_styles as $key => $value) {
             $chooseStyle .= '<option value="' . esc_attr($value) . '">' . __('Style', 'gift-voucher') . ' ' . esc_html(($value + 1)) . '</option>';
         }
@@ -233,7 +319,7 @@ function wpgv_voucher_shortcode()
                 <img class="uk-thumbnail" src="' . esc_url(get_option('wpgv_demoimageurl')) . '">
             </div>
             <div class="voucherBottomDiv">
-                <h2>' . __('Gift Voucher', 'gift-voucher') . '</h2>
+                <h2>' . __('Gift Card', 'gift-voucher') . '</h2>
                 <div class="uk-form-row">
                     <div class="nameFormLeft">
                         <label>' . __('Your Name', 'gift-voucher') . '</label>
@@ -269,7 +355,7 @@ function wpgv_voucher_shortcode()
                     <img class="uk-thumbnail" src="' . esc_url(get_option('wpgv_demoimageurl')) . '">
                 </div>
                 <div class="sidedetails">
-                    <h2>' . __('Gift Voucher', 'gift-voucher') . '</h2>
+                    <h2>' . __('Gift Card', 'gift-voucher') . '</h2>
                     <div class="nameFormLeft">
                         <label>' . __('Your Name', 'gift-voucher') . '</label>
                         <input type="text" name="forNameCard" class="forNameCard" readonly>
@@ -302,7 +388,7 @@ function wpgv_voucher_shortcode()
     $voucherstyle3 = '<div class="sideview secondRight secondRightDiv voucherstyle3">
         <div class="cardDiv">
             <div class="voucherBottomDiv">
-                <h2>' . __('Gift Voucher', 'gift-voucher') . '</h2>
+                <h2>' . __('Gift Card', 'gift-voucher') . '</h2>
                 <div class="cardImgTop">
                     <img class="uk-thumbnail" src="' . esc_url(get_option('wpgv_demoimageurl')) . '">
                 </div>
@@ -365,26 +451,9 @@ function wpgv_voucher_shortcode()
         <input type="hidden" name="wpgv_website_commission_price" id="website_commission_price" data-price="' . esc_html($wpgv_add_extra_charges) . '">
         <h3>' . __('Select Templates', 'gift-voucher') . '</h3>
         <fieldset>
-            <legend>' . __('Select Templates', 'gift-voucher') . '</legend><div class="voucher-row">';
-    foreach ($template_options as $key => $options) {
-
-        $images = $options->image_style ? json_decode($options->image_style) : ['', '', ''];
-        $image_attributes = wp_get_attachment_image_src($images[0], 'voucher-thumb');
-        $image = ($image_attributes) ? $image_attributes[0] : get_option('wpgv_demoimageurl');
-        // Description and price, shown like a gift item's. Kept outside the label:
-        // its <span> is the hover overlay for the title.
-        $template_meta = '';
-        $template_post = wpgv_find_post_by_legacy_template_id($options->id);
-        if ($template_post) {
-            $template_desc = (string) wpgv_item_meta($template_post, 'description');
-            $template_meta = '<div class="wpgv-template-meta">'
-                . ($template_desc !== '' ? '<p class="wpgv-template-desc">' . esc_html($template_desc) . '</p>' : '')
-                . '<div class="wpgv-template-price">' . wpgv_item_price_html($template_post, wpgv_item_meta($template_post, 'price'), wpgv_item_meta($template_post, 'special_price')) . '</div>'
-                . '</div>';
-        }
-        $html .= '<div class="vouchercol' . esc_html($setting_options->template_col) . '"><div class="sin-template"><label for="template_id' . esc_html($options->id) . '"><img src="' . esc_url($image) . '" width=""/><span>' . esc_html($options->title) . '</span></label>' . $template_meta . '<input type="radio" name="template_id" value="' . esc_attr($options->id) . '" id="template_id' . esc_html($options->id) . '" class="required"></div></div>';
-    }
-    $html .= '</div></fieldset>
+            <legend>' . __('Select Templates', 'gift-voucher') . '</legend>'
+        . wpgv_voucher_form_cards_html($template_options, $setting_options->template_col);
+    $html .= '</fieldset>
 
 	<h3>' . __('Personalize', 'gift-voucher') . '</h3>
 	<fieldset>
@@ -395,8 +464,8 @@ function wpgv_voucher_shortcode()
             </div>
             ' . $buying_for_html . '
             <div class="form-group">
-                <label for="voucherAmount">' . __('Voucher Value', 'gift-voucher') . ' <span class="wpgv-min-note">' . esc_html($minVoucherValueMsg) . '</span><sup>*</sup></label>
-                <span class="currencySymbol"> ' . esc_html($setting_options->currency) . ' </span>
+                <label for="voucherAmount">' . __('Gift Card Value', 'gift-voucher') . ' <span class="wpgv-min-note">' . esc_html($minVoucherValueMsg) . '</span><sup>*</sup></label>
+                <span class="currencySymbol ' . esc_attr($setting_options->currency_position) . '"> ' . esc_html($setting_options->currency) . ' </span>
                 <input type="number" name="voucherAmount" id="voucherAmount" class="required" min="' . esc_html($minVoucherValue) . '" max="' . esc_html($maxVoucherValue) . '">
                 <p class="wpgv-fixed-value-note" style="display:none"'
                 . ' data-fixed="' . esc_attr__('This template has a fixed value set by the shop.', 'gift-voucher') . '"'
@@ -480,18 +549,18 @@ function wpgv_voucher_shortcode()
                 <label><b>' . __('Shipping', 'gift-voucher') . '</b></label>
                 <div class="shipping-options">
                     <div class="shipping_as_email selected" data-value="shipping_as_email">
-                        <img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/envelope.png') . '">
+                        ' . wpgv_form_icon('envelope') . '
                         <span>' . __('Email', 'gift-voucher') . '</span>
                     </div>
                     <div class="shipping_as_post" data-value="shipping_as_post">
-                        <img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/delivery-truck.png') . '">
+                        ' . wpgv_form_icon('truck') . '
                         <span>' . __('Post', 'gift-voucher') . '</span>
                     </div>
                 </div>
                 <input type="hidden" name="shipping" id="shipping" value="' . esc_attr("shipping_as_email") . '">
             </div>
             <div class="form-group" id="wpgv-shipping_email">
-                <label for="shipping_email">' . __('Send the voucher to recipient email here', 'gift-voucher') . '</label>
+                <label for="shipping_email">' . __('Send the gift card to recipient email here', 'gift-voucher') . '</label>
                 <input type="email" name="shipping_email" id="shipping_email" class="form-field required">
             </div>
             <div class="form-group">
@@ -522,7 +591,7 @@ function wpgv_voucher_shortcode()
         $html .= '<div class="voucherform secondLeft">
             <input type="hidden" name="shipping" id="shipping" value="' . esc_attr("shipping_as_email") . '">
             <div class="form-group" id="wpgv-shipping_email">
-                <label for="shipping_email">' . __('Send the voucher to recipient email here', 'gift-voucher') . '</label>
+                <label for="shipping_email">' . __('Send the gift card to recipient email here', 'gift-voucher') . '</label>
                 <input type="email" name="shipping_email" id="shipping_email" class="form-field required">
             </div>
             <div class="form-group">
@@ -568,7 +637,7 @@ function wpgv_voucher_shortcode()
 		<div class="voucherform secondLeft">
 			<div class="paymentUserInfo">
                 <div class="full">
-                    <div class="labelInfo">' . __('Voucher Value', 'gift-voucher') . '</div>
+                    <div class="labelInfo">' . __('Gift Card Value', 'gift-voucher') . '</div>
                     ' . (($setting_options->currency_position == 'Left') ? '<div class="voucherAmountInfo">' . esc_html($setting_options->currency) . ' <span></span> </div>' : '<div class="voucherAmountInfo"> <span></span> ' . esc_html($setting_options->currency) . '</div>') . '
                 </div>
                 <div class="half">
@@ -590,7 +659,7 @@ function wpgv_voucher_shortcode()
                     <div class="voucherShippingInfo">' . __('Shipping via Email', 'gift-voucher') . '</div>
                 </div>
                 <div class="full shippingasemail">
-                    <div class="labelInfo">' . __('Send the voucher to recipient email here', 'gift-voucher') . '</div>
+                    <div class="labelInfo">' . __('Send the gift card to recipient email here', 'gift-voucher') . '</div>
                     <div class="voucherShippingEmailInfo"></div>
                 </div>
                 <div class="full">

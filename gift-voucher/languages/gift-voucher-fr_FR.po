@@ -1688,3 +1688,38 @@ msgstr ""
 #: front.php:44 giftitems.php:45
 msgid "Yourself"
 msgstr "Toi même"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Choisissez un design"
+
+#: front.php
+msgid "Sort by"
+msgstr "Trier par"
+
+#: front.php
+msgid "Default"
+msgstr "Par défaut"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Prix : croissant"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Prix : décroissant"
+
+#: front.php
+msgid "Selected design"
+msgstr "Design sélectionné"
+
+#: front.php
+msgid "View larger"
+msgstr "Agrandir"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s design"
+msgstr[1] "%s designs"

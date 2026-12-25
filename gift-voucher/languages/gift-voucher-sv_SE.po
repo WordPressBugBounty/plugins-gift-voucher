@@ -1703,3 +1703,38 @@ msgstr "Detta är en förhandsbevis."
 
 #~ msgid "Pincode"
 #~ msgstr "Pinkod"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Välj en design"
+
+#: front.php
+msgid "Sort by"
+msgstr "Sortera efter"
+
+#: front.php
+msgid "Default"
+msgstr "Standard"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Pris: lägst först"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Pris: högst först"
+
+#: front.php
+msgid "Selected design"
+msgstr "Vald design"
+
+#: front.php
+msgid "View larger"
+msgstr "Visa större"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s design"
+msgstr[1] "%s designer"

@@ -241,7 +241,7 @@ function wpgv__doajax_gift_card_pdf_save_func()
 		'template_id' => $idVoucher,
 	));
 	$order_key = wpgv_create_voucher_order_key($lastid);
-	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Voucher ordered by ' . $for . ', Message: ' . $message);
+	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Gift card ordered by ' . $for . ', Message: ' . $message);
 	$titleVoucher = $template_title ? $template_title : get_the_title($idVoucher);
 	//shipping as post
 	$value = $priceVoucher + $wpgv_add_extra_charges + $shipping_charges;

@@ -67,7 +67,7 @@ function wpgv__doajax_item_pdf_save_func()
 
 	$itemid = (int) $itemid;
 	if (!wpgv_is_purchasable_gift_item($itemid)) {
-		wp_send_json_error(array('message' => __('Invalid gift item selected.', 'gift-voucher')), 400);
+		wp_send_json_error(array('message' => __('Invalid gift card selected.', 'gift-voucher')), 400);
 		wp_die();
 	}
 
@@ -77,7 +77,7 @@ function wpgv__doajax_item_pdf_save_func()
 	if ($catid > 0) {
 		$term = get_term($catid, WPGV_CATEGORY_TAXONOMY);
 		if (!$term || is_wp_error($term)) {
-			wp_send_json_error(array('message' => __('Invalid gift item category.', 'gift-voucher')), 400);
+			wp_send_json_error(array('message' => __('Invalid gift card category.', 'gift-voucher')), 400);
 			wp_die();
 		}
 	}
@@ -190,7 +190,7 @@ function wpgv__doajax_item_pdf_save_func()
 			));
 			break;
 		default:
-			$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid voucher style selected.', 'gift-voucher'));
+			$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid gift card style selected.', 'gift-voucher'));
 			break;
 	}
 
@@ -238,7 +238,7 @@ function wpgv__doajax_item_pdf_save_func()
 		'style' => $voucher_style,
 	));
 	$order_key = wpgv_create_voucher_order_key($lastid);
-	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Voucher ordered by ' . $for . ', Message: ' . $message);
+	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Gift card ordered by ' . $for . ', Message: ' . $message);
 
 	// $shipping_charges was resolved before the insert. The loop that used to sit
 	// here indexed $preshipping_method[1] without checking it existed, and treated

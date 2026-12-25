@@ -2052,3 +2052,38 @@ msgstr ""
 #~ "Digite o endereço de e-mail (ou endereços, separados por vírgula) que "
 #~ "deve receber a notificação de e-mail do cartão de presente quando há um "
 #~ "problema de envio para o destinatário."
+
+#: front.php
+msgid "Choose a design"
+msgstr "Escolha um design"
+
+#: front.php
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: front.php
+msgid "Default"
+msgstr "Padrão"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Preço: do menor para o maior"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Preço: do maior para o menor"
+
+#: front.php
+msgid "Selected design"
+msgstr "Design selecionado"
+
+#: front.php
+msgid "View larger"
+msgstr "Ver maior"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s design"
+msgstr[1] "%s designs"

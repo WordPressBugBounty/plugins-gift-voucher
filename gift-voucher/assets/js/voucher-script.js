@@ -13,6 +13,8 @@ jQuery(document).ready(function ($) {
         headerTag: "h3",
         bodyTag: "fieldset",
         transitionEffect: "slideLeft",
+        // The title in its own span, so a phone can show the current one only.
+        titleTemplate: '<span class="number">#index#</span> <span class="wpgv-step-title">#title#</span>',
         onStepChanging: function (event, currentIndex, newIndex) {
             // Always allow previous action even if the current form is not valid!
             if (currentIndex > newIndex) {
@@ -75,7 +77,27 @@ jQuery(document).ready(function ($) {
             previous: frontend_ajax_object.previous,
         }
     }).validate({
-        errorPlacement: function errorPlacement(error, element) { element.before(error); },
+        // Under its field; "no card chosen" once above the cards; before a checkbox or radio.
+        errorPlacement: function errorPlacement(error, element) {
+            if (element.is('[name="template_id"]')) {
+                error.attr('role', 'alert').addClass('wpgv-template-error');
+                element.closest('fieldset').find('.voucher-row').first().before(error);
+            } else if (element.is(':radio, :checkbox')) {
+                element.before(error);
+            } else {
+                element.after(error);
+            }
+        },
+        // The cards may fill the screen, with that message out of sight above them.
+        invalidHandler: function (event, validator) {
+            var $error = $('#template_id-error');
+            if (validator.invalid.template_id && $error.is(':visible')) {
+                var top = $error.offset().top - 120;
+                if (top < $(window).scrollTop()) {
+                    $('html, body').animate({ scrollTop: top }, 250);
+                }
+            }
+        },
         rules: {
             template_id: {
                 required: true,
@@ -106,10 +128,91 @@ jQuery(document).ready(function ($) {
         $('.voucherstyle' + (parseInt($(this).val()) + 1)).show();
 
     });
-    $('.sin-template label').on('click', function () {
+    // On the radio, not the label: the keyboard chooses a card too, and the magnifier does not.
+    form.on('change', 'input[name="template_id"]', function () {
         $('.sin-template label').removeClass('selectImage');
-        $(this).addClass('selectImage');
+        $(this).closest('.sin-template').children('label').addClass('selectImage');
     });
+
+    // Step 1: price sort, larger view, and the bar with the chosen card. Nothing here is sent.
+    (function () {
+        var $row = form.find('.voucher-row').has('.sin-template').first();
+        var $bar = form.find('.wpgv-template-bar');
+        if (!$row.length || !$bar.length) {
+            return;
+        }
+
+        form.on('change', '.wpgv-template-sort-select', function () {
+            var order = this.value;
+            var $cards = $row.children('[data-position]').get();
+            $cards.sort(function (a, b) {
+                var one = parseFloat(a.getAttribute('data-price')), two = parseFloat(b.getAttribute('data-price'));
+                if (order !== 'default' && isNaN(one) !== isNaN(two)) {
+                    return isNaN(one) ? 1 : -1; // "Enter your amount" has no price: last
+                }
+                if (order !== 'default' && !isNaN(one) && one !== two) {
+                    return order === 'asc' ? one - two : two - one;
+                }
+                return a.getAttribute('data-position') - b.getAttribute('data-position');
+            });
+            $row.append($cards);
+        });
+
+        // The button sits inside the card's label: it must not choose the card.
+        form.on('click', '.wpgv-template-zoom', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $button = $(this);
+            var $close = $('<button type="button" class="wpgv-template-lightbox-close">&times;</button>').attr('aria-label', $button.attr('data-close-label'));
+            var $box = $('<div class="wpgv-template-lightbox" role="dialog" aria-modal="true"></div>')
+                .append($close, $('<img alt="">').attr('src', $button.attr('data-image')));
+            var shut = function () {
+                $box.remove();
+                $(document).off('keydown.wpgvLightbox');
+                $button.trigger('focus');
+            };
+            $box.on('click', shut);
+            $(document).on('keydown.wpgvLightbox', function (event) {
+                if (event.key === 'Escape') {
+                    shut();
+                } else if (event.key === 'Tab') {
+                    event.preventDefault(); // Close is the only control
+                    $close.trigger('focus');
+                }
+            });
+            $('body').append($box);
+            $close.trigger('focus');
+        });
+
+        // Hidden while the form's own Back / Next are on screen.
+        var $actions = form.find('.actions');
+        var actionsInView = false;
+        var syncBar = function () {
+            $bar.toggleClass('is-visible', $row.find('input:checked').length > 0 && !actionsInView);
+        };
+        form.on('change', 'input[name="template_id"]', function () {
+            var $card = $(this).closest('.sin-template');
+            var image = $card.find('.wpgv-template-media img').attr('src');
+            $bar.find('.wpgv-template-bar-title').text($card.find('.wpgv-template-title').text());
+            $bar.find('.wpgv-template-bar-price').text($card.find('.wpgv-template-price > span').text());
+            $bar.find('.wpgv-template-bar-image').attr('src', image || '').toggle(Boolean(image));
+            if ($bar.prop('hidden')) {
+                $bar.prop('hidden', false);
+                $bar[0].offsetWidth; // so that it slides in
+            }
+            syncBar();
+        });
+        if ($actions.length && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                actionsInView = entries[entries.length - 1].isIntersecting;
+                syncBar();
+            }).observe($actions[0]);
+        }
+        $bar.on('click', '.wpgv-template-bar-next', function () {
+            $actions.find('a[href="#next"]').trigger('click');
+        });
+    })();
+
     var $autoyourname = $('#autoyourname'),
         $wpgv_total_price = $('#total_price'),
         $website_commission_price = $('#website_commission_price'),

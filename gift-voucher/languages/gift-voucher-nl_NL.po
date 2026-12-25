@@ -1678,3 +1678,38 @@ msgstr "Dit is een voorbeeld cadeaubon."
 
 #~ msgid "http://www.telberia.com/"
 #~ msgstr "http://www.telberia.com/"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Kies een ontwerp"
+
+#: front.php
+msgid "Sort by"
+msgstr "Sorteren op"
+
+#: front.php
+msgid "Default"
+msgstr "Standaard"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Prijs: laag naar hoog"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Prijs: hoog naar laag"
+
+#: front.php
+msgid "Selected design"
+msgstr "Geselecteerd ontwerp"
+
+#: front.php
+msgid "View larger"
+msgstr "Groter bekijken"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s ontwerp"
+msgstr[1] "%s ontwerpen"

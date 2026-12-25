@@ -99,44 +99,15 @@ function wpgv_get_voucher_template_kind_by_guess($voucher_data)
 }
 
 /**
- * Returns voucher order data + resolved template data for the admin regenerate-PDF modal.
- * The JS uses this to render the Konva canvas with real order values before capturing.
+ * Everything the browser needs to draw a designed gift card (wpgv_draw_card() in admin-script.js).
+ *
+ * @param object      $voucher_data Row of giftvouchers_list, or an object with the same fields.
+ * @param int         $template_id  Post ID of the gift card.
+ * @param object|null $setting_opts Row of giftvouchers_setting.
+ * @return array
  */
-function wpgv_admin_get_voucher_regen_data_func()
+function wpgv_get_card_drawing($voucher_data, $template_id, $setting_opts)
 {
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(array('message' => __('Permission denied.', 'gift-voucher')));
-    }
-
-    $voucher_id = isset($_POST['voucher_id']) ? intval($_POST['voucher_id']) : 0;
-    if (!$voucher_id) {
-        wp_send_json_error(array('message' => __('Invalid voucher ID.', 'gift-voucher')));
-    }
-
-    check_ajax_referer('wpgv_regen_modern_pdf_' . $voucher_id, 'nonce');
-
-    global $wpdb;
-    $voucher_table  = $wpdb->prefix . 'giftvouchers_list';
-    $setting_table  = $wpdb->prefix . 'giftvouchers_setting';
-    $voucher_data   = $wpdb->get_row($wpdb->prepare("SELECT * FROM $voucher_table WHERE id = %d", $voucher_id));
-    $setting_opts   = $wpdb->get_row("SELECT * FROM $setting_table WHERE id = 1");
-
-    if (!$voucher_data) {
-        wp_send_json_error(array('message' => __('Voucher not found.', 'gift-voucher')));
-    }
-
-    $template_info = wpgv_get_voucher_template_kind($voucher_data);
-    if ($template_info['kind'] !== 'modern') {
-        wp_send_json_error(array(
-            'message' => __('Not a modern order. Use the standard voucher PDF regeneration flow instead.', 'gift-voucher'),
-            'kind'    => $template_info['kind'],
-        ));
-    }
-
-    $template_id = intval($template_info['template_id']) > 0
-        ? intval($template_info['template_id'])
-        : 0;
-
     // ── Template picture and Konva JSON ──────────────────────────────────────
     // The same files the [wpgv_giftcard] form draws the card from (getSelectTemplateVoucher()
     // in giftcard.php), so the regenerated card looks like the one the customer bought.
@@ -186,11 +157,11 @@ function wpgv_admin_get_voucher_regen_data_func()
     $currency = isset($setting_opts->currency) ? (string) $setting_opts->currency : '';
     $currency_right = isset($setting_opts->currency_position) && $setting_opts->currency_position !== 'Left';
 
-    wp_send_json_success(array(
+    return array(
         // Order data
-        'voucher_id'   => $voucher_id,
         'template_id'  => $template_id,
-        'to_name'      => $voucher_data->to_name,
+        // A card bought for oneself has no recipient: its "Gift To" line shows the buyer.
+        'to_name'      => $voucher_data->to_name === '' && $voucher_data->buying_for === 'yourself' ? $voucher_data->from_name : $voucher_data->to_name,
         'from_name'    => $voucher_data->from_name,
         'amount'       => $voucher_data->amount,
         'amount_text'  => $currency_right ? $amount_text . $currency : $currency . $amount_text,
@@ -211,7 +182,49 @@ function wpgv_admin_get_voucher_regen_data_func()
         'date_of'      => __('Date', 'gift-voucher'),
         'counpon'      => __('Coupon', 'gift-voucher'),
         'value_text'   => __('Value', 'gift-voucher'),
-    ));
+    );
+}
+
+/**
+ * Returns voucher order data + resolved template data for the admin regenerate-PDF modal.
+ * The JS uses this to render the Konva canvas with real order values before capturing.
+ */
+function wpgv_admin_get_voucher_regen_data_func()
+{
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(array('message' => __('Permission denied.', 'gift-voucher')));
+    }
+
+    $voucher_id = isset($_POST['voucher_id']) ? intval($_POST['voucher_id']) : 0;
+    if (!$voucher_id) {
+        wp_send_json_error(array('message' => __('Invalid gift card ID.', 'gift-voucher')));
+    }
+
+    check_ajax_referer('wpgv_regen_modern_pdf_' . $voucher_id, 'nonce');
+
+    global $wpdb;
+    $voucher_table  = $wpdb->prefix . 'giftvouchers_list';
+    $setting_table  = $wpdb->prefix . 'giftvouchers_setting';
+    $voucher_data   = $wpdb->get_row($wpdb->prepare("SELECT * FROM $voucher_table WHERE id = %d", $voucher_id));
+    $setting_opts   = $wpdb->get_row("SELECT * FROM $setting_table WHERE id = 1");
+
+    if (!$voucher_data) {
+        wp_send_json_error(array('message' => __('Gift card not found.', 'gift-voucher')));
+    }
+
+    $template_info = wpgv_get_voucher_template_kind($voucher_data);
+    if ($template_info['kind'] !== 'modern') {
+        wp_send_json_error(array(
+            'message' => __('Not a designed gift card order. Use the standard PDF regeneration flow instead.', 'gift-voucher'),
+            'kind'    => $template_info['kind'],
+        ));
+    }
+
+    $template_id = intval($template_info['template_id']) > 0
+        ? intval($template_info['template_id'])
+        : 0;
+
+    wp_send_json_success(array('voucher_id' => $voucher_id) + wpgv_get_card_drawing($voucher_data, $template_id, $setting_opts));
 }
 add_action('wp_ajax_wpgv_admin_get_voucher_regen_data', 'wpgv_admin_get_voucher_regen_data_func');
 
@@ -228,7 +241,7 @@ function wpgv_admin_regenerate_modern_pdf_func()
 
     $voucher_id = isset($_POST['voucher_id']) ? intval($_POST['voucher_id']) : 0;
     if (!$voucher_id) {
-        wp_send_json_error(array('message' => __('Invalid voucher ID.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Invalid gift card ID.', 'gift-voucher')));
     }
 
     check_ajax_referer('wpgv_regen_modern_pdf_' . $voucher_id, 'nonce');
@@ -238,16 +251,16 @@ function wpgv_admin_regenerate_modern_pdf_func()
     $voucher_data  = $wpdb->get_row($wpdb->prepare("SELECT * FROM $voucher_table WHERE id = %d", $voucher_id));
 
     if (!$voucher_data) {
-        wp_send_json_error(array('message' => __('Voucher not found.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Gift card not found.', 'gift-voucher')));
     }
     if ($voucher_data->payment_status !== 'Paid') {
-        wp_send_json_error(array('message' => __('Voucher is not paid.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Gift card is not paid.', 'gift-voucher')));
     }
 
     $template_info = wpgv_get_voucher_template_kind($voucher_data);
     if ($template_info['kind'] !== 'modern') {
         wp_send_json_error(array(
-            'message' => __('This is not a modern gift card order. Use the standard voucher PDF regeneration flow instead.', 'gift-voucher'),
+            'message' => __('This is not a designed gift card order. Use the standard PDF regeneration flow instead.', 'gift-voucher'),
             'kind'    => $template_info['kind'],
         ));
     }

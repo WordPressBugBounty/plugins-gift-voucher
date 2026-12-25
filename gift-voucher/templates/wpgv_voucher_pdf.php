@@ -13,7 +13,7 @@ $action = sanitize_text_field(wp_unslash($_GET['action']));
 $nonce = sanitize_text_field(wp_unslash($_GET['nonce']));
 
 if ($action === 'preview' && wp_verify_nonce($nonce, 'voucher_form_verify')) {
-	$watermark = __('This is a preview voucher.', 'gift-voucher');
+	$watermark = __('This is a preview gift card.', 'gift-voucher');
 } else {
 	wp_die(esc_html__('Security check failed', 'gift-voucher'));
 }
@@ -84,7 +84,7 @@ switch ($voucher_style) {
 		));
 		break;
 	default:
-		$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid voucher style selected.', 'gift-voucher'));
+		$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid gift card style selected.', 'gift-voucher'));
 		break;
 }
 

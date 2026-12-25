@@ -13,8 +13,9 @@ $wpgv_tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
 $wpgv_is_import_tab = ('import-db' === $wpgv_tab);
 $wpgv_import_result = $wpgv_is_import_tab ? wpgv_handle_giftcard_db_import() : null;
 ?>
-<div class="wrap voucher-page">
-	<h1><?php echo esc_html_e('Voucher Orders', 'gift-voucher') ?></h1><br>
+<div class="wrap voucher-page wpgv-orders">
+	<h1><?php echo esc_html_e('Gift Card Orders', 'gift-voucher') ?></h1><br>
+	<?php WPGV_Voucher_List::action_notice(); ?>
 	<div class="image-banner" style="margin-bottom: 10px;">
 		<a href="https://www.wp-giftcard.com/" target="_blank"><img src="<?php echo esc_url(WPGIFT__PLUGIN_URL . '/assets/img/banner6.png'); ?>" style="width: 100%;"></a>
 	</div>
@@ -37,35 +38,57 @@ $wpgv_import_result = $wpgv_is_import_tab ? wpgv_handle_giftcard_db_import() : n
 		}
 		do_wpgv_check_voucher_status();
 		$num_fields = count($columns);
-		if ($num_fields > 0) { ?>
-			<div class="total-unused">
-				<div class="count"><span><?php echo esc_html($num_fields) ?></span><?php echo esc_html_e('Unused Gift Vouchers', 'gift-voucher'); ?></div>
-				<div class="amount">
-					<span><?php echo esc_html(wpgv_price_format($amount)); ?></span>
-					<?php echo esc_html__('Total Unused Voucher Amount', 'gift-voucher'); ?>
+		// The type shown now stays when searching, or a search quietly lists every type again.
+		$wpgv_view = array();
+		if ($items) {
+			$wpgv_view['items'] = '1';
+		}
+		if ($woocommerce) {
+			$wpgv_view['woocommerce'] = '1';
+		}
+		$wpgv_search_type = isset($_GET['wpgv_type']) ? sanitize_text_field(wp_unslash($_GET['wpgv_type'])) : '';
+		if (in_array($wpgv_search_type, array('vouchers', 'templates', 'items'), true)) {
+			$wpgv_view['wpgv_type'] = $wpgv_search_type;
+		}
+		?>
+		<div class="wpgv-ol-head">
+			<div class="wpgv-ol-stats">
+				<div class="wpgv-ol-stat">
+					<span class="wpgv-ol-stat__value"><?php echo esc_html(number_format_i18n($num_fields)); ?></span>
+					<span class="wpgv-ol-stat__label"><?php esc_html_e('Unused Gift Cards', 'gift-voucher'); ?></span>
 				</div>
-
-				<form action="<?php echo esc_url(admin_url('admin.php')); ?>">
-					<input type="hidden" name="page" value="<?php echo esc_html("vouchers-lists"); ?>">
-					<?php if ($items): ?><input type="hidden" name="items" value="<?php echo esc_html("1"); ?>"><?php endif; ?>
-					<?php if ($woocommerce): ?><input type="hidden" name="woocommerce" value="<?php echo esc_html("1"); ?>"><?php endif; ?>
-					<?php // Keep the Type filter when searching, or a search quietly lists every type again.
-					$wpgv_search_type = isset($_GET['wpgv_type']) ? sanitize_text_field(wp_unslash($_GET['wpgv_type'])) : '';
-					if (in_array($wpgv_search_type, array('vouchers', 'templates', 'items'), true)): ?><input type="hidden" name="wpgv_type" value="<?php echo esc_attr($wpgv_search_type); ?>"><?php endif; ?>
-					<input type="hidden" name="search" value="<?php echo esc_html("1"); ?>">
-					<input type="text" name="voucher_code" autocomplete="off" placeholder="<?php echo esc_attr__('Search by Gift voucher code or email', 'gift-voucher'); ?>" value="<?php echo esc_html($voucher_code); ?>" style="width: 400px;">
-					<input type="submit" class="button button-primary" value="<?php echo esc_attr__("Search", 'gift-voucher'); ?>">
-				</form>
+				<div class="wpgv-ol-stat">
+					<span class="wpgv-ol-stat__value"><?php echo esc_html(wpgv_price_format($amount)); ?></span>
+					<span class="wpgv-ol-stat__label"><?php esc_html_e('Total Unused Gift Card Amount', 'gift-voucher'); ?></span>
+				</div>
 			</div>
-		<?php } ?>
-		<!-- <a href="<?php echo esc_url(admin_url('edit.php')); ?>?post_type=wpgv_voucher_product&page=import-orders" class="button button-primary" style="display: inline-block;padding: 0 10px;float:right;"><?php echo esc_html_e('Import Vouchers', 'gift-voucher') ?></a> -->
-		<h2 class="nav-tab-wrapper">
-			<a class="nav-tab <?php if (!$woocommerce && !$wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="?page=vouchers-lists"><?php echo esc_html_e('Orders', 'gift-voucher') ?></a>
-			<a class="nav-tab <?php if ($woocommerce && !$wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="?page=vouchers-lists&woocommerce=1"><?php echo esc_html_e('WooCommerce Orders', 'gift-voucher') ?></a>
-			<a class="nav-tab" href="<?php echo esc_url(admin_url('admin.php?page=wpgv-add-order')); ?>"><?php esc_html_e('Add Order', 'gift-voucher'); ?></a>
-			<a class="nav-tab" href="<?php echo esc_url(wpgv_db_transfer_export_url()); ?>"><?php echo esc_html_e('Export Database', 'gift-voucher') ?></a>
-			<a class="nav-tab <?php if ($wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="<?php echo esc_url(wpgv_db_transfer_import_url()); ?>"><?php echo esc_html_e('Import Database', 'gift-voucher') ?></a>
-		</h2>
+			<form class="wpgv-ol-search" role="search" action="<?php echo esc_url(admin_url('admin.php')); ?>">
+				<input type="hidden" name="page" value="vouchers-lists">
+				<?php foreach ($wpgv_view as $wpgv_name => $wpgv_value) : ?>
+					<input type="hidden" name="<?php echo esc_attr($wpgv_name); ?>" value="<?php echo esc_attr($wpgv_value); ?>">
+				<?php endforeach; ?>
+				<input type="hidden" name="search" value="1">
+				<span class="wpgv-ol-search__field">
+					<span class="dashicons dashicons-search" aria-hidden="true"></span>
+					<input type="search" name="voucher_code" autocomplete="off" aria-label="<?php esc_attr_e('Search orders', 'gift-voucher'); ?>" placeholder="<?php esc_attr_e('Search by gift card code or email', 'gift-voucher'); ?>" value="<?php echo esc_attr($voucher_code); ?>">
+				</span>
+				<button type="submit" class="button button-primary wpgv-ol-search__submit"><?php esc_html_e('Search', 'gift-voucher'); ?></button>
+				<?php if ('' !== $voucher_code) : ?>
+					<a class="wpgv-ol-search__clear" href="<?php echo esc_url(add_query_arg(array('page' => 'vouchers-lists') + $wpgv_view, admin_url('admin.php'))); ?>"><?php esc_html_e('Clear search', 'gift-voucher'); ?></a>
+				<?php endif; ?>
+			</form>
+		</div>
+		<div class="wpgv-ol-nav">
+			<h2 class="nav-tab-wrapper">
+				<a class="nav-tab <?php if (!$woocommerce && !$wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="?page=vouchers-lists"><?php esc_html_e('Orders', 'gift-voucher'); ?></a>
+				<a class="nav-tab <?php if ($woocommerce && !$wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="?page=vouchers-lists&woocommerce=1"><?php esc_html_e('WooCommerce Orders', 'gift-voucher'); ?></a>
+			</h2>
+			<div class="wpgv-ol-tools">
+				<a class="nav-tab" href="<?php echo esc_url(admin_url('admin.php?page=wpgv-add-order')); ?>"><?php esc_html_e('Add Order', 'gift-voucher'); ?></a>
+				<a class="nav-tab" href="<?php echo esc_url(wpgv_db_transfer_export_url()); ?>" data-wpgv-download="<?php esc_attr_e('The export file is being prepared. The download starts in a moment.', 'gift-voucher'); ?>"><?php esc_html_e('Export Database', 'gift-voucher'); ?></a>
+				<a class="nav-tab <?php if ($wpgv_is_import_tab): ?>nav-tab-active<?php endif; ?>" href="<?php echo esc_url(wpgv_db_transfer_import_url()); ?>"><?php esc_html_e('Import Database', 'gift-voucher'); ?></a>
+			</div>
+		</div>
 		<div id="post-body" class="metabox-holder">
 			<div id="post-body-content">
 				<?php if ($wpgv_is_import_tab) : ?>

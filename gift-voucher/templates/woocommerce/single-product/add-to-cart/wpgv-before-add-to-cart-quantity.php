@@ -89,7 +89,7 @@ $is_order_form_enable = $options->is_order_form_enable;
     </div>
 
     <div class="wpgv-field-container" style="<?php echo esc_attr($is_order_form_enable == 1 ? '' : 'display: none;'); ?>">
-        <label for="wpgv_recipient_email" class="wpgv-label"><?php echo esc_html__('Send the voucher to recipient email here', 'gift-voucher'); ?></label>
+        <label for="wpgv_recipient_email" class="wpgv-label"><?php echo esc_html__('Send the gift card to recipient email here', 'gift-voucher'); ?></label>
         <input type="email" id="wpgv_recipient_email" name="wpgv_recipient_email" class="wpgv-input-text" value="" <?php echo esc_attr($is_order_form_enable == 1 ? 'required' : ''); ?>>
     </div>
 

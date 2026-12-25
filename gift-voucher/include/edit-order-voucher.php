@@ -145,7 +145,7 @@ function update_voucher_price()
             $balance = (float) $wpdb->get_var($wpdb->prepare("SELECT IFNULL(SUM(amount), 0) FROM `{$giftvouchers_activity}` WHERE `voucher_id` = %d", $voucher_id));
             $change = max($data_price - (float) $voucher->amount, -max($balance, 0));
             if (abs($change) >= 0.00001) {
-                WPGV_Gift_Voucher_Activity::record($voucher_id, 'transaction', $change, 'Voucher price changed by an administrator.');
+                WPGV_Gift_Voucher_Activity::record($voucher_id, 'transaction', $change, 'Gift card price changed by an administrator.');
             }
         }
         wp_send_json_success('Price updated successfully');

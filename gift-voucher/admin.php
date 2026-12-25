@@ -147,7 +147,7 @@ class WPGiftVoucherAdminPages
 		}
 
 		wp_enqueue_style('wp-color-picker');
-		wp_enqueue_style('voucher-style', WPGIFT__PLUGIN_URL . '/assets/css/admin-style.css');
+		wp_enqueue_style('voucher-style', WPGIFT__PLUGIN_URL . '/assets/css/admin-style.css', array(), WPGIFT_VERSION);
 		wp_enqueue_script('konva-js', WPGIFT__PLUGIN_URL . '/assets/js/konva.min.js', array('jquery'), 'v8.0.4', true);
 		wp_enqueue_script('voucher-script', WPGIFT__PLUGIN_URL  . '/assets/js/admin-script.js', array('wp-color-picker', 'konva-js'), WPGIFT_VERSION, true);
 		wp_localize_script('voucher-script', 'WPGiftAjax', array(
@@ -156,11 +156,83 @@ class WPGiftVoucherAdminPages
 			// Loaded only when a gift card PDF is regenerated, so the admin screens fetch nothing from outside.
 			'cardFontCss' => WPGIFT__PLUGIN_URL . '/assets/css/voucher-template-fonts.css?ver=' . WPGIFT_VERSION,
 			'messages' => array(
-				'invalidAmount' => __('Please enter a valid voucher amount.', 'gift-voucher'),
+				'invalidAmount' => __('Please enter a valid gift card amount.', 'gift-voucher'),
 				'requestFailed' => __('Request failed. Please try again.', 'gift-voucher'),
-				'successPrefix' => __('Voucher updated:', 'gift-voucher'),
+				'successPrefix' => __('Gift card updated:', 'gift-voucher'),
+				'showKey' => __('Show key', 'gift-voucher'),
+				'hideKey' => __('Hide key', 'gift-voucher'),
 			),
 		));
+
+		wp_enqueue_script('wpgv-admin-busy', WPGIFT__PLUGIN_URL . '/assets/js/admin-busy.js', array('jquery'), WPGIFT_VERSION, true);
+		wp_localize_script('wpgv-admin-busy', 'wpgvBusyTexts', array(
+			'working' => __('Please wait…', 'gift-voucher'),
+		));
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: which admin page is open.
+		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+		if ('voucher-setting' === $page) {
+			require_once WPGIFT__PLUGIN_DIR . '/include/settings-layout.php';
+			wp_enqueue_style('wpgv-admin-settings', WPGIFT__PLUGIN_URL . '/assets/css/admin-settings.css', array('voucher-style'), WPGIFT_VERSION);
+			// In the head: the page calls wpgvSettingsBuild() before the footer starts the editors.
+			wp_enqueue_script('wpgv-admin-settings', WPGIFT__PLUGIN_URL . '/assets/js/admin-settings.js', array('jquery'), WPGIFT_VERSION, false);
+			wp_add_inline_script('wpgv-admin-settings', 'window.wpgvSettingsLayout = ' . wp_json_encode(wpgv_settings_layout()) . ';', 'before');
+		}
+		// The order details page uses the copy buttons, the confirmations and the small parts of the list.
+		if ('vouchers-lists' === $page || 'view-voucher-details' === $page) {
+			wp_enqueue_style('wpgv-admin-orders', WPGIFT__PLUGIN_URL . '/assets/css/admin-orders.css', array('voucher-style'), WPGIFT_VERSION);
+			wp_enqueue_script('wpgv-admin-orders', WPGIFT__PLUGIN_URL . '/assets/js/admin-orders.js', array('jquery'), WPGIFT_VERSION, true);
+			wp_localize_script('wpgv-admin-orders', 'wpgvOrders', array(
+				'copied'     => __('Copied', 'gift-voucher'),
+				'copyFailed' => __('Copy failed', 'gift-voucher'),
+				/* translators: %d: number of orders */
+				'bulkDelete' => __('Delete the selected orders (%d)? This cannot be undone.', 'gift-voucher'),
+			));
+		}
+		if ('view-voucher-details' === $page) {
+			wp_enqueue_style('wpgv-admin-order-details', WPGIFT__PLUGIN_URL . '/assets/css/admin-order-details.css', array('wpgv-admin-orders'), WPGIFT_VERSION);
+			wp_enqueue_script('wpgv-admin-order-details', WPGIFT__PLUGIN_URL . '/assets/js/admin-order-details.js', array('jquery'), WPGIFT_VERSION, true);
+			wp_localize_script('wpgv-admin-order-details', 'wpgvOrderDetails', array(
+				'failed' => __('The change could not be saved. Please try again.', 'gift-voucher'),
+			));
+		}
+		if ('wpgv-add-order' === $page || wpgv_is_gift_card_screen()) {
+			wp_enqueue_script('wpgv-admin-zoom', WPGIFT__PLUGIN_URL . '/assets/js/admin-zoom.js', array('jquery'), WPGIFT_VERSION, true);
+			wp_localize_script('wpgv-admin-zoom', 'wpgvZoom', array('close' => __('Close', 'gift-voucher')));
+		}
+		if (wpgv_is_gift_card_screen()) {
+			if ('post' === get_current_screen()->base) {
+				wp_enqueue_media();
+			}
+			wp_enqueue_style('wpgv-admin-gift-cards', WPGIFT__PLUGIN_URL . '/assets/css/admin-gift-cards.css', array('voucher-style'), WPGIFT_VERSION);
+			wp_enqueue_script('wpgv-admin-gift-cards', WPGIFT__PLUGIN_URL . '/assets/js/admin-gift-cards.js', array('jquery'), WPGIFT_VERSION, true);
+			wp_localize_script('wpgv-admin-gift-cards', 'wpgvGiftCards', array(
+				'pickTitle'  => __('Add Gift Card Image', 'gift-voucher'),
+				'pickButton' => __('Use this image', 'gift-voucher'),
+				'zoom'       => __('View larger', 'gift-voucher'),
+				'wrongType'  => __('Only JPG and PNG images are supported for Image - Style. Please choose a JPG or PNG file.', 'gift-voucher'),
+			));
+		}
+		if ('wpgv-add-order' === $page) {
+			wp_enqueue_style('wpgv-admin-add-order', WPGIFT__PLUGIN_URL . '/assets/css/admin-add-order.css', array('voucher-style'), WPGIFT_VERSION);
+			// After voucher-script: the summary reads the value that script fills in for a priced card.
+			wp_enqueue_script('wpgv-admin-add-order', WPGIFT__PLUGIN_URL . '/assets/js/admin-add-order.js', array('jquery', 'voucher-script'), WPGIFT_VERSION, true);
+			wp_localize_script('wpgv-admin-add-order', 'wpgvAddOrder', array(
+				/* translators: %s: number of gift cards */
+				'cards'         => __('%s cards', 'gift-voucher'),
+				/* translators: 1: gift cards shown, 2: all gift cards */
+				'cardsOf'       => __('%1$s of %2$s cards', 'gift-voucher'),
+				/* translators: %s: number of gift cards */
+				'showLandscape' => __('Show %s in Landscape', 'gift-voucher'),
+				/* translators: %s: number of gift cards */
+				'showPortrait'  => __('Show %s in Portrait', 'gift-voucher'),
+				/* translators: %s: price of the gift card */
+				'fixedPrice'    => __('Fixed price: %s', 'gift-voucher'),
+				'saving'        => __('Creating order…', 'gift-voucher'),
+				'preview'       => __('Preview gift card', 'gift-voucher'),
+				'drawFailed'    => __('The gift card could not be drawn. No order was made. Please try again.', 'gift-voucher'),
+			));
+		}
 	}
 
 	/**
@@ -172,7 +244,7 @@ class WPGiftVoucherAdminPages
 		// Gift item categories were folded into the gift card taxonomy, so there is
 		// one Categories row rather than one per kind.
 		if (!wpgv_unified_cpt_enabled()) {
-			add_submenu_page('wpgv-gift-cards', 'Item Categories', 'Item Categories', 'edit_posts', 'edit-tags.php?taxonomy=wpgv_voucher_category&post_type=wpgv_voucher_product', '');
+			add_submenu_page('wpgv-gift-cards', 'Gift Card Categories', 'Gift Card Categories', 'edit_posts', 'edit-tags.php?taxonomy=wpgv_voucher_category&post_type=wpgv_voucher_product', '');
 		}
 		// A post type registered with show_in_menu pointing at a parent slug only
 		// gets its list row, never an Add New one, so it is added explicitly.
@@ -180,11 +252,11 @@ class WPGiftVoucherAdminPages
 			add_submenu_page('wpgv-gift-cards', __('Add New Gift Card', 'gift-voucher'), __('Add New Gift Card', 'gift-voucher'), 'edit_pages', 'post-new.php?post_type=voucher_template', '');
 		}
 		add_submenu_page('wpgv-gift-cards', __('Categories', 'gift-voucher'), __('Categories', 'gift-voucher'), 'edit_posts', 'edit-tags.php?taxonomy=category_voucher_template&post_type=voucher_template', '');
-		$templatehook = add_submenu_page('wpgv-gift-cards', __('Voucher Templates', 'gift-voucher'), __('Voucher Templates', 'gift-voucher'), 'manage_options', 'voucher-templates', array($this, 'voucher_template'));
+		$templatehook = add_submenu_page('wpgv-gift-cards', __('Gift Card Templates', 'gift-voucher'), __('Gift Card Templates', 'gift-voucher'), 'manage_options', 'voucher-templates', array($this, 'voucher_template'));
 		add_submenu_page('wpgv-gift-cards', __('Add New Template', 'gift-voucher'), __('Add New Template', 'gift-voucher'), 'manage_options', 'new-voucher-template', array($this, 'new_voucher_template'));
 
 		// Create page for viewing voucher details (will be hidden from sidebar but accessible via URL/action buttons)
-		add_submenu_page('wpgv-gift-cards', __('View Voucher Details', 'gift-voucher'), __('View Voucher Details', 'gift-voucher'), 'manage_options', 'view-voucher-details', array($this, 'view_voucher_details'));
+		add_submenu_page('wpgv-gift-cards', __('View Gift Card Details', 'gift-voucher'), __('View Gift Card Details', 'gift-voucher'), 'manage_options', 'view-voucher-details', array($this, 'view_voucher_details'));
 
 		$hook = add_submenu_page('wpgv-gift-cards', __('Orders', 'gift-voucher'), __('Orders', 'gift-voucher'), 'manage_options', 'vouchers-lists', array($this, 'voucher_list'));
 		add_submenu_page('wpgv-gift-cards', __('Add Order', 'gift-voucher'), __('Add Order', 'gift-voucher'), 'manage_options', 'wpgv-add-order', array($this, 'add_manual_order'));
@@ -215,7 +287,7 @@ class WPGiftVoucherAdminPages
 	 */
 	public function check_voucher_balance()
 	{
-		echo '<h3>' . esc_html(__('Check Voucher Balance', 'gift-voucher')) . '</h3>';
+		echo '<h3>' . esc_html(__('Check Gift Card Balance', 'gift-voucher')) . '</h3>';
 		echo do_shortcode(' [wpgv-check-voucher-balance] ');
 	}
 
@@ -275,7 +347,7 @@ class WPGiftVoucherAdminPages
 	{
 		$option = 'per_page';
 		$args   = array(
-			'label'   => __('Gift Vouchers', 'gift-voucher'),
+			'label'   => __('Gift Cards', 'gift-voucher'),
 			'default' => 20,
 			'option'  => 'vouchers_per_page'
 		);
@@ -292,7 +364,7 @@ class WPGiftVoucherAdminPages
 	{
 		$option = 'per_page';
 		$args = array(
-			'label'   => __('Voucher Templates', 'gift-voucher'),
+			'label'   => __('Gift Card Templates', 'gift-voucher'),
 			'default' => 20,
 			'option'  => 'templates_per_page'
 		);

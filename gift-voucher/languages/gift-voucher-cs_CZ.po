@@ -1563,3 +1563,39 @@ msgstr "Toto je náhled poukazu."
 
 #~ msgid "http://www.telberia.com/"
 #~ msgstr "http://www.telberia.com/"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Vyberte vzhled"
+
+#: front.php
+msgid "Sort by"
+msgstr "Seřadit podle"
+
+#: front.php
+msgid "Default"
+msgstr "Výchozí"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Cena: od nejnižší"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Cena: od nejvyšší"
+
+#: front.php
+msgid "Selected design"
+msgstr "Vybraný vzhled"
+
+#: front.php
+msgid "View larger"
+msgstr "Zobrazit větší"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s vzhled"
+msgstr[1] "%s vzhledy"
+msgstr[2] "%s vzhledů"

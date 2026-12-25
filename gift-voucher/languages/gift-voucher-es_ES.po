@@ -1555,3 +1555,38 @@ msgstr "Esto es una vista previa del vale."
 
 #~ msgid "http://www.telberia.com/"
 #~ msgstr "http://www.telberia.com/"
+
+#: front.php
+msgid "Choose a design"
+msgstr "Elige un diseño"
+
+#: front.php
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: front.php
+msgid "Default"
+msgstr "Predeterminado"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Precio: de menor a mayor"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Precio: de mayor a menor"
+
+#: front.php
+msgid "Selected design"
+msgstr "Diseño seleccionado"
+
+#: front.php
+msgid "View larger"
+msgstr "Ver más grande"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s diseño"
+msgstr[1] "%s diseños"

@@ -2053,3 +2053,39 @@ msgstr ""
 #~ "Введите адрес электронной почты (или адреса, разделенные запятой), "
 #~ "которые должны получить уведомление по электронной почте подарочной "
 #~ "карты, когда есть проблема отправки получателю."
+
+#: front.php
+msgid "Choose a design"
+msgstr "Выберите дизайн"
+
+#: front.php
+msgid "Sort by"
+msgstr "Сортировать"
+
+#: front.php
+msgid "Default"
+msgstr "По умолчанию"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Цена: по возрастанию"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Цена: по убыванию"
+
+#: front.php
+msgid "Selected design"
+msgstr "Выбранный дизайн"
+
+#: front.php
+msgid "View larger"
+msgstr "Увеличить"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s дизайн"
+msgstr[1] "%s дизайна"
+msgstr[2] "%s дизайнов"

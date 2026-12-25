@@ -6,7 +6,7 @@
  * Plugin URI: https://wp-giftcard.com/
  * Author: Codemenschen GmbH
  * Author URI: https://www.codemenschen.at/
- * Version: 4.9.12
+ * Version: 5.0.0
  * Text Domain: gift-voucher
  * Domain Path: /languages
  * License: GNU General Public License v2.0 or later
@@ -22,7 +22,7 @@
 
 if (!defined('ABSPATH')) exit;  // Exit if accessed directly
 
-define('WPGIFT_VERSION', '4.9.12');
+define('WPGIFT_VERSION', '5.0.0');
 define('WPGIFT__MINIMUM_WP_VERSION', '5.3');
 define('WPGIFT__PLUGIN_DIR', untrailingslashit(plugin_dir_path(__FILE__)));
 define('WPGIFT__PLUGIN_URL', untrailingslashit(plugins_url(basename(plugin_dir_path(__FILE__)), basename(__FILE__))));
@@ -31,7 +31,7 @@ define('WPGIFT_SESSION_KEY', 'wpgv-gift-voucher-data');
 define('WPGIFT_INSTALL_DATE', 'wpgv-install-date');
 define('WPGIFT_ADMIN_NOTICE_KEY', 'wpgv-hide-notice');
 define('WPGV_PRODUCT_TYPE_SLUG', 'gift_voucher');
-define('WPGV_PRODUCT_TYPE_NAME', 'Gift Voucher');
+define('WPGV_PRODUCT_TYPE_NAME', 'Gift Card');
 define('WPGV_DENOMINATION_ATTRIBUTE_SLUG', 'gift-voucher-amount');
 define('WPGV_MAX_MESSAGE_CHARACTERS', 500);
 define('WPGV_RECIPIENT_LIMIT', 999);
@@ -51,6 +51,7 @@ define('WPGV_MESSAGE_META_KEY', 'wpgv_message');
 require_once(WPGIFT__PLUGIN_DIR . '/include/unified-cpt.php');
 // Loaded at the top so the PDF link handler and the (de)activation hooks have it.
 require_once(WPGIFT__PLUGIN_DIR . '/include/pdf-access.php');
+require_once(WPGIFT__PLUGIN_DIR . '/include/renamed-texts.php');
 
 if (is_admin()) {
   require_once(WPGIFT__PLUGIN_DIR . '/include/unified-cpt-admin.php');
@@ -515,13 +516,13 @@ function wpgv_validate_public_voucher_amount($raw_value, $setting_options)
 {
   $amount = wpgv_normalize_decimal_amount($raw_value);
   if ($amount === null) {
-    return new WP_Error('wpgv_invalid_amount', __('Invalid voucher amount supplied.', 'gift-voucher'));
+    return new WP_Error('wpgv_invalid_amount', __('Invalid gift card amount supplied.', 'gift-voucher'));
   }
 
   list($min_amount, $max_amount) = wpgv_get_public_voucher_value_limits($setting_options);
 
   if ($amount <= 0) {
-    return new WP_Error('wpgv_invalid_amount', __('Voucher amount must be greater than zero.', 'gift-voucher'));
+    return new WP_Error('wpgv_invalid_amount', __('Gift card amount must be greater than zero.', 'gift-voucher'));
   }
 
   if ($min_amount > 0 && $amount < $min_amount) {
@@ -529,7 +530,7 @@ function wpgv_validate_public_voucher_amount($raw_value, $setting_options)
       'wpgv_amount_too_low',
       sprintf(
         /* translators: %s: minimum voucher value */
-        __('Voucher amount must be at least %s.', 'gift-voucher'),
+        __('Gift card amount must be at least %s.', 'gift-voucher'),
         wpgv_price_format($min_amount)
       )
     );
@@ -540,7 +541,7 @@ function wpgv_validate_public_voucher_amount($raw_value, $setting_options)
       'wpgv_amount_too_high',
       sprintf(
         /* translators: %s: maximum voucher value */
-        __('Voucher amount must not exceed %s.', 'gift-voucher'),
+        __('Gift card amount must not exceed %s.', 'gift-voucher'),
         wpgv_price_format($max_amount)
       )
     );
@@ -758,7 +759,7 @@ function wpgv_generate_unique_couponcode($max_attempts = 50)
     try {
       $couponcode = (string) random_int(1000000000000000, 9999999999999999);
     } catch (Exception $exception) {
-      return new WP_Error('wpgv_couponcode_rng_failed', __('Unable to generate a secure voucher code.', 'gift-voucher'));
+      return new WP_Error('wpgv_couponcode_rng_failed', __('Unable to generate a secure gift card code.', 'gift-voucher'));
     }
 
     if (!wpgv_couponcode_exists($couponcode)) {
@@ -766,7 +767,7 @@ function wpgv_generate_unique_couponcode($max_attempts = 50)
     }
   }
 
-  return new WP_Error('wpgv_couponcode_generation_failed', __('Unable to generate a unique voucher code.', 'gift-voucher'));
+  return new WP_Error('wpgv_couponcode_generation_failed', __('Unable to generate a unique gift card code.', 'gift-voucher'));
 }
 
 function wpgv_sanitize_voucher_pdf_basename($value)
@@ -1145,7 +1146,7 @@ function wpgv_front_enqueue()
   $translations = array(
     'ajaxurl' => admin_url('admin-ajax.php'),
     'not_equal_email' => __('This email must be different from above email.', 'gift-voucher'),
-    'select_template' => __('Please select voucher template', 'gift-voucher'),
+    'select_template' => __('Please select gift card template', 'gift-voucher'),
     'accept_terms' => __('Please accept the terms and conditions', 'gift-voucher'),
     'finish' => __('Finish', 'gift-voucher'),
     'next' => __('Continue', 'gift-voucher'),
@@ -1253,7 +1254,7 @@ function wpgv_settings_needing_repair($options = null)
     'currency'                 => __('Currency Symbol', 'gift-voucher'),
     'currency_position'        => __('Currency Position', 'gift-voucher'),
     'pdf_footer_email'         => __('Email on PDF in Footer', 'gift-voucher'),
-    'voucher_expiry_type'      => __('Voucher Expiry Type', 'gift-voucher'),
+    'voucher_expiry_type'      => __('Gift Card Expiry Type', 'gift-voucher'),
     'portrait_mode_templates'  => __('Portrait Templates', 'gift-voucher'),
     'landscape_mode_templates' => __('Landscape Templates', 'gift-voucher'),
   );
@@ -1356,7 +1357,7 @@ function wpgv_settings_repair_notice_html($broken)
   }
 
   $consequences = array(
-    'voucher_expiry_type' => __('Until Voucher Expiry Type is set, voucher expiry dates are calculated incorrectly.', 'gift-voucher'),
+    'voucher_expiry_type' => __('Until Gift Card Expiry Type is set, gift card expiry dates are calculated incorrectly.', 'gift-voucher'),
     'shipping_method'     => __('Until Shipping Methods is set, customers who choose shipping see an option with no name at checkout.', 'gift-voucher'),
   );
 
@@ -1459,7 +1460,7 @@ function wpgv_default_settings_row()
     'voucher_max_value'  => 10000,
     'voucher_expiry_type' => 'days',
     'voucher_expiry'     => 60,
-    'voucher_terms_note' => 'Note: The voucher is valid for 60 days and can be redeemed at ' . $company_name . '. A cash payment is not possible.',
+    'voucher_terms_note' => 'Note: The gift card is valid for 60 days and can be redeemed at ' . $company_name . '. A cash payment is not possible.',
     'custom_loader'      => WPGIFT__PLUGIN_URL . '/assets/img/loader.gif',
     'pdf_footer_url'     => get_site_url(),
     'pdf_footer_email'   => $paypal_email,
@@ -1740,8 +1741,8 @@ function wpgv_upgrade_completed($upgrader_object, $options)
           $orders = $wpdb->get_results("SELECT id,from_name,amount FROM $giftvouchers_list WHERE id NOT IN (SELECT voucher_id FROM $giftvouchers_activity) AND `status` = 'unused' AND `payment_status` = 'Paid'");
 
           foreach ($orders as $order) {
-            WPGV_Gift_Voucher_Activity::record($order->id, 'create', '', 'Voucher ordered by ' . $order->from_name);
-            WPGV_Gift_Voucher_Activity::record($order->id, 'transaction', $order->amount, 'Voucher payment recieved.');
+            WPGV_Gift_Voucher_Activity::record($order->id, 'create', '', 'Gift card ordered by ' . $order->from_name);
+            WPGV_Gift_Voucher_Activity::record($order->id, 'transaction', $order->amount, 'Gift card payment received.');
           }
         }
 
@@ -2101,7 +2102,7 @@ function wpgv_redeem_voucher()
   global $wpdb;
 
   if (!current_user_can('manage_options')) {
-    wp_send_json_error(array('message' => __('You are not allowed to redeem vouchers.', 'gift-voucher')), 403);
+    wp_send_json_error(array('message' => __('You are not allowed to redeem gift cards.', 'gift-voucher')), 403);
   }
 
   check_ajax_referer('wpgv_redeem_voucher', 'nonce');
@@ -2113,11 +2114,11 @@ function wpgv_redeem_voucher()
   $normalized_amount = preg_replace('/[^0-9.,]/', '', $raw_voucher_amount);
 
   if ($voucher_id <= 0) {
-    wp_send_json_error(array('message' => __('Invalid voucher ID.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('Invalid gift card ID.', 'gift-voucher')), 400);
   }
 
   if ($normalized_amount === '') {
-    wp_send_json_error(array('message' => __('Voucher amount is required.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('Gift card amount is required.', 'gift-voucher')), 400);
   }
 
   if (strpos($normalized_amount, ',') !== false && strpos($normalized_amount, '.') !== false) {
@@ -2129,29 +2130,29 @@ function wpgv_redeem_voucher()
   $voucher_amount = round((float) $normalized_amount, 2);
 
   if ($voucher_amount <= 0) {
-    wp_send_json_error(array('message' => __('Voucher amount must be greater than zero.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('Gift card amount must be greater than zero.', 'gift-voucher')), 400);
   }
 
   $gift_voucher = WPGV_Gift_Voucher::get_by_id($voucher_id);
   if (!$gift_voucher || !$gift_voucher->get_id()) {
-    wp_send_json_error(array('message' => __('Gift Voucher does not exist.', 'gift-voucher')), 404);
+    wp_send_json_error(array('message' => __('Gift card does not exist.', 'gift-voucher')), 404);
   }
 
   if ($gift_voucher->get_payment_status() !== 'Paid') {
-    wp_send_json_error(array('message' => __('Only paid vouchers can be redeemed.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('Only paid gift cards can be redeemed.', 'gift-voucher')), 400);
   }
 
   if ($gift_voucher->get_active() === 'used') {
-    wp_send_json_error(array('message' => __('This voucher is already marked as used.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('This gift card is already marked as used.', 'gift-voucher')), 400);
   }
 
   if ($gift_voucher->has_expired()) {
-    wp_send_json_error(array('message' => __('This voucher has expired and cannot be redeemed.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('This gift card has expired and cannot be redeemed.', 'gift-voucher')), 400);
   }
 
   $current_balance = (float) $gift_voucher->get_balance();
   if ($current_balance <= 0) {
-    wp_send_json_error(array('message' => __('This voucher has no remaining balance.', 'gift-voucher')), 400);
+    wp_send_json_error(array('message' => __('This gift card has no remaining balance.', 'gift-voucher')), 400);
   }
 
   if ($voucher_amount > $current_balance) {
@@ -2166,11 +2167,11 @@ function wpgv_redeem_voucher()
     $voucher_id,
     'transaction',
     -$voucher_amount,
-    'Voucher amount ' . $setting_options->currency . $voucher_amount . ' used directly by administrator.'
+    'Gift card amount ' . $setting_options->currency . $voucher_amount . ' used directly by administrator.'
   );
 
   if (!$result) {
-    wp_send_json_error(array('message' => __('Unable to record voucher redemption.', 'gift-voucher')), 500);
+    wp_send_json_error(array('message' => __('Unable to record gift card redemption.', 'gift-voucher')), 500);
   }
 
   $updated_voucher = WPGV_Gift_Voucher::get_by_id($voucher_id);
@@ -2303,7 +2304,14 @@ function wpgv_create_or_reuse_public_page($page_args, $page_template = '')
   $post_title = isset($page_args['post_title']) ? $page_args['post_title'] : '';
   $post_content = isset($page_args['post_content']) ? $page_args['post_content'] : '';
 
-  $page_id = wpgv_find_existing_public_page($post_title, $post_content, $page_template);
+  // A page made by a version before 5.0.0 has its old title.
+  $old_title = isset($page_args['old_title']) ? $page_args['old_title'] : $post_title;
+  unset($page_args['old_title']);
+
+  $page_id = wpgv_find_existing_public_page($old_title, $post_content, $page_template);
+  if (!$page_id && $old_title !== $post_title) {
+    $page_id = wpgv_find_existing_public_page($post_title, $post_content, $page_template);
+  }
 
   if (!$page_id) {
     $page_id = wp_insert_post($page_args, '');
@@ -2330,21 +2338,27 @@ function wpgv_create_plugin_pages()
     'post_type'     => 'page',
   );
   $voucherPage = array(
-    'post_title'    => 'Gift Voucher',
+    'post_title'    => 'Gift Cards 2',
+    'post_name'     => 'gift-voucher', // The address of older versions.
+    'old_title'     => 'Gift Voucher',
     'post_content'  => '[wpgv_giftvoucher]',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
     'post_type'     => 'page',
   );
   $giftItemsPage = array(
-    'post_title'    => 'Gift Items',
+    'post_title'    => 'Gift Cards 3',
+    'post_name'     => 'gift-items', // The address of older versions.
+    'old_title'     => 'Gift Items',
     'post_content'  => '[wpgv_giftitems]',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
     'post_type'     => 'page',
   );
   $voucherPDFPage = array(
-    'post_title'    => 'Voucher PDF Preview',
+    'post_title'    => 'Gift Card PDF Preview',
+    'post_name'     => 'voucher-pdf-preview', // The address of older versions.
+    'old_title'     => 'Voucher PDF Preview',
     'post_content'  => ' ',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
@@ -2353,7 +2367,9 @@ function wpgv_create_plugin_pages()
     'ping_status'    => 'closed',
   );
   $giftItemPDFPage = array(
-    'post_title'    => 'Gift Item PDF Preview',
+    'post_title'    => 'Gift Card PDF Preview 2',
+    'post_name'     => 'gift-item-pdf-preview', // The address of older versions.
+    'old_title'     => 'Gift Item PDF Preview',
     'post_content'  => ' ',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
@@ -2362,7 +2378,9 @@ function wpgv_create_plugin_pages()
     'ping_status'    => 'closed',
   );
   $voucherSuccessPage = array(
-    'post_title'    => 'Voucher Payment Successful',
+    'post_title'    => 'Gift Card Payment Successful',
+    'post_name'     => 'voucher-payment-successful', // The address of older versions.
+    'old_title'     => 'Voucher Payment Successful',
     'post_content'  => '[wpgv_giftvouchersuccesspage]',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
@@ -2371,7 +2389,9 @@ function wpgv_create_plugin_pages()
     'ping_status'    => 'closed',
   );
   $voucherCancelPage = array(
-    'post_title'    => 'Voucher Payment Cancel',
+    'post_title'    => 'Gift Card Payment Cancel',
+    'post_name'     => 'voucher-payment-cancel', // The address of older versions.
+    'old_title'     => 'Voucher Payment Cancel',
     'post_content'  => '[wpgv_giftvouchercancelpage]',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
@@ -2389,7 +2409,9 @@ function wpgv_create_plugin_pages()
     'ping_status'    => 'closed',
   );
   $voucherBalancePage = array(
-    'post_title'    => 'Voucher Balance Check',
+    'post_title'    => 'Gift Card Balance Check',
+    'post_name'     => 'voucher-balance-check', // The address of older versions.
+    'old_title'     => 'Voucher Balance Check',
     'post_content'  => '[wpgv-check-voucher-balance]',
     'post_status'   => 'publish',
     'post_author'   => strval(wp_get_current_user()->ID),
@@ -2470,7 +2492,7 @@ function wpgv_display_testmode_notice()
   $wpgv_paypal_secret_key = get_option('wpgv_paypal_secret_key') ? get_option('wpgv_paypal_secret_key') : '';
 
   if ($setting_options->paypal && $setting_options->test_mode) {
-    $class = 'notice notice-info';
+    $class = 'notice notice-info is-dismissible';
     $message = sprintf(
       'PayPal Testmode has enabled in the <a href="%s" target="_blank">plugin settings</a> in <b>Gift Cards</b> plugin.',
       esc_url(admin_url('admin.php') . '?page=voucher-setting#payment')
@@ -2479,7 +2501,7 @@ function wpgv_display_testmode_notice()
   }
 
   if ($setting_options->paypal && (!$wpgv_paypal_client_id || !$wpgv_paypal_secret_key)) {
-    $class = 'notice notice-info';
+    $class = 'notice notice-info is-dismissible';
     $message = sprintf(
       'PayPal has enabled but empty client id or secret key in the <a href="%s" target="_blank">plugin settings</a> in <b>Gift Cards</b> plugin.',
       esc_url(admin_url('admin.php') . '?page=voucher-setting#payment')
@@ -2488,7 +2510,7 @@ function wpgv_display_testmode_notice()
   }
 
   if ($setting_options->stripe && (!$setting_options->stripe_publishable_key || !$setting_options->stripe_secret_key)) {
-    $class = 'notice notice-info';
+    $class = 'notice notice-info is-dismissible';
     $message = sprintf(
       'Stripe has enabled but empty Publishable key or Secret key in the <a href="%s" target="_blank">plugin settings</a> in <b>Gift Cards</b> plugin.',
       esc_url(admin_url('admin.php') . '?page=voucher-setting#payment')
@@ -2497,7 +2519,7 @@ function wpgv_display_testmode_notice()
   }
 
   if ($setting_options->sofort && !$setting_options->sofort_configure_key) {
-    $class = 'notice notice-info';
+    $class = 'notice notice-info is-dismissible';
     $message = sprintf(
       'Sofort has enabled but empty Configuration Key in the <a href="%s" target="_blank">plugin settings</a> in <b>Gift Cards</b> plugin.',
       esc_url(admin_url('admin.php') . '?page=voucher-setting#payment')
@@ -2535,12 +2557,12 @@ function wpgv_handle_gift_voucher_application($err, $err_code, $coupon)
   $balance = $gift_voucher->get_balance();
 
   if (empty($balance) || $balance <= 0) {
-    $message = esc_html__('This gift voucher has a zero balance.', 'gift-voucher');
+    $message = esc_html__('This gift card has a zero balance.', 'gift-voucher');
     return $message;
   }
 
   if ($gift_voucher->has_expired()) {
-    $message = esc_html__('Your voucher has expired.', 'gift-voucher');
+    $message = esc_html__('Your gift card has expired.', 'gift-voucher');
     return $message;
   }
 
@@ -2552,7 +2574,7 @@ function wpgv_handle_gift_voucher_application($err, $err_code, $coupon)
   $session_data['gift_voucher'][$coupon_code] = 0;
   WC()->session->set(WPGIFT_SESSION_KEY, $session_data);
 
-  wc_add_notice(esc_html__('Gift voucher applied successfully.', 'gift-voucher'), 'success');
+  wc_add_notice(esc_html__('Gift card applied successfully.', 'gift-voucher'), 'success');
 
   WC()->cart->calculate_totals();
 

@@ -1,21 +1,22 @@
 (function ($) {
-	$(function () {
-		$(document).on('click', '.wpgv-secret-toggle', function () {
-			var $button = $(this);
-			var $input = $('#' + $button.attr('aria-controls'));
-			var showing = $input.attr('type') === 'text';
-			var label = showing ? 'Hide webhook signing secret' : 'Show webhook signing secret';
+	var i18n = (window.WPGiftAjax && window.WPGiftAjax.messages) || {};
 
-			$input.attr('type', showing ? 'password' : 'text');
-			$button.attr('aria-label', label).attr('title', label);
-			$button.find('.dashicons')
-				.toggleClass('dashicons-visibility', showing)
-				.toggleClass('dashicons-hidden', !showing);
-			$button.find('.screen-reader-text').text(label);
-		});
+	$(document).on('click', '.wpgv-secret-toggle', function () {
+		var $button = $(this);
+		var $input = $('#' + $button.attr('aria-controls'));
+		var show = $input.attr('type') === 'password';
+		var label = show ? i18n.hideKey : i18n.showKey;
+
+		$input.attr('type', show ? 'text' : 'password');
+		$button.attr({ 'aria-label': label, title: label });
+		$button.find('.dashicons').toggleClass('dashicons-visibility', !show).toggleClass('dashicons-hidden', show);
 	});
 
-	$('#voucher_bgcolor, #voucher_color').wpColorPicker();
+	$('.wpgv-color-input').wpColorPicker({
+		change: function (event, ui) {
+			$(this).trigger('wpgvcolor', [ui.color.toString()]);
+		}
+	});
 
 	$('.wpgiftv-row .nav-tab').on('click', function (e) {
 		e.preventDefault();
@@ -35,7 +36,7 @@ function redeemVoucher(voucher_id) {
 	var requestUrl = config.ajaxurl || window.ajaxurl;
 
 	if (!voucher_amount || isNaN(parseFloat(voucher_amount)) || parseFloat(voucher_amount) <= 0) {
-		alert(messages.invalidAmount || 'Please enter a valid voucher amount.');
+		alert(messages.invalidAmount || 'Please enter a valid gift card amount.');
 		return;
 	}
 
@@ -49,7 +50,7 @@ function redeemVoucher(voucher_id) {
 	jQuery.post(requestUrl, data)
 		.done(function (response) {
 			if (response && response.success) {
-				alert((messages.successPrefix || 'Voucher updated:') + ' ' + response.data.message);
+				alert((messages.successPrefix || 'Gift card updated:') + ' ' + response.data.message);
 				window.location.reload();
 				return;
 			}
@@ -73,20 +74,41 @@ function redeemVoucher(voucher_id) {
 	var addBtn = document.getElementById('wpgv-add-quote');
 	if (!container || !addBtn) { return; }
 	addBtn.addEventListener('click', function () {
-		var div = document.createElement('div');
-		div.className = 'wpgv-quote-row';
-		div.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:6px;';
-		div.innerHTML = '<input type="text" name="wpgv_quotes_item[]" value="" class="regular-text" style="flex:1;" />' +
-			'<button class="button wpgv-remove-quote" type="button">&times;</button>';
-		container.appendChild(div);
+		var row = document.createElement('li');
+		var remove = container.getAttribute('data-remove');
+		row.className = 'wpgv-quote-row';
+		row.innerHTML = '<input type="text" name="wpgv_quotes_item[]" value="" class="regular-text" />' +
+			'<button class="button-link wpgv-remove-quote" type="button"><span class="dashicons dashicons-trash" aria-hidden="true"></span></button>';
+		row.lastChild.setAttribute('aria-label', remove);
+		row.lastChild.title = remove;
+		container.appendChild(row);
+		row.firstChild.focus();
 	});
 	container.addEventListener('click', function (e) {
-		if (e.target && e.target.classList.contains('wpgv-remove-quote')) {
-			var row = e.target.closest('.wpgv-quote-row');
-			if (row) { row.remove(); }
-		}
+		var button = e.target.closest('.wpgv-remove-quote');
+		if (button) { button.closest('.wpgv-quote-row').remove(); }
 	});
 })();
+
+/** The page loads again with a message; the short wait lets the green line next to the button be seen. */
+function wpgv_regen_done(voucherId) {
+	var url = new URL(window.location.href);
+	if (url.searchParams.get('page') === 'view-voucher-details') {
+		url.searchParams.delete('wpgv_timeline_note');
+		url.searchParams.set('wpgv_updated', 'pdf');
+	} else {
+		url.searchParams.set('wpgv_done', 'pdf');
+		url.searchParams.set('wpgv_order', voucherId);
+	}
+	url.hash = '';
+	setTimeout(function () { window.location.href = url.toString(); }, 500);
+}
+
+function wpgv_regen_failed($msg, text) {
+	$msg.css('color', 'red').text(text).show();
+	window.wpgvBusy.hide();
+	window.wpgvBusy.notice(text, 'error');
+}
 
 // Regenerate Modern Giftcard PDF — Purchase History admin page
 // Full Konva canvas render → PNG capture → server PDF write
@@ -98,6 +120,7 @@ jQuery(document).on('click', '.wpgv-regen-pdf-btn', function () {
 
 	$btn.prop('disabled', true).text('Loading...');
 	$msg.hide().text('');
+	window.wpgvBusy.show();
 
 	// Step 1: fetch all order + template data from server
 	jQuery.ajax({
@@ -107,7 +130,7 @@ jQuery(document).on('click', '.wpgv-regen-pdf-btn', function () {
 		success: function (resp) {
 			if (!resp || !resp.success) {
 				var errMsg = (resp && resp.data && resp.data.message) ? resp.data.message : 'Failed to load order data.';
-				$msg.css('color', 'red').text(errMsg).show();
+				wpgv_regen_failed($msg, errMsg);
 				$btn.prop('disabled', false).text('Regenerate PDF');
 				return;
 			}
@@ -115,7 +138,7 @@ jQuery(document).on('click', '.wpgv-regen-pdf-btn', function () {
 			wpgv_regen_render_canvas(resp.data, voucherId, nonce, $btn, $msg);
 		},
 		error: function () {
-			$msg.css('color', 'red').text('Request failed. Please try again.').show();
+			wpgv_regen_failed($msg, 'Request failed. Please try again.');
 			$btn.prop('disabled', false).text('Regenerate PDF');
 		}
 	});
@@ -130,6 +153,7 @@ jQuery(document).on('click', '.wpgv-regen-standard-pdf-btn', function () {
 
 	$btn.prop('disabled', true).text('Working...');
 	$msg.hide().text('');
+	window.wpgvBusy.show();
 
 	jQuery.ajax({
 		url: ajaxurl,
@@ -142,14 +166,14 @@ jQuery(document).on('click', '.wpgv-regen-standard-pdf-btn', function () {
 		success: function (resp) {
 			if (resp && resp.success) {
 				$msg.css('color', 'green').text(resp.data.message || 'PDF regenerated successfully.').show();
-				setTimeout(function () { location.reload(); }, 1000);
+				wpgv_regen_done(voucherId);
 			} else {
 				var errMsg = (resp && resp.data && resp.data.message) ? resp.data.message : 'Standard PDF regeneration failed.';
-				$msg.css('color', 'red').text(errMsg).show();
+				wpgv_regen_failed($msg, errMsg);
 			}
 		},
 		error: function () {
-			$msg.css('color', 'red').text('Request failed. Please try again.').show();
+			wpgv_regen_failed($msg, 'Request failed. Please try again.');
 		},
 		complete: function () {
 			$btn.prop('disabled', false).text('Regenerate PDF');
@@ -157,16 +181,49 @@ jQuery(document).on('click', '.wpgv-regen-standard-pdf-btn', function () {
 	});
 });
 
+/** Draw the card of an order and send the picture to the server, which makes the PDF from it. */
+function wpgv_regen_render_canvas(data, voucherId, nonce, $btn, $msg) {
+	wpgv_draw_card(data, function (imageData) {
+		jQuery.ajax({
+			url: ajaxurl,
+			type: 'POST',
+			data: {
+				action: 'wpgv_admin_regenerate_modern_pdf',
+				voucher_id: voucherId,
+				nonce: nonce,
+				canvas_data: imageData
+			},
+			success: function (resp) {
+				if (resp && resp.success) {
+					$msg.css('color', 'green').text(resp.data.message || 'PDF regenerated successfully.').show();
+					wpgv_regen_done(voucherId);
+				} else {
+					var errMsg = (resp && resp.data && resp.data.message) ? resp.data.message : 'PDF regeneration failed.';
+					wpgv_regen_failed($msg, errMsg);
+				}
+			},
+			error: function () {
+				wpgv_regen_failed($msg, 'PDF generation request failed. Try again.');
+			},
+			complete: function () {
+				$btn.prop('disabled', false).text('Regenerate PDF');
+			}
+		});
+	}, function (text) {
+		wpgv_regen_failed($msg, text);
+		$btn.prop('disabled', false).text('Regenerate PDF');
+	});
+}
+
 /**
  * Draw the card the way the [wpgv_giftcard] form does (showTemplateGiftCard() in
- * voucher-template-script.js), filled with the order's data, and send the picture to the server,
- * which makes the PDF from it.
+ * voucher-template-script.js), filled with the data of wpgv_get_card_drawing().
+ * Calls done(picture as a data URL) or failed(text).
  */
-function wpgv_regen_render_canvas(data, voucherId, nonce, $btn, $msg) {
+function wpgv_draw_card(data, done, failed) {
 	function fail(text) {
-		$msg.css('color', 'red').text(text).show();
-		$btn.prop('disabled', false).text('Regenerate PDF');
-		jQuery('#wpgv-regen-wrap-' + voucherId).remove();
+		jQuery('#wpgv-regen-wrap').remove();
+		failed(text);
 	}
 
 	if (typeof Konva === 'undefined') {
@@ -186,10 +243,10 @@ function wpgv_regen_render_canvas(data, voucherId, nonce, $btn, $msg) {
 	}
 
 	// Off-screen container (positioned far away, not display:none, so Konva can render)
-	var containerId = 'wpgv-regen-offscreen-' + voucherId;
-	jQuery('#wpgv-regen-wrap-' + voucherId).remove();
+	var containerId = 'wpgv-regen-offscreen';
+	jQuery('#wpgv-regen-wrap').remove();
 	jQuery('body').append(
-		'<div id="wpgv-regen-wrap-' + voucherId + '" style="position:fixed;top:-99999px;left:-99999px;pointer-events:none;visibility:hidden;" aria-hidden="true">' +
+		'<div id="wpgv-regen-wrap" style="position:fixed;top:-99999px;left:-99999px;pointer-events:none;visibility:hidden;" aria-hidden="true">' +
 		'<div id="' + containerId + '"></div>' +
 		'</div>'
 	);
@@ -238,33 +295,8 @@ function wpgv_regen_render_canvas(data, voucherId, nonce, $btn, $msg) {
 			fail('The card picture could not be captured: ' + e.message);
 			return;
 		}
-
-		jQuery.ajax({
-			url: ajaxurl,
-			type: 'POST',
-			data: {
-				action: 'wpgv_admin_regenerate_modern_pdf',
-				voucher_id: voucherId,
-				nonce: nonce,
-				canvas_data: imageData
-			},
-			success: function (resp) {
-				if (resp && resp.success) {
-					$msg.css('color', 'green').text(resp.data.message || 'PDF regenerated successfully.').show();
-					setTimeout(function () { location.reload(); }, 1000);
-				} else {
-					var errMsg = (resp && resp.data && resp.data.message) ? resp.data.message : 'PDF regeneration failed.';
-					$msg.css('color', 'red').text(errMsg).show();
-				}
-			},
-			error: function () {
-				$msg.css('color', 'red').text('PDF generation request failed. Try again.').show();
-			},
-			complete: function () {
-				$btn.prop('disabled', false).text('Regenerate PDF');
-				jQuery('#wpgv-regen-wrap-' + voucherId).remove();
-			}
-		});
+		jQuery('#wpgv-regen-wrap').remove();
+		done(imageData);
 	}
 
 	// Like the form, every image of the template shows the card picture over the whole card.
@@ -303,7 +335,10 @@ function wpgv_regen_load_card_font() {
 			return;
 		}
 		var load = function () {
-			Promise.all([document.fonts.load('16px Poppins'), document.fonts.load('bold 16px Poppins')]).then(resolve, resolve);
+			// Every weight the card templates use; a missing one would be drawn in a serif font.
+			Promise.all(['300', '400', '500', '600', '700', '800'].map(function (weight) {
+				return document.fonts.load(weight + ' 16px Poppins');
+			})).then(resolve, resolve);
 		};
 		var link = document.getElementById('wpgv-regen-card-font');
 		if (link) {

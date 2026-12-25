@@ -61,7 +61,7 @@ function wpgv_register_gift_card_data_box()
 
     add_meta_box(
         'wpgv-template-details',
-        __('Gift Voucher Details', 'gift-voucher'),
+        __('Gift Card Details', 'gift-voucher'),
         'wpgv_render_template_details_box',
         'voucher_template',
         'normal',
@@ -97,72 +97,22 @@ function wpgv_render_template_details_box($post)
         $images = array();
     }
 
-    $description = (string) wpgv_item_meta($post->ID, 'description');
-    $price = (string) wpgv_item_meta($post->ID, 'price');
-    $special_price = (string) wpgv_item_meta($post->ID, 'special_price');
-
-    echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="wpgv_template_description">' . esc_html__('Description', 'gift-voucher') . ': (20 Words)</label></p>';
-    echo '<textarea name="wpgv_template_description" id="wpgv_template_description" class="widefat">' . esc_textarea($description) . '</textarea><div class="dt_hr dt_hr-bottom"></div>';
-
-    echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="wpgv_template_price">' . esc_html__('Price', 'gift-voucher') . ':</label></p>';
-    echo '<input type="number" name="wpgv_template_price" id="wpgv_template_price" class="widefat" value="' . esc_attr($price) . '" step=".01" min="0">';
-    echo '<p class="description">' . esc_html__('Leave empty to let customers enter their own amount. Special Price is then ignored.', 'gift-voucher') . '</p><div class="dt_hr dt_hr-bottom"></div>';
-
-    echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="wpgv_template_special_price">' . esc_html__('Special Price', 'gift-voucher') . ':</label></p>';
-    echo '<input type="number" name="wpgv_template_special_price" id="wpgv_template_special_price" class="widefat" value="' . esc_attr($special_price) . '" step=".01" min="0"><div class="dt_hr dt_hr-bottom"></div>';
-
-    $sizes = array('1000px x 760px', '1000px x 1500px', '1000px x 750px');
-    for ($i = 0; $i < 3; $i++) {
-        $value = isset($images[$i]) ? (string) $images[$i] : '';
-        $thumb = $value ? wp_get_attachment_image_src((int) $value, 'voucher-thumb') : false;
-        $url = $thumb ? $thumb[0] : '';
-
-        echo '<div class="wpgv-tpl-image">';
-        echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label">'
-            . esc_html(sprintf('Image - Style %d (Recommended: %s). ', $i + 1, $sizes[$i]))
-            . esc_html__('Supported formats: JPG, PNG only.', 'gift-voucher') . '</label></p>';
-        printf('<img class="wpgv-tpl-image-preview" src="%s" width="100" style="display:%s;">', esc_url($url), $url ? 'inline' : 'none');
-        printf('<input type="hidden" class="wpgv-tpl-image-id" name="wpgv_template_image[%d]" value="%s">', (int) $i, esc_attr($value));
-        echo '<button type="button" class="button wpgv-tpl-image-pick">' . esc_html__('Upload Image', 'gift-voucher') . '</button> ';
-        echo '<button type="button" class="button button-primary wpgv-tpl-image-clear" style="display:' . ($value ? 'inline-block' : 'none') . ';">' . esc_html__('Remove Image', 'gift-voucher') . '</button><br>';
-        echo '</div>';
-    }
-    ?>
-    <script>
-    jQuery(function ($) {
-        $('.wpgv-tpl-image-pick').on('click', function (e) {
-            e.preventDefault();
-            var wrap = $(this).closest('.wpgv-tpl-image');
-            var frame = wp.media({
-                title: 'Add Voucher Image',
-                button: { text: 'Upload Image' },
-                multiple: false,
-                library: { type: 'image' }
-            });
-            frame.on('select', function () {
-                var a = frame.state().get('selection').first().toJSON();
-                // Same rule as the gift item images: JPG and PNG only.
-                var mime = a.mime || a.mime_type || '';
-                var ext = (a.url || '').split('.').pop().toLowerCase();
-                if (['image/jpeg', 'image/png'].indexOf(mime) === -1 && ['jpg', 'jpeg', 'png'].indexOf(ext) === -1) {
-                    alert('<?php echo esc_js(__('Only JPG and PNG images are supported for Image - Style. Please choose a JPG or PNG file.', 'gift-voucher')); ?>');
-                    return;
-                }
-                wrap.find('.wpgv-tpl-image-id').val(a.id);
-                wrap.find('.wpgv-tpl-image-preview').attr('src', a.url).show();
-                wrap.find('.wpgv-tpl-image-clear').show();
-            });
-            frame.open();
-        });
-        $('.wpgv-tpl-image-clear').on('click', function () {
-            var wrap = $(this).closest('.wpgv-tpl-image');
-            wrap.find('.wpgv-tpl-image-id').val('');
-            wrap.find('.wpgv-tpl-image-preview').attr('src', '').hide();
-            $(this).hide();
-        });
-    });
-    </script>
-    <?php
+    wpgv_render_picture_card_fields(array(
+        'prefix'        => 'wpgv_template_',
+        'description'   => (string) wpgv_item_meta($post->ID, 'description'),
+        'price'         => (string) wpgv_item_meta($post->ID, 'price'),
+        'special_price' => (string) wpgv_item_meta($post->ID, 'special_price'),
+        'min'           => '0',
+        'labels'        => array(
+            'price'         => __('Price', 'gift-voucher'),
+            'special_price' => __('Special Price', 'gift-voucher'),
+        ),
+        'images'        => array(
+            'wpgv_template_image[0]' => isset($images[0]) ? (string) $images[0] : '',
+            'wpgv_template_image[1]' => isset($images[1]) ? (string) $images[1] : '',
+            'wpgv_template_image[2]' => isset($images[2]) ? (string) $images[2] : '',
+        ),
+    ));
 }
 
 add_action('save_post', 'wpgv_save_template_details', 20, 2);
@@ -276,7 +226,7 @@ function wpgv_sync_template_title_to_legacy($post_id, $post)
 }
 
 /**
- * Render the Type selector.
+ * Render the Design selector.
  *
  * @param WP_Post $post
  * @return void
@@ -291,21 +241,22 @@ function wpgv_render_gift_card_data_box($post)
     }
 
     $labels = array(
-        'card'     => __('Gift Card', 'gift-voucher'),
-        'item'     => __('Gift Item', 'gift-voucher'),
-        'template' => __('Gift Voucher', 'gift-voucher'),
+        // The two Image designs differ only in the order form that sells them.
+        'card'     => __('Designer', 'gift-voucher'),
+        'template' => __('Image', 'gift-voucher') . ' · [wpgv_giftvoucher]',
+        'item'     => __('Image', 'gift-voucher') . ' · [wpgv_giftitems]',
     );
 
     $hints = array(
-        'card'     => __('Designed card, sold through [wpgv_giftcard]', 'gift-voucher'),
-        'item'     => __('Fixed-price product, sold through [wpgv_giftitems]', 'gift-voucher'),
-        'template' => __('Standard gift voucher, sold through [wpgv_giftvoucher]', 'gift-voucher'),
+        'card'     => __('Drawn by the plugin, sold through [wpgv_giftcard]', 'gift-voucher'),
+        'item'     => __('Your own picture, sold through [wpgv_giftitems], grouped by category', 'gift-voucher'),
+        'template' => __('Your own picture, sold through [wpgv_giftvoucher]', 'gift-voucher'),
     );
 
     $locked = wpgv_kind_is_locked($post->ID);
     $orders = $locked ? wpgv_count_orders_using($post->ID) : 0;
 
-    echo '<p><label for="wpgv_kind"><strong>' . esc_html__('Type', 'gift-voucher') . '</strong></label> ';
+    echo '<p class="wpgv-gc-type"><label for="wpgv_kind"><strong>' . esc_html__('Design', 'gift-voucher') . '</strong></label> ';
     echo '<select name="wpgv_kind" id="wpgv_kind"' . ($locked ? ' disabled="disabled"' : '') . '>';
     foreach ($labels as $value => $label) {
         printf(
@@ -322,22 +273,22 @@ function wpgv_render_gift_card_data_box($post)
         // reach the server or the saver would see an empty value.
         echo '<input type="hidden" name="wpgv_kind" value="' . esc_attr($current) . '">';
 
-        echo '<p class="description">';
+        echo '<p class="description wpgv-gc-note">';
         printf(
             /* translators: %d: number of orders placed with this record */
             esc_html(_n(
-                'The type cannot be changed: %d order was placed with this record, and its PDF is rebuilt from it whenever you regenerate it. Changing the type would rebuild that order from the wrong design.',
-                'The type cannot be changed: %d orders were placed with this record, and their PDFs are rebuilt from it whenever you regenerate them. Changing the type would rebuild those orders from the wrong design.',
+                'The design cannot be changed: %d order was placed with this gift card, and its PDF is rebuilt from it whenever you regenerate it. Changing the design would rebuild that order from the wrong design.',
+                'The design cannot be changed: %d orders were placed with this gift card, and their PDFs are rebuilt from it whenever you regenerate them. Changing the design would rebuild those orders from the wrong design.',
                 $orders,
                 'gift-voucher'
             )),
             (int) $orders
         );
-        echo ' ' . esc_html__('To offer this as a different type, create a new record and leave this one in place so the order history stays intact.', 'gift-voucher');
+        echo ' ' . esc_html__('To offer it with a different design, create a new gift card and leave this one in place so the order history stays intact.', 'gift-voucher');
         echo '</p>';
     } else {
         echo '<p class="description">'
-            . esc_html__('The type decides which fields this record uses. Fields of another type stay saved and reappear if you switch back.', 'gift-voucher')
+            . esc_html__('The design decides which fields this gift card uses. Fields of another design stay saved and reappear if you switch back.', 'gift-voucher')
             . '</p>';
     }
 

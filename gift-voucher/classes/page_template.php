@@ -70,8 +70,8 @@ if (! class_exists('WPGV_PageTemplater')) :
 
 			// Add your templates to this array.
 			$this->templates = array(
-				'../templates/wpgv_voucher_pdf.php' => __('PDF Voucher Viewer', 'gift-voucher'),
-				'../templates/wpgv_item_pdf.php' => __('PDF Gift Item Viewer', 'gift-voucher'),
+				'../templates/wpgv_voucher_pdf.php' => __('PDF Gift Card Viewer', 'gift-voucher'),
+				'../templates/wpgv_item_pdf.php' => __('PDF Gift Card Viewer (form [wpgv_giftitems])', 'gift-voucher'),
 			);
 		}
 

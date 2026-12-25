@@ -230,13 +230,13 @@ $wpgv_select_number_format = get_option('wpgv_select_number_format') ? get_optio
 $wpgv_termstext = get_option('wpgv_termstext') ? get_option('wpgv_termstext') : 'I hereby accept the terms and conditions, the revocation of the privacy policy and confirm that all information is correct.';
 $wpgv_custom_css = get_option('wpgv_custom_css') ? get_option('wpgv_custom_css') : '';
 $stripepageurl = get_option('wpgv_stripesuccesspage') ? get_page_link(get_option('wpgv_stripesuccesspage')) : '';
-$emailsubject = get_option('wpgv_emailsubject') ? get_option('wpgv_emailsubject') : 'Order Confirmation - Your Order with {company_name} (Voucher Order No: {order_number} ) has been successfully placed!';
-$emailbody = get_option('wpgv_emailbody') ? get_option('wpgv_emailbody') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the voucher from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
-$emailbodyperinvoice = get_option('wpgv_emailbodyperinvoice') ? get_option('wpgv_emailbodyperinvoice') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the voucher from {pdf_link}.</p><p>You will pay us directly into bank. Our bank details are below:</p><p><strong>Account Number: </strong>XXXXXXXXXXXX<br /><strong>Bank Code: </strong>XXXXXXXX</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
-$recipientemailsubject = get_option('wpgv_recipientemailsubject') ? get_option('wpgv_recipientemailsubject') : 'Gift Voucher - Your have received voucher from {company_name}';
-$recipientemailbody = get_option('wpgv_recipientemailbody') ? get_option('wpgv_recipientemailbody') : '<p>Dear <strong>{recipient_name}</strong>,</p><p>You have received gift voucher from <strong>{customer_name}</strong>.</p><p>You can download the voucher from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
-$adminemailsubject = get_option('wpgv_adminemailsubject') ? get_option('wpgv_adminemailsubject') : 'New Voucher Order Received from {customer_name}  (Order No: {order_number})!';
-$adminemailbody = get_option('wpgv_adminemailbody') ? get_option('wpgv_adminemailbody') : '<p>Hello, New Voucher Order received.</p><p><strong>Order Id:</strong> {order_number}</p><p><strong>Name:</strong> {customer_name}<br /><strong>Email:</strong> {customer_email}<br /><strong>Amount:</strong> {amount}</p>';
+$emailsubject = get_option('wpgv_emailsubject') ? get_option('wpgv_emailsubject') : 'Order Confirmation - Your Order with {company_name} (Gift Card Order No: {order_number} ) has been successfully placed!';
+$emailbody = get_option('wpgv_emailbody') ? get_option('wpgv_emailbody') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the gift card from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+$emailbodyperinvoice = get_option('wpgv_emailbodyperinvoice') ? get_option('wpgv_emailbodyperinvoice') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the gift card from {pdf_link}.</p><p>You will pay us directly into bank. Our bank details are below:</p><p><strong>Account Number: </strong>XXXXXXXXXXXX<br /><strong>Bank Code: </strong>XXXXXXXX</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+$recipientemailsubject = get_option('wpgv_recipientemailsubject') ? get_option('wpgv_recipientemailsubject') : 'Gift Card - You have received a gift card from {company_name}';
+$recipientemailbody = get_option('wpgv_recipientemailbody') ? get_option('wpgv_recipientemailbody') : '<p>Dear <strong>{recipient_name}</strong>,</p><p>You have received a gift card from <strong>{customer_name}</strong>.</p><p>You can download the gift card from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+$adminemailsubject = get_option('wpgv_adminemailsubject') ? get_option('wpgv_adminemailsubject') : 'New Gift Card Order Received from {customer_name}  (Order No: {order_number})!';
+$adminemailbody = get_option('wpgv_adminemailbody') ? get_option('wpgv_adminemailbody') : '<p>Hello, New Gift Card Order received.</p><p><strong>Order Id:</strong> {order_number}</p><p><strong>Name:</strong> {customer_name}<br /><strong>Email:</strong> {customer_email}<br /><strong>Amount:</strong> {amount}</p>';
 $demoimageurl_voucher = get_option('wpgv_demoimageurl_voucher') ? get_option('wpgv_demoimageurl_voucher') : WPGIFT__PLUGIN_URL . '/assets/img/demo.png';
 $demoimageurl_item = get_option('wpgv_demoimageurl_item') ? get_option('wpgv_demoimageurl_item') : WPGIFT__PLUGIN_URL . '/assets/img/demo.png';
 $cancelpagemessage = get_option('wpgv_cancelpagemessage') ? get_option('wpgv_cancelpagemessage') : 'You cancelled your order. Please place your order again from <a href="' . esc_url(get_site_url() . '/gift-voucher') . '">here</a>.';
@@ -285,7 +285,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 					echo esc_html(
 						sprintf(
 							/* translators: %d: number of sample records created */
-							__('Added %d sample records - a gift card for each template, a gift item and a gift voucher - so those pages have something to show. Edit or delete them once you have your own.', 'gift-voucher'),
+							__('Added %d sample gift cards, so those pages have something to show. Edit or delete them once you have your own.', 'gift-voucher'),
 							count($demo)
 						)
 					);
@@ -340,7 +340,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								<tr>
 									<th scope="row">
 										<label for="is_woocommerce_enable"><?php echo esc_html_e('WooCommerce', 'gift-voucher'); ?></label>
-										<p class="description"><?php echo esc_html__('If enable then customers can redeem their vouchers on WooCommerce checkout', 'gift-voucher') ?></p>
+										<p class="description"><?php echo esc_html__('If enable then customers can redeem their gift cards on WooCommerce checkout', 'gift-voucher') ?></p>
 									</th>
 									<td>
 										<select name="is_woocommerce_enable" id="is_woocommerce_enable" class="regular-text">
@@ -356,8 +356,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="is_style_choose_enable"><?php echo esc_html_e('Can customers choose voucher styles?', 'gift-voucher'); ?></label>
-										<p class="description"><?php echo esc_html__('If enable then customers can choose the voucher styles from bottom styles you enabled', 'gift-voucher') ?></p>
+										<label for="is_style_choose_enable"><?php echo esc_html_e('Can customers choose gift card styles?', 'gift-voucher'); ?></label>
+										<p class="description"><?php echo esc_html__('If enable then customers can choose the gift card styles from bottom styles you enabled', 'gift-voucher') ?></p>
 									</th>
 									<td>
 										<select name="is_style_choose_enable" id="is_style_choose_enable" class="regular-text">
@@ -373,7 +373,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_style"><?php esc_html_e('Voucher Style', 'gift-voucher'); ?> (<?php esc_html_e('Can select multiple', 'gift-voucher'); ?>)</label>
+										<label for="voucher_style"><?php esc_html_e('Gift Card Style', 'gift-voucher'); ?> (<?php esc_html_e('Can select multiple', 'gift-voucher'); ?>)</label>
 										<p class="description">
 											<?php esc_html_e('Demo:', 'gift-voucher'); ?>
 											<a href="<?php echo esc_url(WPGIFT__PLUGIN_URL . '/assets/img/style1.png'); ?>" target="_blank"><?php esc_html_e('Style 1', 'gift-voucher'); ?></a>,
@@ -401,7 +401,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									<th scope="row">
 										<label for="company_name">
 											<?php esc_html_e('Company Name', 'gift-voucher'); ?>
-											<span class="description">(<?php esc_html_e('required', 'gift-voucher'); ?>)</span>
+											<span class="wpgv-set-req" title="<?php esc_attr_e('required', 'gift-voucher'); ?>" aria-hidden="true">*</span>
 										</label>
 									</th>
 									<td>
@@ -412,7 +412,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									<th scope="row">
 										<label for="currency_code">
 											<?php esc_html_e('Currency Code', 'gift-voucher'); ?>
-											<span class="description">(<?php esc_html_e('required', 'gift-voucher'); ?>)</span>
+											<span class="wpgv-set-req" title="<?php esc_attr_e('required', 'gift-voucher'); ?>" aria-hidden="true">*</span>
 										</label>
 										<p class="description">
 											<a href="<?php echo esc_url('https://developer.paypal.com/docs/integration/direct/rest/currency-codes/'); ?>" target="_blank">
@@ -430,7 +430,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									<th scope="row">
 										<label for="currency">
 											<?php esc_html_e('Currency Symbol', 'gift-voucher'); ?>
-											<span class="description">(<?php esc_html_e('required', 'gift-voucher'); ?>)</span>
+											<span class="wpgv-set-req" title="<?php esc_attr_e('required', 'gift-voucher'); ?>" aria-hidden="true">*</span>
 										</label>
 
 									</th>
@@ -454,40 +454,31 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 
 									</td>
 								</tr>
+								<?php
+								$wpgv_color_rows = array(
+									'voucher_bgcolor' => array(__('Gift Card Background Color', 'gift-voucher'), __('Card background on the preview and the PDF.', 'gift-voucher'), $options->voucher_bgcolor),
+									'voucher_brcolor' => array(__('Border & Button Color', 'gift-voucher'), __('Buttons, borders and highlights on the order forms.', 'gift-voucher'), $voucher_brcolor),
+									'voucher_color'   => array(__('Gift Card Text Color', 'gift-voucher'), __('Card text on the preview and the PDF.', 'gift-voucher'), $options->voucher_color),
+								);
+								foreach ($wpgv_color_rows as $wpgv_color_name => $wpgv_color_row) :
+								?>
 								<tr>
 									<th scope="row">
-										<label for="voucher_bgcolor">
-											<?php esc_html_e('Voucher Background Color', 'gift-voucher'); ?>
-											<span class="description">(<?php esc_html_e('required', 'gift-voucher'); ?>)</span>
+										<label for="<?php echo esc_attr($wpgv_color_name); ?>">
+											<?php echo esc_html($wpgv_color_row[0]); ?>
+											<span class="wpgv-set-req" title="<?php esc_attr_e('required', 'gift-voucher'); ?>" aria-hidden="true">*</span>
 										</label>
+										<p class="description"><?php echo esc_html($wpgv_color_row[1]); ?></p>
 									</th>
 									<td>
-										<div>
-											<input name="voucher_bgcolor" type="text" id="voucher_bgcolor" value="#<?php echo esc_html($options->voucher_bgcolor); ?>" class="regular-text" aria-required="true">
-											<span class="description"> <?php esc_html_e('Background Color', 'gift-voucher'); ?></span>
-										</div>
-										<div>
-											<input name="voucher_brcolor" type="text" id="voucher_bgcolor" value="#<?php echo esc_html($voucher_brcolor); ?>" class="regular-text" aria-required="true">
-											<span class="description"> <?php esc_html_e('Border & Button Color', 'gift-voucher'); ?></span>
-										</div>
+										<input name="<?php echo esc_attr($wpgv_color_name); ?>" type="text" id="<?php echo esc_attr($wpgv_color_name); ?>" value="#<?php echo esc_attr($wpgv_color_row[2]); ?>" class="regular-text wpgv-color-input" aria-required="true" maxlength="7" spellcheck="false" autocomplete="off">
 									</td>
 								</tr>
-								<tr>
-									<th scope="row">
-										<label for="voucher_color">
-											<?php esc_html_e('Voucher Text Color', 'gift-voucher'); ?>
-											<span class="description">(<?php esc_html_e('required', 'gift-voucher'); ?>)</span>
-										</label>
-
-									</th>
-									<td>
-										<input name="voucher_color" type="text" id="voucher_color" value="#<?php echo esc_html($options->voucher_color); ?>" class="regular-text" aria-required="true">
-									</td>
-								</tr>
+								<?php endforeach; ?>
 								<tr>
 									<th scope="row">
 										<label for="template_col"><?php echo esc_html_e('Templates Columns', 'gift-voucher'); ?></label>
-										<p class="description"><?php echo esc_html_e('How many templates show in a row. (Gift Voucher Shortcode)', 'gift-voucher'); ?></p>
+										<p class="description"><?php echo esc_html_e('How many templates show in a row. (Form [wpgv_giftvoucher])', 'gift-voucher'); ?></p>
 									</th>
 									<td>
 										<select name="template_col" class="regular-text" id="template_col">
@@ -498,7 +489,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_min_value"><?php echo esc_html_e('Minimum Voucher Value', 'gift-voucher'); ?></label>
+										<label for="voucher_min_value"><?php echo esc_html_e('Minimum Gift Card Value', 'gift-voucher'); ?></label>
 										<p class="description"><?php echo esc_html_e('Leave 0 if no minimum value', 'gift-voucher'); ?></p>
 									</th>
 									<td>
@@ -507,7 +498,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_max_value"><?php echo esc_html_e('Maximum Voucher Value', 'gift-voucher'); ?></label>
+										<label for="voucher_max_value"><?php echo esc_html_e('Maximum Gift Card Value', 'gift-voucher'); ?></label>
 									</th>
 									<td>
 										<input name="voucher_max_value" type="number" step="0.01" id="voucher_max_value" value="<?php echo esc_html($options->voucher_max_value); ?>" class="regular-text" aria-required="true">
@@ -515,7 +506,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="hide_expiry"><?php echo esc_html_e('Add expiry in voucher', 'gift-voucher'); ?></label>
+										<label for="hide_expiry"><?php echo esc_html_e('Add expiry in gift card', 'gift-voucher'); ?></label>
 									</th>
 									<td>
 										<select name="hide_expiry" id="hide_expiry" class="regular-text">
@@ -530,8 +521,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_expiry_type"><?php echo esc_html_e('Voucher Expiry Type', 'gift-voucher'); ?></label>
-										<p class="description"><?php echo esc_html_e('Select the type of voucher expiration?', 'gift-voucher'); ?></p>
+										<label for="voucher_expiry_type"><?php echo esc_html_e('Gift Card Expiry Type', 'gift-voucher'); ?></label>
+										<p class="description"><?php echo esc_html_e('Select the type of gift card expiration?', 'gift-voucher'); ?></p>
 									</th>
 									<td>
 										<select name="voucher_expiry_type" class="regular-text" id="template_col">
@@ -546,7 +537,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_expiry"><?php echo esc_html_e('Voucher Expiry Value', 'gift-voucher'); ?></label>
+										<label for="voucher_expiry"><?php echo esc_html_e('Gift Card Expiry Value', 'gift-voucher'); ?></label>
 										<p class="description"><?php echo esc_html_e('Example: (Days: 60, Fixed Date: 20.05.2018)', 'gift-voucher'); ?></p>
 									</th>
 									<td>
@@ -590,13 +581,13 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<td style="padding: 0px;">
-										<h3><?php esc_html_e('Gift Voucher', 'gift-voucher'); ?></h3>
+										<h3><?php esc_html_e('Gift Cards', 'gift-voucher'); ?></h3>
 									</td>
 								</tr>
 
 								<tr>
 									<th scope="row">
-										<label for="hide_price_voucher"><?php echo esc_html_e('Hide price from voucher', 'gift-voucher'); ?></label>
+										<label for="hide_price_voucher"><?php esc_html_e('Hide price from gift card', 'gift-voucher'); ?> ([wpgv_giftvoucher])</label>
 									</th>
 									<td>
 										<select name="hide_price_voucher" class="regular-text" id="hide_price_voucher">
@@ -613,7 +604,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								<tr>
 									<th scope="row">
 										<label for="demo_image_voucher">
-											<?php esc_html_e('Add Your Custom Demo Image', 'gift-voucher'); ?>
+											<?php esc_html_e('Add Your Custom Demo Image', 'gift-voucher'); ?> ([wpgv_giftvoucher])
 										</label>
 										<p class="description">
 											<?php esc_html_e('Default Image - check', 'gift-voucher'); ?>
@@ -627,19 +618,9 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									</td>
 								</tr>
 
-								<tr>
-									<th colspan="2">
-										<hr>
-									</th>
-								</tr>
-								<tr>
-									<td style="padding: 0px;">
-										<h3><?php esc_html_e('Gift Items', 'gift-voucher'); ?></h3>
-									</td>
-								</tr>
-								<tr>
+<tr>
 									<th scope="row">
-										<label for="hide_price_item"><?php echo esc_html_e('Hide price from Items', 'gift-voucher'); ?></label>
+										<label for="hide_price_item"><?php esc_html_e('Hide price from gift card', 'gift-voucher'); ?> ([wpgv_giftitems])</label>
 									</th>
 									<td>
 										<select name="hide_price_item" class="regular-text" id="hide_price_item">
@@ -656,7 +637,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								<tr>
 									<th scope="row">
 										<label for="demo_image_item">
-											<?php esc_html_e('Add Your Custom Demo Image', 'gift-voucher'); ?>
+											<?php esc_html_e('Add Your Custom Demo Image', 'gift-voucher'); ?> ([wpgv_giftitems])
 										</label>
 										<p class="description">
 											<?php esc_html_e('Default Image - check', 'gift-voucher'); ?>
@@ -686,8 +667,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="voucher_terms_note"><?php echo esc_html_e('Voucher Terms Note', 'gift-voucher'); ?></label>
-										<p class="description"><?php echo esc_html_e('Terms note in voucher order page', 'gift-voucher'); ?></p>
+										<label for="voucher_terms_note"><?php echo esc_html_e('Gift Card Terms Note', 'gift-voucher'); ?></label>
+										<p class="description"><?php echo esc_html_e('Terms note in gift card order page', 'gift-voucher'); ?></p>
 									</th>
 									<td>
 										<textarea name="voucher_terms_note" id="voucher_terms_note" class="regular-text" aria-required="true" rows="4"><?php echo esc_html(stripslashes($options->voucher_terms_note)); ?></textarea>
@@ -740,9 +721,9 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="preview_button"><?php echo esc_html_e('Voucher preview Button', 'gift-voucher'); ?></label>
+										<label for="preview_button"><?php echo esc_html_e('Gift card preview button', 'gift-voucher'); ?></label>
 										<p class="description">
-											<?php esc_html_e('If enabled, the preview button will show in the voucher booking forms', 'gift-voucher'); ?>
+											<?php esc_html_e('If enabled, the preview button will show in the gift card order forms', 'gift-voucher'); ?>
 										</p>
 
 									</th>
@@ -761,7 +742,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									<th scope="row">
 										<label for="wpgv_enable_woocommerce_redeem_form"><?php esc_html_e('WooCommerce Redeem Form', 'gift-voucher'); ?></label>
 										<p class="description">
-											<?php esc_html_e('When WooCommerce is enabled, show the plugin voucher form on Cart and Checkout. When disabled, customers can redeem vouchers through WooCommerce Coupon code or Add coupons instead.', 'gift-voucher'); ?>
+											<?php esc_html_e('When WooCommerce is enabled, show the plugin gift card form on Cart and Checkout. When disabled, customers can redeem gift cards through WooCommerce Coupon code or Add coupons instead.', 'gift-voucher'); ?>
 										</p>
 									</th>
 									<td>
@@ -848,7 +829,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 								</tr>
 								<tr>
 									<th scope="row">
-										<label for="leftside_notice"><?php echo esc_html_e('Left side Voucher notice', 'gift-voucher'); ?></label>
+										<label for="leftside_notice"><?php echo esc_html_e('Left side gift card notice', 'gift-voucher'); ?></label>
 									</th>
 									<td>
 										<input name="leftside_notice" type="text" id="leftside_notice" class="regular-text" maxlength="80" value="<?php echo esc_attr($leftside_notice); ?>">
@@ -915,7 +896,12 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 										<label for="paypal_secret_key"><?php echo esc_html_e('PayPal Secret Key', 'gift-voucher'); ?></label>
 									</th>
 									<td>
-										<input name="paypal_secret_key" type="text" id="paypal_secret_key" value="<?php echo esc_html($wpgv_paypal_secret_key); ?>" class="regular-text">
+										<div class="wpgv-secret-input-wrap">
+											<input name="paypal_secret_key" type="password" id="paypal_secret_key" value="<?php echo esc_attr($wpgv_paypal_secret_key); ?>" class="regular-text" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore>
+											<button type="button" class="button-link wpgv-secret-toggle" aria-controls="paypal_secret_key" aria-label="<?php esc_attr_e('Show key', 'gift-voucher'); ?>" title="<?php esc_attr_e('Show key', 'gift-voucher'); ?>">
+												<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+											</button>
+										</div>
 									</td>
 								</tr>
 								<tr>
@@ -973,7 +959,12 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 
 									</th>
 									<td>
-										<input name="stripe_secret_key" type="text" id="stripe_secret_key" value="<?php echo esc_html($options->stripe_secret_key); ?>" class="regular-text">
+										<div class="wpgv-secret-input-wrap">
+											<input name="stripe_secret_key" type="password" id="stripe_secret_key" value="<?php echo esc_attr($options->stripe_secret_key); ?>" class="regular-text" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore>
+											<button type="button" class="button-link wpgv-secret-toggle" aria-controls="stripe_secret_key" aria-label="<?php esc_attr_e('Show key', 'gift-voucher'); ?>" title="<?php esc_attr_e('Show key', 'gift-voucher'); ?>">
+												<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+											</button>
+										</div>
 									</td>
 								</tr>
 								<tr>
@@ -998,9 +989,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 									<td>
 										<div class="wpgv-secret-input-wrap">
 											<input name="stripe_webhook_key" type="password" id="stripe_webhook_key" value="<?php echo esc_attr($wpgv_stripe_webhook_key); ?>" class="regular-text" autocomplete="new-password" placeholder="<?php echo esc_attr($wpgv_stripe_webhook_key !== '' ? __('Leave blank to keep the current secret.', 'gift-voucher') : __('Enter the Stripe webhook signing secret.', 'gift-voucher')); ?>">
-											<button type="button" class="button-link wpgv-secret-toggle" aria-controls="stripe_webhook_key" aria-label="<?php echo esc_attr__('Show webhook signing secret', 'gift-voucher'); ?>" title="<?php echo esc_attr__('Show webhook signing secret', 'gift-voucher'); ?>">
+											<button type="button" class="button-link wpgv-secret-toggle" aria-controls="stripe_webhook_key" aria-label="<?php esc_attr_e('Show key', 'gift-voucher'); ?>" title="<?php esc_attr_e('Show key', 'gift-voucher'); ?>">
 												<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
-												<span class="screen-reader-text"><?php echo esc_html__('Show webhook signing secret', 'gift-voucher'); ?></span>
 											</button>
 										</div>
 									</td>
@@ -1258,24 +1248,15 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 										<p class="description"><?php echo esc_html__('Add, remove or edit quotes.', 'gift-voucher'); ?></p>
 									</th>
 									<td>
-										<div id="wpgv-quotes-list">
-											<?php if (!empty($quotes_option)) : ?>
-												<?php foreach ($quotes_option as $idx => $q) : ?>
-													<div class="wpgv-quote-row" style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
-														<input type="text" name="wpgv_quotes_item[]" value="<?php echo esc_attr($q); ?>" class="regular-text" style="flex:1;" />
-														<button class="button wpgv-remove-quote" type="button">&times;</button>
-													</div>
-												<?php endforeach; ?>
-											<?php else : ?>
-												<div class="wpgv-quote-row" style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
-													<input type="text" name="wpgv_quotes_item[]" value="" class="regular-text" style="flex:1;" />
-													<button class="button wpgv-remove-quote" type="button">&times;</button>
-												</div>
-											<?php endif; ?>
-										</div>
-										<p>
-											<button class="button button-secondary" type="button" id="wpgv-add-quote"><?php echo esc_html__('Add Quote', 'gift-voucher'); ?></button>
-										</p>
+										<ol id="wpgv-quotes-list" class="wpgv-quotes" data-remove="<?php esc_attr_e('Remove this quote', 'gift-voucher'); ?>">
+											<?php foreach ((!empty($quotes_option) ? $quotes_option : array('')) as $q) : ?>
+												<li class="wpgv-quote-row">
+													<input type="text" name="wpgv_quotes_item[]" value="<?php echo esc_attr($q); ?>" class="regular-text" aria-label="<?php esc_attr_e('Quote', 'gift-voucher'); ?>" />
+													<button class="button-link wpgv-remove-quote" type="button" aria-label="<?php esc_attr_e('Remove this quote', 'gift-voucher'); ?>" title="<?php esc_attr_e('Remove this quote', 'gift-voucher'); ?>"><span class="dashicons dashicons-trash" aria-hidden="true"></span></button>
+												</li>
+											<?php endforeach; ?>
+										</ol>
+										<button class="button wpgv-quotes-add" type="button" id="wpgv-add-quote"><?php echo esc_html__('Add Quote', 'gift-voucher'); ?></button>
 									</td>
 								</tr>
 							</tbody>
@@ -1283,6 +1264,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'create_default_pages') {
 
 						<p class="submit"><?php submit_button(esc_html__('Save Settings', 'gift-voucher'), 'primary', 'submit', false); ?></p>
 					</form>
+					<?php // Arrange the sections now: the footer starts the editors, which must not be moved after that. ?>
+					<script>if (window.wpgvSettingsBuild) { window.wpgvSettingsBuild(); }</script>
 				</div>
 			</div>
 

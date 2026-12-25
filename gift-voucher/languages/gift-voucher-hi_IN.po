@@ -1546,3 +1546,38 @@ msgstr ""
 #~ msgctxt "Sender Email"
 #~ msgid "Sender Email"
 #~ msgstr "प्रेषक ईमेल"
+
+#: front.php
+msgid "Choose a design"
+msgstr "एक डिज़ाइन चुनें"
+
+#: front.php
+msgid "Sort by"
+msgstr "क्रमबद्ध करें"
+
+#: front.php
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "कीमत: कम से ज़्यादा"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "कीमत: ज़्यादा से कम"
+
+#: front.php
+msgid "Selected design"
+msgstr "चयनित डिज़ाइन"
+
+#: front.php
+msgid "View larger"
+msgstr "बड़ा देखें"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s डिज़ाइन"
+msgstr[1] "%s डिज़ाइन"

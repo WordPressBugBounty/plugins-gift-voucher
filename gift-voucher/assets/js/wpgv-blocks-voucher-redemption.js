@@ -73,7 +73,7 @@
 
             setUpdating(true);
             setError('');
-            setStatus(action === 'remove' ? __('Removing voucher…', 'gift-voucher') : __('Applying voucher…', 'gift-voucher'));
+            setStatus(action === 'remove' ? __('Removing gift card…', 'gift-voucher') : __('Applying gift card…', 'gift-voucher'));
 
             extensionCartUpdate({
                 namespace: 'gift-voucher',
@@ -83,9 +83,9 @@
                 },
             }).then(function () {
                 setCode('');
-                setStatus(action === 'remove' ? __('Voucher removed.', 'gift-voucher') : __('Voucher applied.', 'gift-voucher'));
+                setStatus(action === 'remove' ? __('Gift card removed.', 'gift-voucher') : __('Gift card applied.', 'gift-voucher'));
             }).catch(function () {
-                setError(__('Unable to update this voucher.', 'gift-voucher'));
+                setError(__('Unable to update this gift card.', 'gift-voucher'));
                 setStatus('');
                 if (inputRef.current) {
                     inputRef.current.focus();
@@ -106,11 +106,11 @@
                 className: 'wpgv-blocks-voucher',
                 'aria-busy': isUpdating ? 'true' : 'false',
             },
-            createElement('h3', { className: 'wpgv-blocks-voucher__title' }, __('Gift voucher', 'gift-voucher')),
+            createElement('h3', { className: 'wpgv-blocks-voucher__title' }, __('Gift card', 'gift-voucher')),
             showForm ? createElement(
                 'form',
                 { className: 'wpgv-blocks-voucher__form', onSubmit: submit },
-                createElement('label', { htmlFor: 'wpgv-blocks-voucher-code' }, __('Voucher code', 'gift-voucher')),
+                createElement('label', { htmlFor: 'wpgv-blocks-voucher-code' }, __('Gift card code', 'gift-voucher')),
                 createElement(
                     'div',
                     { className: 'wpgv-blocks-voucher__controls' },
@@ -132,7 +132,7 @@
                             className: 'wp-element-button wpgv-blocks-voucher__apply',
                             disabled: isUpdating || !code.trim(),
                         },
-                        isUpdating ? __('Updating…', 'gift-voucher') : __('Apply voucher', 'gift-voucher')
+                        isUpdating ? __('Updating…', 'gift-voucher') : __('Apply gift card', 'gift-voucher')
                     )
                 )
             ) : null,
@@ -140,7 +140,7 @@
             status ? createElement('p', { id: statusId, className: 'wpgv-blocks-voucher__status', 'aria-live': 'polite' }, status) : null,
             appliedVouchers.length ? createElement(
                 'ul',
-                { className: 'wpgv-blocks-voucher__list', 'aria-label': __('Applied vouchers', 'gift-voucher') },
+                { className: 'wpgv-blocks-voucher__list', 'aria-label': __('Applied gift cards', 'gift-voucher') },
                 appliedVouchers.map(function (voucher) {
                     var voucherCode = String(voucher.code || '');
                     return createElement(
@@ -155,7 +155,7 @@
                                 className: 'wpgv-blocks-voucher__remove',
                                 onClick: function () { updateVoucher('remove', voucherCode); },
                                 disabled: isUpdating,
-                                'aria-label': __('Remove voucher %s', 'gift-voucher').replace('%s', voucherCode),
+                                'aria-label': __('Remove gift card %s', 'gift-voucher').replace('%s', voucherCode),
                             },
                             __('Remove', 'gift-voucher')
                         )

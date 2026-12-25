@@ -22,7 +22,7 @@ if (isset($session_data['gift_voucher'])) {
 ?>
             <tr class="cart-discount coupon-<?php echo esc_attr(sanitize_title($voucher_code)); ?>">
                 <th>
-                    <?php echo esc_html(__('Gift Voucher', 'gift-voucher')); ?>
+                    <?php echo esc_html(__('Gift Card', 'gift-voucher')); ?>
                     <div class="wpgv-checkout-subtitle">
                         <?php echo esc_html(__('Code', 'gift-voucher')); ?>: <b><?php echo esc_attr($gift_voucher->get_number()); ?></b><br />
 

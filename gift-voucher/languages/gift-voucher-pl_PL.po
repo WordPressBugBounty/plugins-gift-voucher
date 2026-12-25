@@ -1569,3 +1569,39 @@ msgstr "To jest kupon poglądowy."
 
 #~ msgid "Plugin Activated Successfully."
 #~ msgstr "Wtyczka aktywowana poprawnie."
+
+#: front.php
+msgid "Choose a design"
+msgstr "Wybierz projekt"
+
+#: front.php
+msgid "Sort by"
+msgstr "Sortuj według"
+
+#: front.php
+msgid "Default"
+msgstr "Domyślnie"
+
+#: front.php
+msgid "Price: low to high"
+msgstr "Cena: od najniższej"
+
+#: front.php
+msgid "Price: high to low"
+msgstr "Cena: od najwyższej"
+
+#: front.php
+msgid "Selected design"
+msgstr "Wybrany projekt"
+
+#: front.php
+msgid "View larger"
+msgstr "Powiększ"
+
+#: front.php
+#, php-format
+msgid "%s design"
+msgid_plural "%s designs"
+msgstr[0] "%s projekt"
+msgstr[1] "%s projekty"
+msgstr[2] "%s projektów"

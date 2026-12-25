@@ -9,7 +9,7 @@ function wpgv_admin_regenerate_standard_pdf_func()
 
     $voucher_id = isset($_POST['voucher_id']) ? intval($_POST['voucher_id']) : 0;
     if (!$voucher_id) {
-        wp_send_json_error(array('message' => __('Invalid voucher ID.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Invalid gift card ID.', 'gift-voucher')));
     }
 
     check_ajax_referer('wpgv_regen_standard_pdf_' . $voucher_id, 'nonce');
@@ -19,20 +19,20 @@ function wpgv_admin_regenerate_standard_pdf_func()
     $voucher_data  = $wpdb->get_row($wpdb->prepare("SELECT * FROM $voucher_table WHERE id = %d", $voucher_id));
 
     if (!$voucher_data) {
-        wp_send_json_error(array('message' => __('Voucher not found.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Gift card not found.', 'gift-voucher')));
     }
     if ($voucher_data->payment_status !== 'Paid') {
-        wp_send_json_error(array('message' => __('Voucher is not paid.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Gift card is not paid.', 'gift-voucher')));
     }
 
     $template_info = wpgv_get_voucher_template_kind($voucher_data);
     if (!in_array($template_info['kind'], array('standard_list', 'standard_grid'), true)) {
-        wp_send_json_error(array('message' => __('This is not a standard voucher order.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('This is not a standard gift card order.', 'gift-voucher')));
     }
 
     $template_id = intval($template_info['template_id']);
     if (!$template_id) {
-        wp_send_json_error(array('message' => __('Template id is invalid for standard voucher.', 'gift-voucher')));
+        wp_send_json_error(array('message' => __('Template id is invalid for standard gift card.', 'gift-voucher')));
     }
 
     $pdf_filename_base = wpgv_sanitize_voucher_pdf_basename($voucher_data->voucherpdf_link ? $voucher_data->voucherpdf_link : ($voucher_id . '-' . time()));

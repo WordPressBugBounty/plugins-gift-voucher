@@ -18,11 +18,9 @@ if (!function_exists('wpgv_order_type_label')) {
 	{
 		switch ((string) $order_type) {
 			case 'vouchers':
-				return __('Gift Card', 'gift-voucher');
 			case 'templates':
-				return __('Gift Voucher', 'gift-voucher');
 			case 'items':
-				return __('Gift Item', 'gift-voucher');
+				return __('Gift Card', 'gift-voucher');
 			case 'gift_voucher_product':
 				return __('WooCommerce', 'gift-voucher');
 		}
@@ -97,8 +95,8 @@ if (!class_exists('WPGV_Voucher_List')) :
 		public function __construct()
 		{
 			parent::__construct(array(
-				'singular' => __('Voucher Order', 'gift-voucher'), //singular name of the listed records
-				'plural'   => __('Voucher Orders', 'gift-voucher'), //plural name of the listed records
+				'singular' => __('Gift Card Order', 'gift-voucher'), //singular name of the listed records
+				'plural'   => __('Gift Card Orders', 'gift-voucher'), //plural name of the listed records
 				'ajax'     => true //does this table support ajax?
 			));
 		}
@@ -119,7 +117,7 @@ if (!class_exists('WPGV_Voucher_List')) :
 		 * Gift card and gift item orders used to live behind separate tabs that
 		 * differed by nothing but this value, so finding an order meant knowing
 		 * which tab it was filed under. They share one tab now and this returns
-		 * both unless the Type dropdown narrows it.
+		 * both unless an old link names one type.
 		 *
 		 * WooCommerce keeps its own tab: those rows carry a WooCommerce order id
 		 * and read differently.
@@ -149,7 +147,7 @@ if (!class_exists('WPGV_Voucher_List')) :
 			return array('vouchers', 'items');
 		}
 
-		/** The Type dropdown selection, or '' when none is chosen. */
+		/** The type an old link asks for, or ''. */
 		protected static function get_chosen_order_type()
 		{
 			if (!isset($_GET['wpgv_type'])) {
@@ -284,7 +282,7 @@ if (!class_exists('WPGV_Voucher_List')) :
 			// a partly spent voucher below zero, and a second press debited it again.
 			$balance = (float) $wpdb->get_var($wpdb->prepare("SELECT IFNULL(SUM(amount), 0) FROM `{$wpdb->prefix}giftvouchers_activity` WHERE `voucher_id` = %d", $id));
 			if ($balance > 0) {
-				WPGV_Gift_Voucher_Activity::record($id, 'transaction', -$balance, 'Voucher used completely.');
+				WPGV_Gift_Voucher_Activity::record($id, 'transaction', -$balance, 'Gift card used completely.');
 			}
 		}
 
@@ -307,7 +305,7 @@ if (!class_exists('WPGV_Voucher_List')) :
 			));
 			if ($updated) {
 				$amount = $wpdb->get_var($wpdb->prepare("SELECT amount FROM `{$wpdb->prefix}giftvouchers_list` WHERE `id` = %d", $id));
-				WPGV_Gift_Voucher_Activity::record($id, 'transaction', $amount, 'Voucher payment received.');
+				WPGV_Gift_Voucher_Activity::record($id, 'transaction', $amount, 'Gift card payment received.');
 			}
 		}
 
@@ -330,15 +328,15 @@ if (!class_exists('WPGV_Voucher_List')) :
 			$headers .= 'From: ' . $setting_options->sender_name . ' <' . $setting_options->sender_email . '>' . "\r\n";
 			$headers .= 'Reply-to: ' . $setting_options->sender_name . ' <' . $setting_options->sender_email . '>' . "\r\n";
 
-			$emailsubject = get_option('wpgv_emailsubject') ? get_option('wpgv_emailsubject') : 'Order Confirmation - Your Order with {company_name} (Voucher Order No: {order_number} ) has been successfully placed!';
+			$emailsubject = get_option('wpgv_emailsubject') ? get_option('wpgv_emailsubject') : 'Order Confirmation - Your Order with {company_name} (Gift Card Order No: {order_number} ) has been successfully placed!';
 			if (isset($_GET['per_invoice']) && absint($_GET['per_invoice']) == 1) {
-				$emailbody = get_option('wpgv_emailbodyperinvoice') ? get_option('wpgv_emailbodyperinvoice') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the voucher from {pdf_link}.</p><p>You will pay us directly into bank. Our bank details are below:</p><p><strong>Account Number: </strong>XXXXXXXXXXXX<br /><strong>Bank Code: </strong>XXXXXXXX</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+				$emailbody = get_option('wpgv_emailbodyperinvoice') ? get_option('wpgv_emailbodyperinvoice') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the gift card from {pdf_link}.</p><p>You will pay us directly into bank. Our bank details are below:</p><p><strong>Account Number: </strong>XXXXXXXXXXXX<br /><strong>Bank Code: </strong>XXXXXXXX</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
 			} else {
-				$emailbody = get_option('wpgv_emailbody') ? get_option('wpgv_emailbody') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the voucher from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+				$emailbody = get_option('wpgv_emailbody') ? get_option('wpgv_emailbody') : '<p>Dear <strong>{customer_name}</strong>,</p><p>Order successfully placed.</p><p>We are pleased to confirm your order no {order_number}</p><p>Thank you for shopping with <strong>{company_name}</strong>!</p><p>You can download the gift card from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
 			}
 
-			$recipientemailsubject = get_option('wpgv_recipientemailsubject') ? get_option('wpgv_recipientemailsubject') : 'Gift Voucher - Your have received voucher from {company_name}';
-			$recipientemailbody = get_option('wpgv_recipientemailbody') ? get_option('wpgv_recipientemailbody') : '<p>Dear <strong>{recipient_name}</strong>,</p><p>You have received gift voucher from <strong>{customer_name}</strong>.</p><p>You can download the voucher from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
+			$recipientemailsubject = get_option('wpgv_recipientemailsubject') ? get_option('wpgv_recipientemailsubject') : 'Gift Card - You have received a gift card from {company_name}';
+			$recipientemailbody = get_option('wpgv_recipientemailbody') ? get_option('wpgv_recipientemailbody') : '<p>Dear <strong>{recipient_name}</strong>,</p><p>You have received a gift card from <strong>{customer_name}</strong>.</p><p>You can download the gift card from {pdf_link}.</p><p>- For any clarifications please feel free to email us at {sender_email}.</p><p><strong>Warm Regards, <br /></strong> <strong>{company_name}<br />{website_url}</strong></p>';
 
 			// The recipient gets the voucher, like on the payment success page. Nothing goes out
 			// when the buyer bought it for themselves (the buyer mail below has it) or it ships by post.
@@ -433,113 +431,99 @@ if (!class_exists('WPGV_Voucher_List')) :
 		public function no_items()
 		{
 			if (self::is_items_view()) {
-				esc_html_e('No purchased gift items yet.', 'gift-voucher');
+				esc_html_e('No purchased gift cards yet.', 'gift-voucher');
 				return;
 			}
 
 			if (self::is_woocommerce_view()) {
-				esc_html_e('No WooCommerce gift voucher orders yet.', 'gift-voucher');
+				esc_html_e('No WooCommerce gift card orders yet.', 'gift-voucher');
 				return;
 			}
 
-			esc_html_e('No purchased voucher codes yet.', 'gift-voucher');
+			esc_html_e('No purchased gift card codes yet.', 'gift-voucher');
 		}
 
 		/**
-		 * Render a column when no column specific method exist.
-		 *
-		 * @param array $item
-		 * @param string $column_id
-		 *
-		 * @return mixed
-		 */
-		public function column_default($item, $column_id)
-		{
-			switch ($column_id) {
-				case 'couponcode':
-				case 'voucheradd_time':
-				case 'voucher_info':
-					return $item[$column_id];
-				case 'buyer_info':
-					return $item[$column_id];
-				case 'mark_used':
-					return $item[$column_id];
-				case 'receipt':
-					return $item[$column_id];
-				default:
-					return print_r($item, true); //Show the whole array for troubleshooting purposes
-			}
-		}
-
-		/**
-		 *  Associative array of columns
+		 * The columns, as in Gift Cards Pro: every cell is drawn by its own column_ method.
 		 *
 		 * @return array
 		 */
 		function get_columns()
 		{
-			$columns = array(
-				'cb'              => '<input type="checkbox" />',
-				'id'              => esc_html__('Order id', 'gift-voucher'),
-				'type'            => esc_html__('Type', 'gift-voucher'),
-				'couponcode'      => esc_html__('Voucher Code', 'gift-voucher'),
-				'voucher_info'    => esc_html__('Voucher Information', 'gift-voucher'),
-				'buyer_info'      => esc_html__('Buyer\'s Information', 'gift-voucher'),
-				'action'          => esc_html__('Action', 'gift-voucher'),
-				'receipt'         => esc_html__('Voucher', 'gift-voucher'),
-				'voucheradd_time' => esc_html__('Order Date', 'gift-voucher'),
+			return array(
+				'cb'         => '<input type="checkbox" />',
+				'id'         => esc_html__('Order', 'gift-voucher'),
+				'couponcode' => esc_html__('Gift card', 'gift-voucher'),
+				'people'     => esc_html__('Buyer & recipient', 'gift-voucher'),
+				'payment'    => esc_html__('Payment', 'gift-voucher'),
+				'action'     => esc_html__('Actions', 'gift-voucher'),
 			);
-
-			return $columns;
 		}
 
-
-		/**
-		 * Which flow the order came through.
-		 */
-		function column_type($item)
+		/** The search in the address, to keep it in the links of the list. */
+		private static function get_search_args()
 		{
-			return esc_html(wpgv_order_type_label(wpgv_order_display_type($item)));
+			$args = array();
+			foreach (array('search', 'voucher_code') as $key) {
+				$value = isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : '';
+				if ($value !== '') {
+					$args[$key] = rawurlencode($value);
+				}
+			}
+
+			return $args;
 		}
 
 		/**
-		 * The Type dropdown above the table.
+		 * A way back to all orders for a link to one kind of order.
 		 *
-		 * Only on the merged view. The WooCommerce tab holds one type, so a filter
-		 * there would be a control that cannot change anything.
+		 * Every order is a gift card, so the list has no type filter. Links of older versions
+		 * (?wpgv_type= and ?items=1) still narrow it, and this says so.
 		 */
 		protected function extra_tablenav($which)
 		{
-			if ($which !== 'top' || self::is_woocommerce_view()) {
+			if ($which !== 'top' || self::is_woocommerce_view() || (self::get_chosen_order_type() === '' && !self::is_items_view())) {
 				return;
 			}
 
-			$chosen = self::get_chosen_order_type();
+			printf(
+				'<div class="alignleft actions wpgv-payment-filters"><a class="wpgv-filter-chip" href="%s">%s</a></div>',
+				esc_url(add_query_arg(array('page' => 'vouchers-lists') + self::get_search_args(), admin_url('admin.php'))),
+				esc_html__('Show all orders', 'gift-voucher')
+			);
+		}
 
-			// ?items=1 is the old tab link; show it selected rather than letting the
-			// dropdown claim nothing is filtered while the list is filtered.
-			if ($chosen === '' && self::is_items_view()) {
-				$chosen = 'items';
+		/** "Showing 1-20 of 57" and numbered pages. */
+		protected function pagination($which)
+		{
+			$total = (int) $this->get_pagination_arg('total_items');
+			$per_page = max(1, (int) $this->get_pagination_arg('per_page'));
+			$pages = (int) $this->get_pagination_arg('total_pages');
+			if ($pages <= 1) {
+				return;
 			}
 
-			echo '<div class="alignleft actions">';
-			echo '<label class="screen-reader-text" for="wpgv_type">'
-				. esc_html__('Filter by type', 'gift-voucher') . '</label>';
-			echo '<select name="wpgv_type" id="wpgv_type">';
-			echo '<option value="">' . esc_html__('All types', 'gift-voucher') . '</option>';
+			$current = $this->get_pagenum();
+			$links = paginate_links(array(
+				'base'      => add_query_arg('paged', '%#%', self::get_admin_page_url('vouchers-lists', self::get_search_args())),
+				'format'    => '',
+				'current'   => $current,
+				'total'     => $pages,
+				'prev_text' => __('&laquo; Previous', 'gift-voucher'),
+				'next_text' => __('Next &raquo;', 'gift-voucher'),
+			));
+			$summary = sprintf(
+				/* translators: 1: first order on the page, 2: last order on the page, 3: all orders */
+				__('Showing %1$d–%2$d of %3$d', 'gift-voucher'),
+				($current - 1) * $per_page + 1,
+				min($current * $per_page, $total),
+				$total
+			);
 
-			foreach (array('vouchers', 'templates', 'items') as $type) {
-				printf(
-					'<option value="%s"%s>%s</option>',
-					esc_attr($type),
-					selected($chosen, $type, false),
-					esc_html(wpgv_order_type_label($type))
-				);
-			}
-
-			echo '</select>';
-			submit_button(__('Filter', 'gift-voucher'), '', 'filter_action', false);
-			echo '</div>';
+			echo '<div class="tablenav-pages wpgv-voucher-pagination">'
+				. '<span class="wpgv-voucher-pagination__summary">' . esc_html($summary) . '</span>'
+				. '<span class="wpgv-voucher-pagination__links">' . wp_kses_post($links) . '</span>'
+				. '</div>';
 		}
 
 
@@ -553,13 +537,31 @@ if (!class_exists('WPGV_Voucher_List')) :
 		function column_cb($item)
 		{
 			return sprintf(
-				'<input type="checkbox" name="voucher_code[]" value="%s" />',
-				sanitize_text_field(esc_attr($item['id']))
+				'<input type="checkbox" name="voucher_code[]" value="%1$s" aria-label="%2$s" />',
+				esc_attr(absint($item['id'])),
+				/* translators: %d: order number */
+				esc_attr(sprintf(__('Select order %d', 'gift-voucher'), absint($item['id'])))
 			);
 		}
 
+		/** Link that changes an order; process_bulk_action() checks the nonce it carries. */
+		public static function get_action_url($action, $id, $back_to_details = false)
+		{
+			return self::get_admin_page_url('vouchers-lists', array(
+				'action'    => $action,
+				'voucher'   => absint($id),
+				'_wpdelete' => wp_create_nonce($action . '_voucher'),
+			) + ($back_to_details ? array('wpgv_back' => 'details') : array()));
+		}
+
+		/** A small button that copies $text (admin-orders.js). */
+		public static function get_copy_button_html($text, $label)
+		{
+			return '<button type="button" class="wpgv-vd__copy wpgv-vd__copy--small" data-wpgv-copy="' . esc_attr($text) . '" title="' . esc_attr($label) . '" aria-label="' . esc_attr($label) . '"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span></button>';
+		}
+
 		/**
-		 * Method for name column
+		 * Order: number, date, status, and the buttons to open or delete it.
 		 *
 		 * @param array $item an array of DB data
 		 *
@@ -567,49 +569,86 @@ if (!class_exists('WPGV_Voucher_List')) :
 		 */
 		function column_id($item)
 		{
-			$gift_voucher = new WPGV_Gift_Voucher($item['couponcode']);
-			$title = '<strong>' . esc_attr($item['id']) . '</strong>';
-			$delete = wp_create_nonce('delete_voucher');
-			$form = '';
-			$actions = [
-				'order_detail' => sprintf(
-					'<a href="%s">%s</a>',
-					esc_url(self::get_admin_page_url('view-voucher-details', array(
-						'action' => 'view_voucher',
-						'voucher_id' => absint($item['id']),
-					))),
-					esc_html(__('View Details', 'gift-voucher'))
-				),
-				'delete' => sprintf(
-					'<a class="" href="%s">%s</a>',
-					esc_url(self::get_admin_page_url('vouchers-lists', array(
-						'action' => 'delete',
-						'voucher' => absint($item['id']),
-						'_wpdelete' => $delete,
-					))),
-					esc_html(__('Delete Voucher', 'gift-voucher'))
-				),
-			];
-			$actions = $this->row_actions($actions);
-			$arr = array(
-				'div' => array(
-					'class' => array(),
-				),
-				'span' => array(
-					'class' => array(),
-				),
-				'a' => array(
-					'href' => array(),
-				),
-				'strong' => array(),
+			$id = absint($item['id']);
+			$paid = $item['payment_status'] === 'Paid';
+			$time = strtotime((string) $item['voucheradd_time']);
+
+			$html = '<strong class="wpgv-order-id">' . esc_html($id) . '</strong>';
+			if ($time) {
+				$html .= '<span class="wpgv-order-date"><abbr title="' . esc_attr(gmdate('Y/m/d H:i:s a', $time)) . '">'
+					. esc_html(gmdate(get_option('wpgv_expiry_date_format') ?: 'd.m.Y', $time)) . '</abbr></span>';
+			}
+
+			$html .= '<div class="wpgv-order-status-pills">'
+				. '<span class="wpgv-status-badge wpgv-status-badge-' . ($paid ? 'paid' : 'not-paid') . '">' . esc_html(wpgv_payment_status_label($item['payment_status'])) . '</span>';
+			if ($paid || $item['status'] !== 'unused') {
+				$html .= $item['status'] === 'unused'
+					? '<span class="wpgv-status-badge wpgv-status-badge-unused">' . esc_html__('Unused', 'gift-voucher') . '</span>'
+					: '<span class="wpgv-status-badge wpgv-status-badge-used">' . esc_html__('Used', 'gift-voucher') . '</span>';
+			}
+			$html .= '</div>';
+
+			// Shown only on a phone, where WordPress hides the other columns until the row is opened.
+			$html .= '<div class="wpgv-order-summary"><strong>' . esc_html($item['couponcode']) . '</strong><br>'
+				. esc_html($item['from_name']) . ($item['buying_for'] !== 'yourself' && $item['to_name'] !== '' ? ' &rarr; ' . esc_html($item['to_name']) : '')
+				. ' &middot; ' . esc_html(wpgv_price_format($item['amount'])) . '</div>';
+
+			$view = self::get_admin_page_url('view-voucher-details', array('action' => 'view_voucher', 'voucher_id' => $id));
+			$question = sprintf(
+				/* translators: 1: order number, 2: voucher code */
+				__('Delete order #%1$s (gift card %2$s)? This cannot be undone.', 'gift-voucher'),
+				$id,
+				$item['couponcode']
 			);
-			// echo $form;
-			// echo wp_kses_post_post($actions, $arr);
-			return $title . wp_kses_post($actions, $arr) . $form;
+
+			return $html . '<div class="wpgv-order-actions">'
+				. '<a href="' . esc_url($view) . '" class="wpgv-order-action" title="' . esc_attr__('View Details', 'gift-voucher') . '" aria-label="' . esc_attr__('View Details', 'gift-voucher') . '"><span class="dashicons dashicons-visibility" aria-hidden="true"></span></a>'
+				. '<a href="' . esc_url(self::get_action_url('delete', $id)) . '" class="wpgv-order-action wpgv-order-action--delete" title="' . esc_attr__('Delete Gift Card', 'gift-voucher') . '" aria-label="' . esc_attr__('Delete Gift Card', 'gift-voucher') . '" data-wpgv-confirm="' . esc_attr($question) . '"><span class="dashicons dashicons-trash" aria-hidden="true"></span></a>'
+				. '</div>';
+		}
+
+		/** Expiry in one line, marked when it is near (30 days or less) or past. */
+		public static function get_expiry_html($item)
+		{
+			$value = trim((string) $item['expiry']);
+			if ($value === '') {
+				return '';
+			}
+
+			$format = get_option('wpgv_expiry_date_format') ?: 'd.m.Y';
+			$date = DateTimeImmutable::createFromFormat('!' . $format, $value, wp_timezone());
+			$state = '';
+			if (!$date || $date->format($format) !== $value) {
+				// "No Expiry", or a date in a format used earlier: shown as it is stored.
+				/* translators: %s: expiry date */
+				$text = preg_match('/\d/', $value) ? sprintf(__('Expires %s', 'gift-voucher'), $value) : $value;
+			} else {
+				$days = (int) (new DateTimeImmutable('today', wp_timezone()))->diff($date)->format('%r%a');
+				if ($days < 0) {
+					$state = 'past';
+					/* translators: %s: expiry date */
+					$text = sprintf(__('Expired %s', 'gift-voucher'), $value);
+				} elseif ($days === 0) {
+					$state = 'soon';
+					$text = __('Expires today', 'gift-voucher');
+				} elseif ($days <= 30) {
+					$state = 'soon';
+					/* translators: 1: expiry date, 2: number of days */
+					$text = sprintf(_n('Expires %1$s · in %2$d day', 'Expires %1$s · in %2$d days', $days, 'gift-voucher'), $value, $days);
+				} else {
+					/* translators: %s: expiry date */
+					$text = sprintf(__('Expires %s', 'gift-voucher'), $value);
+				}
+			}
+
+			// A used or unpaid voucher no longer counts down, so its date is not colored.
+			$live = $item['payment_status'] === 'Paid' && $item['status'] === 'unused';
+
+			return '<div class="wpgv-ol-expiry' . ($live && $state !== '' ? ' is-' . $state : '') . '"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>' . esc_html($text) . '</div>';
 		}
 
 		/**
-		 * Method for name column
+		 * Gift card: code, balance and expiry.
 		 *
 		 * @param array $item an array of DB data
 		 *
@@ -617,148 +656,182 @@ if (!class_exists('WPGV_Voucher_List')) :
 		 */
 		function column_couponcode($item)
 		{
-			$gift_voucher = new WPGV_Gift_Voucher($item['couponcode']);
-			$couponcode = '<strong style="white-space:nowrap">' . esc_attr($item['couponcode']) . '</strong>';
-			$remainingbalance = '';
+			$html = '<div class="wpgv-ol-code"><strong>' . esc_html($item['couponcode']) . '</strong>'
+				. self::get_copy_button_html($item['couponcode'], __('Copy the gift card code', 'gift-voucher')) . '</div>';
 
-			if ($item['payment_status'] == 'Paid') {
+			if ($item['payment_status'] === 'Paid') {
+				$gift_voucher = new WPGV_Gift_Voucher($item['couponcode']);
 				// SUM() comes back as a DECIMAL string such as "150.000000"; print it as a number.
-				$remainingbalance = __('Remaining Balance:', 'gift-voucher') . ' ' . wpgv_price_format((float) $gift_voucher->get_balance());
+				$balance = (float) $gift_voucher->get_balance();
+				$amount = (float) $item['amount'];
+				$share = $amount > 0 ? max(0, min(100, (int) round($balance / $amount * 100))) : 0;
+				$html .= '<div class="wpgv-ol-balance">'
+					. sprintf(
+						/* translators: 1: remaining balance, 2: voucher value */
+						esc_html__('%1$s left of %2$s', 'gift-voucher'),
+						'<strong class="wpgv-order-balance">' . esc_html(wpgv_price_format($balance)) . '</strong>',
+						esc_html(wpgv_price_format($item['amount']))
+					)
+					. '<span class="wpgv-ol-meter" aria-hidden="true"><span style="width:' . $share . '%"></span></span></div>';
+			} else {
+				$html .= '<div class="wpgv-ol-balance is-unpaid">'
+					/* translators: %s: voucher value */
+					. esc_html(sprintf(__('%s · not paid yet', 'gift-voucher'), wpgv_price_format($item['amount']))) . '</div>';
 			}
 
-			return $couponcode . $remainingbalance;
+			return $html . self::get_expiry_html($item);
+		}
+
+		/** Name and email of one person. */
+		private static function get_person_html($label, $name, $email, $is_recipient = false)
+		{
+			return '<div class="wpgv-ol-person' . ($is_recipient ? ' wpgv-ol-person--to' : '') . '">'
+				. ($is_recipient ? '<span class="wpgv-ol-person__arrow" aria-hidden="true">&rarr;</span>' : '')
+				. '<span class="screen-reader-text">' . esc_html($label) . ': </span>'
+				. ($name !== '' ? '<span class="wpgv-ol-person__name">' . esc_html($name) . '</span>' : '')
+				. ($email !== '' ? '<span class="wpgv-ol-person__email" title="' . esc_attr($email) . '">' . esc_html($email) . '</span>' : '')
+				. '</div>';
+		}
+
+		/** One line under the people: an icon and the text, in full on hover. */
+		private static function get_meta_line_html($icon, $text)
+		{
+			return '<li title="' . esc_attr($text) . '"><span class="dashicons ' . esc_attr($icon) . '" aria-hidden="true"></span><span class="wpgv-ol-meta__text">' . esc_html($text) . '</span></li>';
 		}
 
 		/**
-		 * Method for voucher information
+		 * Buyer & recipient: who bought it, who gets it and how, and the message.
 		 *
 		 * @param array $item an array of DB data
 		 *
 		 * @return string
 		 */
-		function column_voucher_info($item)
+		function column_people($item)
 		{
-			global $wpdb;
-			$table_name = $wpdb->prefix . 'giftvouchers_setting';
-			$options = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d", 1));
-?>
-			<table style="width: 100%;">
-				<tr>
-					<th width="40%;" style="font-weight:bold;"><?php echo esc_html__('Buying For', 'gift-voucher'); ?>:</th>
-					<td width="60%;"><?php echo ($item['buying_for'] == 'yourself') ? esc_html__('Yourself', 'gift-voucher') : esc_html__('Someone Else', 'gift-voucher'); ?></td>
-				</tr>
-				<tr>
-					<th width="40%;" style="font-weight:bold;"><?php echo esc_html__('Buyer Name', 'gift-voucher'); ?>:</th>
-					<td width="60%;"><?php echo esc_html($item['from_name']); ?></td>
-				</tr>
-				<?php if ($item['buying_for'] != 'yourself') { ?>
-					<tr>
-						<th width="40%;" style="font-weight:bold;"><?php echo esc_html__('Recipient Name', 'gift-voucher'); ?>:</th>
-						<td width="60%;"><?php echo esc_html($item['to_name']); ?></td>
-					</tr>
-				<?php } ?>
-				<tr>
-					<th width="22%;" style="font-weight:bold;"><?php echo esc_html__('Voucher Value', 'gift-voucher'); ?>:</th>
-					<td width="60%;"><?php echo esc_html(wpgv_price_format($item['amount'])); ?></td>
-				</tr>
-				<tr>
-					<th width="22%;" style="font-weight:bold;"><?php echo esc_html__('Total Payable Amount', 'gift-voucher'); ?>:</th>
-					<td width="77%;"><?php echo esc_html(get_post_meta($item['id'], 'wpgv_total_payable_amount', true)); ?></td>
-				</tr>
-				<tr>
-					<th width="22%;" style="font-weight:bold;"><?php echo esc_html__('Message', 'gift-voucher'); ?>:</th>
-					<td width="77%;"><?php echo esc_html($item['message']); ?></td>
-				</tr>
-			</table>
-		<?php
+			$by_post = $item['shipping_type'] !== 'shipping_as_email';
+			$is_gift = $item['buying_for'] !== 'yourself';
+			$buyer_email = trim((string) $item['email']);
+			$to_name = $is_gift ? trim((string) $item['to_name']) : '';
+			$to_email = $by_post ? '' : trim((string) $item['shipping_email']);
+			// Bought for themselves and sent to their own address: nobody else to show.
+			if (!$is_gift && strcasecmp($to_email, $buyer_email) === 0) {
+				$to_email = '';
+			}
+
+			$html = self::get_person_html(__('Buyer', 'gift-voucher'), trim((string) $item['from_name']), $buyer_email);
+			if ($to_name !== '' || $to_email !== '') {
+				$html .= self::get_person_html(__('Recipient', 'gift-voucher'), $to_name, $to_email, true);
+			}
+
+			if ($by_post) {
+				$address = implode(', ', array_filter(array(
+					trim($item['firstname'] . ' ' . $item['lastname']),
+					trim((string) $item['address']),
+					trim((string) $item['postcode']),
+				)));
+				/* translators: %s: postal address */
+				$text = $address !== '' ? sprintf(__('By post: %s', 'gift-voucher'), $address) : __('By post', 'gift-voucher');
+				if (trim((string) $item['shipping_method']) !== '') {
+					$text .= ' · ' . trim((string) $item['shipping_method']);
+				}
+				$lines = self::get_meta_line_html('dashicons-location', $text);
+			} else {
+				$lines = self::get_meta_line_html('dashicons-email', __('By email', 'gift-voucher'));
+			}
+			if (trim((string) $item['message']) !== '') {
+				$lines .= self::get_meta_line_html('dashicons-format-quote', trim((string) $item['message']));
+			}
+
+			return $html . '<ul class="wpgv-ol-meta">' . $lines . '</ul>';
 		}
 
+		/**
+		 * How an order was paid.
+		 *
+		 * @param array $item an array of DB data
+		 *
+		 * @return array{method: string, reference: string, test: bool}
+		 */
+		public static function get_payment_info($item)
+		{
+			$labels = array(
+				'Paypal' => 'PayPal',
+				'admin'  => __('Manual order (admin)', 'gift-voucher'),
+			);
+			$method = (string) $item['pay_method'];
+			$reference = '';
+			$mode = '';
+			if ($method === 'Stripe') {
+				$reference = (string) get_post_meta($item['id'], 'wpgv_stripe_session_key', true);
+				$mode = (string) get_post_meta($item['id'], 'wpgv_stripe_mode_for_transaction', true);
+			} elseif ($method === 'Paypal') {
+				$reference = (string) get_post_meta($item['id'], 'wpgv_paypal_payment_key', true);
+				$mode = (string) get_post_meta($item['id'], 'wpgv_paypal_mode_for_transaction', true);
+			}
 
+			return array(
+				'method'    => isset($labels[$method]) ? $labels[$method] : ($method !== '' ? $method : '–'),
+				'reference' => $reference,
+				// Stripe orders keep the publishable key (pk_test_...), PayPal orders the word "Testmode".
+				'test'      => stripos($mode, 'test') !== false,
+			);
+		}
 
 		/**
-		 * Method for buyer information
+		 * Payment: method, total and the reference at the payment provider.
 		 *
 		 * @param array $item an array of DB data
 		 *
 		 * @return string
 		 */
-		function column_buyer_info($item)
+		function column_payment($item)
 		{
-		?>
-			<table style="width: 100%;">
-				<tr>
-					<th width="45%;" style="font-weight:bold;"><?php echo esc_html__('Shipping', 'gift-voucher') ?>:</th>
-					<td width="55%;"><?php echo ($item['shipping_type'] == 'shipping_as_email') ? esc_html__('Shipping as Email', 'gift-voucher') : esc_html__('Shipping as Post', 'gift-voucher'); ?></td>
-				</tr>
-				<?php if ($item['shipping_type'] == 'shipping_as_email') : ?>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Recipient Email', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['shipping_email']); ?></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Buyer Email', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['email']); ?></td>
-					</tr>
-				<?php else : ?>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Name', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['firstname']) . ' ' . esc_html($item['lastname']); ?></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Buyer Email', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['email']); ?></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Address', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['address']); ?></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Postcode', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['postcode']); ?></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Shipping Method', 'gift-voucher') ?>:</th>
-						<td><?php echo esc_html($item['shipping_method']); ?></td>
-					</tr>
-				<?php endif; ?>
-				<tr>
-					<th style="font-weight:bold;"><?php echo esc_html__('Payment Method', 'gift-voucher') ?>:</th>
-					<td><?php echo esc_html($item['pay_method']); ?></td>
-				</tr>
-				<?php if ($item['pay_method'] == 'Stripe' && esc_html(get_post_meta($item['id'], 'wpgv_stripe_session_key', true))) { ?>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Stripe Session ID', 'gift-voucher') ?>:</th>
-						<td><span style="width: 150px; display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="<?php echo esc_html(get_post_meta($item['id'], 'wpgv_stripe_session_key', true)) ?>"><?php echo esc_html(get_post_meta($item['id'], 'wpgv_stripe_session_key', true)) ?></span></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('Stripe Publishable Key', 'gift-voucher') ?>:</th>
-						<td><span style="width: 150px; display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="<?php echo esc_html(get_post_meta($item['id'], 'wpgv_stripe_mode_for_transaction', true)) ?>"><?php echo esc_html(get_post_meta($item['id'], 'wpgv_stripe_mode_for_transaction', true)) ?></span></td>
-					</tr>
-				<?php } elseif ($item['pay_method'] == 'Paypal' && esc_html(get_post_meta($item['id'], 'wpgv_paypal_payment_key', true))) { ?>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('PayPal PaymentID', 'gift-voucher') ?>:</th>
-						<td><span style="width: 150px; display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="<?php echo esc_html(get_post_meta($item['id'], 'wpgv_paypal_payment_key', true)) ?>"><?php echo esc_html(get_post_meta($item['id'], 'wpgv_paypal_payment_key', true)) ?></span></td>
-					</tr>
-					<tr>
-						<th style="font-weight:bold;"><?php echo esc_html__('PayPal Mode', 'gift-voucher') ?>:</th>
-						<td><span style="width: 150px; display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="<?php echo esc_html(get_post_meta($item['id'], 'wpgv_paypal_mode_for_transaction', true)) ?>"><?php echo esc_html(get_post_meta($item['id'], 'wpgv_paypal_mode_for_transaction', true)) ?></span></td>
-					</tr>
-				<?php } ?>
-				<tr>
-					<th style="font-weight:bold;"><?php echo esc_html__('Payment Status', 'gift-voucher') ?>:</th>
-					<td><?php echo esc_html(wpgv_payment_status_label($item['payment_status'])); ?></td>
-				</tr>
-				<tr>
-					<th style="font-weight:bold;"><?php echo esc_html__('Expiry', 'gift-voucher') ?>:</th>
-					<td><abbr title="<?php echo esc_attr($item['expiry']); ?>"><?php echo esc_html($item['expiry']); ?></abbr></td>
-				</tr>
-			</table>
-		<?php
+			$payment = self::get_payment_info($item);
+			$html = '<div class="wpgv-ol-pay"><span class="wpgv-ol-pay__method">' . esc_html($payment['method']) . '</span>'
+				. ($payment['test'] ? '<span class="wpgv-ol-tag" title="' . esc_attr__('Paid in test mode: no real money was moved.', 'gift-voucher') . '">' . esc_html__('Test', 'gift-voucher') . '</span>' : '')
+				. '</div>';
+
+			$total = (string) get_post_meta($item['id'], 'wpgv_total_payable_amount', true);
+			$html .= '<div class="wpgv-ol-total">' . esc_html($total !== '' ? $total : wpgv_price_format($item['amount'])) . '</div>';
+
+			if ($payment['reference'] !== '') {
+				$html .= '<div class="wpgv-ol-ref"><span class="wpgv-ol-ref__text" title="' . esc_attr($payment['reference']) . '">' . esc_html($payment['reference']) . '</span>'
+					. self::get_copy_button_html($payment['reference'], __('Copy the payment reference', 'gift-voucher')) . '</div>';
+			}
+
+			return $html;
 		}
 
+		/** A link in the Actions column that changes the order or sends its emails. */
+		private static function get_action_button_html($action, $id, $icon, $label, $question = '')
+		{
+			return '<a class="wpgv-ol-btn wpgv-ol-btn--' . esc_attr($action) . '" href="' . esc_url(self::get_action_url($action, $id)) . '"'
+				. ($question !== '' ? ' data-wpgv-confirm="' . esc_attr($question) . '"' : '')
+				. '><span class="dashicons ' . esc_attr($icon) . '" aria-hidden="true"></span>' . esc_html($label) . '</a>';
+		}
 
 		/**
-		 * Method for mark as used link
+		 * Regenerate PDF (admin-script.js): gift cards are drawn in the browser, vouchers and items on the server.
+		 *
+		 * @param array $item an array of DB data
+		 *
+		 * @return array{class?: string, nonce?: string} Empty when the PDF of the order cannot be made again.
+		 */
+		public static function get_regenerate_info($item)
+		{
+			$template_info = function_exists('wpgv_get_voucher_template_kind') ? wpgv_get_voucher_template_kind((object) $item) : array('kind' => 'unknown');
+			if ($template_info['kind'] === 'modern') {
+				return array('class' => 'wpgv-regen-pdf', 'nonce' => wp_create_nonce('wpgv_regen_modern_pdf_' . $item['id']));
+			}
+			if (in_array($template_info['kind'], array('standard_list', 'standard_grid'), true)) {
+				return array('class' => 'wpgv-regen-standard-pdf', 'nonce' => wp_create_nonce('wpgv_regen_standard_pdf_' . $item['id']));
+			}
+
+			return array();
+		}
+
+		/**
+		 * Actions: the buttons of the order, then its PDF files.
 		 *
 		 * @param array $item an array of DB data
 		 *
@@ -766,154 +839,53 @@ if (!class_exists('WPGV_Voucher_List')) :
 		 */
 		function column_action($item)
 		{
+			$id = absint($item['id']);
+			$paid = $item['payment_status'] === 'Paid';
+			$html = '';
 
-			$used = wp_create_nonce('used_voucher');
+			if (!$paid) {
+				/* translators: %s: order number */
+				$question = sprintf(__('Mark order #%s as paid? Do this only when the money has arrived.', 'gift-voucher'), $id);
+				$html .= self::get_action_button_html('paid', $id, 'dashicons-money-alt', __('Mark as Paid', 'gift-voucher'), $question);
+			}
 			if ($item['status'] == 'unused') {
-				$actions = array(
-					'used' => sprintf(
-						'<a class="used" href="%s">%s</a>',
-						esc_url(self::get_admin_page_url('vouchers-lists', array(
-							'action' => 'used',
-							'voucher' => absint($item['id']),
-							'_wpdelete' => $used,
-						))),
-						esc_html(__('Mark as Used', 'gift-voucher'))
-					),
-				);
-				$mark_used = $this->row_actions($actions, true);
-			} else {
-				$mark_used = '<span class="vused">' . __('Voucher Used', 'gift-voucher') . '</span>';
+				/* translators: %s: voucher code */
+				$question = sprintf(__('Mark gift card %s as used? Its remaining balance is set to 0.', 'gift-voucher'), $item['couponcode']);
+				$html .= self::get_action_button_html('used', $id, 'dashicons-saved', __('Mark as Used', 'gift-voucher'), $question);
 			}
-			$paid_nonce = wp_create_nonce('mail_voucher');
-			$paid = wp_create_nonce('paid_voucher');
-			if ($item['payment_status'] != 'Paid') {
-				$actions = array(
-					'paid' => sprintf(
-						'<a class="paid" href="%s">%s</a>',
-						esc_url(self::get_admin_page_url('vouchers-lists', array(
-							'action' => 'paid',
-							'voucher' => absint($item['id']),
-							'_wpdelete' => $paid,
-						))),
-						esc_html(__('Mark as Paid', 'gift-voucher'))
-					)
-				);
-				$mark_paid = $this->row_actions($actions, true);
-				$send_mail = '';
-			} else {
-				$mark_paid = '<span class="vpaid">' . __('Paid', 'gift-voucher') . '</span>';
-				$actions = array(
-					'paid' => sprintf(
-						'<a href="?page=%s&action=%s&voucher=%s&_wpdelete=%s">%s</a>',
-						esc_attr($_REQUEST['page']) . (self::is_items_view() ? '&items=1' : (self::is_woocommerce_view() ? '&woocommerce=1' : '')),
-						'mail',
-						absint($item['id']),
-						$paid_nonce, // Nonce đúng action
-						__('Send Mail', 'gift-voucher')
-					)
-				);
-				$send_mail = $this->row_actions($actions, true);
-			}
+			if ($paid) {
+				$html .= self::get_action_button_html('mail', $id, 'dashicons-email-alt', __('Send Mail', 'gift-voucher'));
 
-			// Regenerate PDF button (modern and standard orders)
-			$regenerate_pdf_btn = '';
-			$template_info = array('kind' => 'unknown', 'template_id' => 0);
-			if (function_exists('wpgv_get_voucher_template_kind')) {
-				$template_info = wpgv_get_voucher_template_kind((object) $item);
-			}
-			$is_modern_order = ($template_info['kind'] === 'modern');
-			$is_standard_order = in_array($template_info['kind'], array('standard_list', 'standard_grid'), true);
-
-			if ($item['payment_status'] === 'Paid' && $is_modern_order) {
-				$regen_nonce = wp_create_nonce('wpgv_regen_modern_pdf_' . $item['id']);
-				$regenerate_pdf_btn = '<div style="margin-top:4px;">'
-					. '<button type="button" class="button button-small wpgv-regen-pdf-btn" '
-					. 'data-voucher-id="' . absint($item['id']) . '" '
-					. 'data-nonce="' . esc_attr($regen_nonce) . '" '
-					. 'style="background:#f7b600;color:#000;border-radius:unset;border:none;">'
-					. esc_html__('Regenerate PDF', 'gift-voucher')
-					. '</button>'
-					. '<span class="wpgv-regen-pdf-msg" style="display:none;margin-left:6px;font-size:12px;"></span>'
-					. '</div>';
-			} elseif ($item['payment_status'] === 'Paid' && $is_standard_order) {
-				$regen_nonce = wp_create_nonce('wpgv_regen_standard_pdf_' . $item['id']);
-				$regenerate_pdf_btn = '<div style="margin-top:4px;">'
-					. '<button type="button" class="button button-small wpgv-regen-standard-pdf-btn" '
-					. 'data-voucher-id="' . absint($item['id']) . '" '
-					. 'data-nonce="' . esc_attr($regen_nonce) . '" '
-					. 'style="background:#f7b600;color:#000;border-radius:unset;border:none;">'
-					. esc_html__('Regenerate PDF', 'gift-voucher')
-					. '</button>'
-					. '<span class="wpgv-regen-standard-pdf-msg" style="display:none;margin-left:6px;font-size:12px;"></span>'
-					. '</div>';
-			}
-
-			$arr = array(
-				'div' => array(
-					'class' => array(),
-					'style' => array(),
-				),
-				'span' => array(
-					'class' => array(),
-					'style' => array(),
-				),
-				'a' => array(
-					'href' => array(),
-					'class' => array(),
-				),
-				'button' => array(
-					'type' => array(),
-					'class' => array(),
-					'data-voucher-id' => array(),
-					'data-nonce' => array(),
-					'style' => array(),
-				),
-				'strong' => array(),
-			);
-			return wp_kses_post($mark_used, $arr) . wp_kses_post($send_mail, $arr) . wp_kses_post($mark_paid, $arr) . wp_kses_post($regenerate_pdf_btn, $arr);
-		}
-
-		/**
-		 * Method for create receipt
-		 *
-		 * @param array $item an array of DB data
-		 *
-		 * @return string
-		 */
-		function column_voucheradd_time($item)
-		{
-		?>
-			<abbr title="<?php echo esc_attr(gmdate('Y/m/d H:i:s a', strtotime($item['voucheradd_time']))); ?>">
-				<?php echo esc_html(gmdate('Y/m/d', strtotime($item['voucheradd_time']))); ?>
-			</abbr>
-
-			<?php
-		}
-
-
-		/**
-		 * Method for create receipt
-		 *
-		 * @param array $item an array of DB data
-		 *
-		 * @return string
-		 */
-		function column_receipt($item)
-		{
-			$pdf_url = wpgv_get_voucher_pdf_url(isset($item['voucherpdf_link']) ? $item['voucherpdf_link'] : '');
-			if ($pdf_url === '') {
-				return '';
-			}
-
-			$voucher = '<a href="' . esc_url($pdf_url) . '" title="click to show voucher" target="_blank" rel="noopener noreferrer"><img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/pdf.png') . '"></a>';
-
-			if ($item['payment_status'] == 'Paid') {
-				$receipt_url = wpgv_get_voucher_pdf_url(isset($item['voucherpdf_link']) ? $item['voucherpdf_link'] : '', '-receipt');
-				if ($receipt_url !== '') {
-					$voucher .= '<br><a href="' . esc_url($receipt_url) . '" title="click to show order receipt" target="_blank" rel="noopener noreferrer"><img src="' . esc_url(WPGIFT__PLUGIN_URL . '/assets/img/pdf.png') . '"></a>';
+				$regenerate = self::get_regenerate_info($item);
+				if ($regenerate) {
+					$html .= '<div class="wpgv-ol-regen">'
+						. '<button type="button" class="wpgv-ol-btn wpgv-ol-btn--pdf ' . $regenerate['class'] . '-btn" data-voucher-id="' . esc_attr($id) . '" data-nonce="' . esc_attr($regenerate['nonce']) . '">'
+						. esc_html__('Regenerate PDF', 'gift-voucher') . '</button>'
+						. '<span class="' . $regenerate['class'] . '-msg wpgv-action-inline-msg" role="status" style="display:none;"></span></div>';
 				}
 			}
-			return $voucher;
+
+			return '<div class="wpgv-ol-actions">' . $html . '</div>' . self::get_pdf_links_html($item);
+		}
+
+		/** The PDF files of the order: the voucher and, once paid, the receipt. */
+		private static function get_pdf_links_html($item)
+		{
+			$file = isset($item['voucherpdf_link']) ? $item['voucherpdf_link'] : '';
+			$links = array(__('Gift card', 'gift-voucher') => wpgv_get_voucher_pdf_url($file));
+			if ($links[__('Gift card', 'gift-voucher')] === '') {
+				return '';
+			}
+			if ($item['payment_status'] == 'Paid') {
+				$links[__('Receipt', 'gift-voucher')] = wpgv_get_voucher_pdf_url($file, '-receipt');
+			}
+
+			$html = '';
+			foreach (array_filter($links) as $label => $url) {
+				$html .= '<a class="wpgv-ol-pdf" href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-pdf" aria-hidden="true"></span>' . esc_html($label) . '</a>';
+			}
+
+			return '<div class="wpgv-ol-pdfs">' . $html . '</div>';
 		}
 
 		/**
@@ -959,6 +931,52 @@ if (!class_exists('WPGV_Voucher_List')) :
 			$this->items = self::get_vouchers($per_page, $current_page);
 		}
 
+		/** What a button in the list just did; process_bulk_action() names it in the address. */
+		public static function action_notice()
+		{
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only: which message to show.
+			$done = isset($_GET['wpgv_done']) ? sanitize_key(wp_unslash($_GET['wpgv_done'])) : '';
+			$id = isset($_GET['wpgv_order']) ? absint(wp_unslash($_GET['wpgv_order'])) : 0;
+			$count = isset($_GET['wpgv_count']) ? absint(wp_unslash($_GET['wpgv_count'])) : 0;
+			// phpcs:enable
+			$notices = array(
+				/* translators: %s: order number */
+				'mail'        => __('The emails for order #%s were sent.', 'gift-voucher'),
+				/* translators: %s: order number */
+				'mail_failed' => __('The email for order #%s could not be sent. Please check the mail settings of your site.', 'gift-voucher'),
+				/* translators: %s: order number */
+				'paid'        => __('Order #%s is marked as paid.', 'gift-voucher'),
+				/* translators: %s: order number */
+				'used'        => __('The gift card of order #%s is marked as used.', 'gift-voucher'),
+				/* translators: %s: order number */
+				'delete'      => __('Order #%s was deleted.', 'gift-voucher'),
+				/* translators: %s: order number */
+				'pdf'         => __('The PDF of order #%s was created again.', 'gift-voucher'),
+			);
+			$bulk_notices = array(
+				/* translators: %s: number of orders */
+				'bulk-paid'   => _n('%s order is marked as paid.', '%s orders are marked as paid.', $count, 'gift-voucher'),
+				/* translators: %s: number of orders */
+				'bulk-used'   => _n('%s gift card is marked as used.', '%s gift cards are marked as used.', $count, 'gift-voucher'),
+				/* translators: %s: number of orders */
+				'bulk-delete' => _n('%s order was deleted.', '%s orders were deleted.', $count, 'gift-voucher'),
+			);
+			if ($id && isset($notices[$done])) {
+				$text = sprintf($notices[$done], $id);
+			} elseif ($count && isset($bulk_notices[$done])) {
+				$text = sprintf($bulk_notices[$done], number_format_i18n($count));
+			} else {
+				return;
+			}
+			echo '<div class="notice notice-' . ('mail_failed' === $done ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($text) . '</p></div>';
+		}
+
+		/** WordPress takes these out of the address, so a reload or the next page does not repeat the message. */
+		public static function removable_query_args($args)
+		{
+			return array_merge($args, array('wpgv_done', 'wpgv_order', 'wpgv_count'));
+		}
+
 		/**
 		 * Handles data for mark as used the bulk action
 		 */
@@ -975,8 +993,10 @@ if (!class_exists('WPGV_Voucher_List')) :
 				// 'Paid', which credits a spendable balance.
 				check_admin_referer('bulk-' . $this->_args['plural']);
 
+				$count = 0;
 				if (!empty($_REQUEST['voucher_code']) && is_array($_REQUEST['voucher_code'])) {
 					$voucher_codes = array_map('absint', wp_unslash($_REQUEST['voucher_code']));
+					$count = count($voucher_codes);
 					foreach ($voucher_codes as $voucher_code) {
 						if ('bulk-used' === $action) {
 							self::used_voucher($voucher_code);
@@ -987,7 +1007,10 @@ if (!class_exists('WPGV_Voucher_List')) :
 						}
 					}
 				}
-				wp_safe_redirect(esc_url_raw(self::get_admin_page_url('vouchers-lists')));
+				wp_safe_redirect(esc_url_raw(self::get_admin_page_url('vouchers-lists', $count ? array(
+					'wpgv_done'  => $action,
+					'wpgv_count' => $count,
+				) : array())));
 				exit;
 			}
 			if (in_array($action, ['used', 'paid', 'mail', 'delete'], true)) {
@@ -1003,10 +1026,28 @@ if (!class_exists('WPGV_Voucher_List')) :
 					} elseif ('paid' === $action) {
 						self::paid_voucher($voucher_id);
 					} elseif ('mail' === $action) {
-						self::send_mail($voucher_id);
+						$mail_sent = self::send_mail($voucher_id);
 					} elseif ('delete' === $action) {
 						self::delete_voucher($voucher_id);
 					}
+
+					$done = 'mail' === $action && !$mail_sent ? 'mail_failed' : $action;
+
+					// The links on the order details page lead back to that order.
+					if ('delete' !== $action && isset($_GET['wpgv_back']) && 'details' === $_GET['wpgv_back']) {
+						wp_safe_redirect(esc_url_raw(self::get_admin_page_url('view-voucher-details', array(
+							'action'       => 'view_voucher',
+							'voucher_id'   => $voucher_id,
+							'wpgv_updated' => $done,
+						))));
+						exit;
+					}
+
+					wp_safe_redirect(esc_url_raw(self::get_admin_page_url('vouchers-lists', array(
+						'wpgv_done'  => $done,
+						'wpgv_order' => $voucher_id,
+					))));
+					exit;
 				}
 
 				wp_safe_redirect(esc_url_raw(self::get_admin_page_url('vouchers-lists')));
@@ -1041,5 +1082,7 @@ if (!class_exists('WPGV_Voucher_List')) :
 			}
 		}
 	}
+
+	add_filter('removable_query_args', array('WPGV_Voucher_List', 'removable_query_args'));
 
 endif;

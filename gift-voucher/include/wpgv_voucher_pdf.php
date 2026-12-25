@@ -62,7 +62,7 @@ function wpgv__doajax_voucher_pdf_save_func()
 	// A template that is switched off or not published any more can not be ordered,
 	// even by a form that was opened before the change.
 	if (!WPGV_Template_Repository::is_orderable($template)) {
-		wp_send_json_error(array('message' => __('This voucher is no longer available.', 'gift-voucher')));
+		wp_send_json_error(array('message' => __('This gift card is no longer available.', 'gift-voucher')));
 	}
 
 	// A template with a price set in admin sells at that price: the value the
@@ -170,7 +170,7 @@ function wpgv__doajax_voucher_pdf_save_func()
 			));
 			break;
 		default:
-			$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid voucher style selected.', 'gift-voucher'));
+			$pdf = new WP_Error('wpgv_pdf_invalid_style', __('Invalid gift card style selected.', 'gift-voucher'));
 			break;
 	}
 
@@ -217,7 +217,7 @@ function wpgv__doajax_voucher_pdf_save_func()
 		'style' => $voucher_style,
 	));
 	$order_key = wpgv_create_voucher_order_key($lastid);
-	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Voucher ordered by ' . $for . ', Message: ' . $message);
+	WPGV_Gift_Voucher_Activity::record($lastid, 'create', '', 'Gift card ordered by ' . $for . ', Message: ' . $message);
 
 	$total_value = $pay_value + $shipping_charges + $wpgv_add_extra_charges;
 

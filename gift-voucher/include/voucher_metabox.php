@@ -166,14 +166,14 @@ if (! class_exists('WPGV_Voucher_Taxonomy_Image')) {
 // Add the voucher Meta Boxes
 function wpgv_add_voucher_metaboxes()
 {
-  add_meta_box('wpgv_voucher_amount', __('Item Details', 'gift-voucher'), 'wpgv_voucher_amount', 'wpgv_voucher_product', 'normal', 'default');
+  add_meta_box('wpgv_voucher_amount', __('Gift Card Details', 'gift-voucher'), 'wpgv_voucher_amount', 'wpgv_voucher_product', 'normal', 'default');
 
   // Registered unconditionally on the unified type, not only when the post is
   // already an item. Gating on wpgv_is_item() meant a brand new post - which has
   // no kind yet - never got this box, so gift items could not be created at all.
   // The Gift Card Data box hides it when the selected Type is not Gift Item.
   if (wpgv_unified_cpt_enabled()) {
-    add_meta_box('wpgv_voucher_amount', __('Item Details', 'gift-voucher'), 'wpgv_voucher_amount', 'voucher_template', 'normal', 'default');
+    add_meta_box('wpgv_voucher_amount', __('Gift Card Details', 'gift-voucher'), 'wpgv_voucher_amount', 'voucher_template', 'normal', 'default');
   }
 }
 add_action('add_meta_boxes', 'wpgv_add_voucher_metaboxes');
@@ -189,109 +189,24 @@ function wpgv_voucher_amount()
 {
   global $post;
 
-  if (function_exists('wp_enqueue_media')) {
-    wp_enqueue_media();
-  } else {
-    wp_enqueue_style('thickbox');
-    wp_enqueue_script('media-upload');
-    wp_enqueue_script('thickbox');
-  }
-
   // Noncename needed to verify where the data originated
   echo '<input type="hidden" name="voucher_meta_noncename" id="voucher_meta_noncename" value="' . esc_html(wp_create_nonce(plugin_basename(__FILE__))) . '" />';
 
-  // Get the location data if its already been entered
-
-  $description = esc_html(wpgv_item_meta($post->ID, 'description'));
-  $price = esc_html(wpgv_item_meta($post->ID, 'price'));
-  $special_price = esc_html(wpgv_item_meta($post->ID, 'special_price'));
-  $style1_image = esc_html(wpgv_item_meta($post->ID, 'style1_image'));
-  $style2_image = esc_html(wpgv_item_meta($post->ID, 'style2_image'));
-  $style3_image = esc_html(wpgv_item_meta($post->ID, 'style3_image'));
-  // Echo out the field
-  echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="description">' . esc_html__('Description', 'gift-voucher') . ': (20 Words)</label></p>';
-  echo '<textarea name="description" id="description" class="widefat">' . esc_textarea($description) . '</textarea><div class="dt_hr dt_hr-bottom"></div>';
-
-  echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="price">' . esc_html__('Item Price', 'gift-voucher') . ':</label></p>';
-  echo '<input type="number" name="price" id="price" class="widefat" value="' . esc_attr($price) . '" step=".01">';
-  echo '<p class="description">' . esc_html__('Leave empty to let customers enter their own amount. Special Price is then ignored.', 'gift-voucher') . '</p><div class="dt_hr dt_hr-bottom"></div>';
-
-  echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="special_price">' . esc_html__('Item Special Price', 'gift-voucher') . ':</label></p>';
-  echo '<input type="number" name="special_price" id="special_price" class="widefat" value="' . esc_attr($special_price) . '" step=".01"><div class="dt_hr dt_hr-bottom"></div>';
-
-
-  for ($i = 1; $i < 4; $i++) {
-    if (${'style' . $i . '_image'}):
-      $image_attributes = wp_get_attachment_image_src(${'style' . $i . '_image'}, 'voucher-thumb');
-    ?>
-      <script type="text/javascript">
-        jQuery(document).ready(function($) {
-          $('.image_src<?php echo esc_html($i); ?>').attr('src', '<?php echo esc_url($image_attributes[0]); ?>').show();
-          $('.remove_image<?php echo esc_html($i); ?>').show();
-        });
-      </script>
-    <?php
-    endif;
-  }
-
-  $sizearr = array('', '1000px x 760px', '1000px x 1500px', '1000px x 750px');
-  for ($i = 1; $i < 4; $i++) {
-    // Append a short note about supported file formats so admins don't pick WEBP by mistake
-    // Escape the supported-formats string at the point of output so scanners recognise it as escaped.
-    echo '<p class="post-attributes-label-wrapper"><label class="post-attributes-label" for="style' . esc_html($i) . '_image">Image - Style ' . esc_html($i) . ' (Recommended: ' . esc_html($sizearr[$i]) . '). ' . esc_html__('Supported formats: JPG, PNG only.', 'gift-voucher') . '</label></p>';
-    ?>
-    <img class="image_src<?php echo esc_attr($i); ?>" src="" width="100" style="display: none;" />
-    <input class="image_url<?php echo esc_attr($i); ?>" type="hidden" name="style<?php echo esc_attr($i); ?>_image" size="60" value="<?php echo esc_attr(${'style' . $i . '_image'}); ?>">
-    <button type="button" class="upload_image<?php echo esc_attr($i); ?> button"><?php echo esc_html__('Upload Image', 'gift-voucher'); ?></button>
-    <button type="button" class="button button-primary remove_image<?php echo esc_attr($i); ?>" style="display: none;"><?php echo esc_html__('Remove Image', 'gift-voucher'); ?></button><br>
-  <?php } ?>
-  <script>
-    jQuery(document).ready(function($) {
-      <?php for ($i = 1; $i < 4; $i++) { ?>
-        $('.upload_image<?php echo esc_html($i); ?>').on('click', function(e) {
-          e.preventDefault();
-
-          var custom_uploader = wp.media({
-              title: 'Add Voucher Image',
-              button: {
-                text: 'Upload Image'
-              },
-              multiple: false // Set this to true to allow multiple files to be selected
-            })
-            .on('select', function() {
-                  var attachment = custom_uploader.state().get('selection').first().toJSON();
-                  // Client-side validation: only allow JPG/JPEG and PNG images.
-                  var mime = attachment.mime || attachment.mime_type || attachment.type || '';
-                  var url = attachment.url || '';
-                  var allowedMimes = ['image/jpeg', 'image/png'];
-                  var allowedExt = ['jpg', 'jpeg', 'png'];
-                  var ok = false;
-                  if (mime && allowedMimes.indexOf(mime) !== -1) {
-                    ok = true;
-                  } else if (url) {
-                    var parts = url.split('.');
-                    var ext = parts.length ? parts[parts.length - 1].toLowerCase() : '';
-                    if (allowedExt.indexOf(ext) !== -1) ok = true;
-                  }
-                  if (!ok) {
-                    alert('<?php echo esc_js( esc_html__("Only JPG and PNG images are supported for Image - Style. Please choose a JPG or PNG file.", "gift-voucher") ); ?>');
-                    return;
-                  }
-                  $('.image_src<?php echo esc_html($i); ?>').attr('src', attachment.url).show();
-                  $('.image_url<?php echo esc_html($i); ?>').val(attachment.id);
-                  $('.remove_image<?php echo esc_html($i); ?>').show();
-            })
-            .open();
-        });
-        $('.remove_image<?php echo esc_html($i); ?>').on('click', function() {
-          $('.image_src<?php echo esc_html($i); ?>').attr('src', '').hide();
-          $('.image_url<?php echo esc_html($i); ?>').val('');
-          $('.remove_image<?php echo esc_html($i); ?>').hide();
-        });
-      <?php } ?>
-    });
-  </script>
-  <?php
+  wpgv_render_picture_card_fields(array(
+    'prefix'        => '',
+    'description'   => (string) wpgv_item_meta($post->ID, 'description'),
+    'price'         => (string) wpgv_item_meta($post->ID, 'price'),
+    'special_price' => (string) wpgv_item_meta($post->ID, 'special_price'),
+    'labels'        => array(
+      'price'         => __('Price', 'gift-voucher'),
+      'special_price' => __('Special Price', 'gift-voucher'),
+    ),
+    'images'        => array(
+      'style1_image' => (string) wpgv_item_meta($post->ID, 'style1_image'),
+      'style2_image' => (string) wpgv_item_meta($post->ID, 'style2_image'),
+      'style3_image' => (string) wpgv_item_meta($post->ID, 'style3_image'),
+    ),
+  ));
 }
 
 // Save the Metabox Data
@@ -421,9 +336,15 @@ class Template_Voucher
         'template-voucher-lanscape-4.png',
         'template-voucher-lanscape-8.png',
         'template-voucher-lanscape-10.png',
+        'template-voucher-lanscape-16.png',
+        'template-voucher-lanscape-24.png',
+        'template-voucher-lanscape-32.png',
         'template-voucher-portail-1.png',
         'template-voucher-portail-2.png',
         'template-voucher-portail-6.png',
+        'template-voucher-portail-5.png',
+        'template-voucher-portail-14.png',
+        'template-voucher-portail-22.png',
       ),
     ),
     array(
@@ -437,7 +358,7 @@ class Template_Voucher
     ),
     array(
       'id' => 'voucher_expiry_value',
-      'label' => 'Voucher Expiry Value',
+      'label' => 'Gift Card Expiry Value',
       'type' => 'date_expiry',
     ),
   );
@@ -573,7 +494,7 @@ class Template_Voucher
                       esc_attr($db_value),
                       esc_attr($this->default_expiry_days())
                     );
-                    $input .= '<p class="description">' . esc_html__('Number of days. Leave empty to use the Voucher Expiry Value from Settings.', 'gift-voucher') . '</p>';
+                    $input .= '<p class="description">' . esc_html__('Number of days. Leave empty to use the Gift Card Expiry Value from Settings.', 'gift-voucher') . '</p>';
                     break;
                 }
                 $output .= $this->row_format($label, $input);
@@ -675,6 +596,12 @@ class Template_Voucher
                 'template-voucher-portail-1.png'   => __('A Gift For You', 'gift-voucher'),
                 'template-voucher-portail-2.png'   => __('Evergreen', 'gift-voucher'),
                 'template-voucher-portail-6.png'   => __('Red Ribbon', 'gift-voucher'),
+                'template-voucher-lanscape-16.png' => __('Happy Christmas', 'gift-voucher'),
+                'template-voucher-lanscape-24.png' => __('Happy New Year', 'gift-voucher'),
+                'template-voucher-lanscape-32.png' => __('Santa Claus', 'gift-voucher'),
+                'template-voucher-portail-5.png'   => __('Merry Christmas', 'gift-voucher'),
+                'template-voucher-portail-14.png'  => __('Happy New Year', 'gift-voucher'),
+                'template-voucher-portail-22.png'  => __('Santa Claus', 'gift-voucher'),
               );
 
               $groups = array(

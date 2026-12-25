@@ -190,7 +190,7 @@ $single_line_box_padding_top = function ($box) {
         <?php endif; ?>
 
         <?php if (!$hide_price) : ?>
-        <div class="label" style="left: <?php echo intval($layout['price_label']['x']); ?>pt; top: <?php echo intval($layout['price_label']['y']); ?>pt; font-size: <?php echo intval($layout['price_label']['font_size']); ?>pt;"><?php echo esc_html__('Voucher Value', 'gift-voucher'); ?></div>
+        <div class="label" style="left: <?php echo intval($layout['price_label']['x']); ?>pt; top: <?php echo intval($layout['price_label']['y']); ?>pt; font-size: <?php echo intval($layout['price_label']['font_size']); ?>pt;"><?php echo esc_html__('Gift Card Value', 'gift-voucher'); ?></div>
         <div class="box field-box" style="left: <?php echo intval($layout['price_box']['x']); ?>pt; top: <?php echo intval($layout['price_box']['y'] + $box_top_offset); ?>pt; width: <?php echo intval($layout['price_box']['w']); ?>pt; height: <?php echo intval($layout['price_box']['h']); ?>pt; font-size: <?php echo intval($layout['price_box']['font_size']); ?>pt; padding-top: <?php echo esc_attr(intval($single_line_box_padding_top($layout['price_box']))); ?>pt;"><?php echo esc_html($currency); ?></div>
         <?php endif; ?>
 

@@ -1,0 +1,155 @@
+/* The Add Order page: the panel form with a sticky summary of Manual Order in Gift Cards Pro 5.7.1
+   (.wpgv-mo), kept rule for rule so that both plugins look the same. */
+#wpwrap { background: var(--wpgv-soft); }
+.wpgv-mo { max-width: 100%; }
+.wpgv-mo__head { margin: 8px 0 16px; }
+.wpgv-mo .wpgv-mo__title { margin: 0 0 4px; padding: 0; font-size: 22px; line-height: 1.3; color: var(--wpgv-text, #1e2f57); }
+.wpgv-mo__intro { margin: 0; max-width: 760px; color: var(--wpgv-text-muted, #637493); }
+
+.wpgv-mo__grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.wpgv-mo__main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.wpgv-mo__side { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px); min-width: 0; }
+.wpgv-mo__panel { margin: 0; padding: 18px 20px; background: #fff; border: 1px solid var(--wpgv-border, #d7dfef); border-radius: 12px; }
+.wpgv-mo__panel h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; color: var(--wpgv-text, #1e2f57); }
+.wpgv-mo__num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--wpgv-accent-tint, #eef3ff); color: var(--wpgv-accent, #2c4bd9); font-size: 12px; font-weight: 700; }
+.wpgv-mo__empty { max-width: 640px; }
+.wpgv-mo__empty p { margin: 0 0 12px; }
+
+/* Card picker */
+.wpgv-mo [hidden] { display: none; }
+.wpgv-mo__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.wpgv-mo__search { position: relative; flex: 1 1 220px; max-width: 340px; }
+.wpgv-mo__search .dashicons { position: absolute; top: 10px; left: 10px; width: 18px; height: 18px; color: var(--wpgv-text-muted, #637493); font-size: 18px; pointer-events: none; }
+.wpgv-mo .wpgv-mo__search input { width: 100%; height: 38px; min-height: 38px; margin: 0; padding: 0 10px 0 36px; border: 1px solid var(--wpgv-border-input, #c3c4c7); border-radius: 8px; background: #fff; }
+.wpgv-mo .wpgv-mo__filters select { width: auto; min-width: 130px; height: 38px; min-height: 38px; margin: 0; padding: 0 28px 0 10px; border: 1px solid var(--wpgv-border-input, #c3c4c7); border-radius: 8px; }
+.wpgv-mo__orientation { display: inline-flex; overflow: hidden; border: 1px solid var(--wpgv-border-input, #c3c4c7); border-radius: 8px; }
+.wpgv-mo__orientation button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border: 0; border-left: 1px solid var(--wpgv-border, #d7dfef); background: #fff; color: var(--wpgv-text, #1e2f57); font: inherit; cursor: pointer; }
+.wpgv-mo__orientation button:first-child { border-left: 0; }
+.wpgv-mo__orientation button span { color: var(--wpgv-text-muted, #637493); }
+.wpgv-mo__orientation button:hover { background: var(--wpgv-surface-soft, #f6f8fd); }
+.wpgv-mo__orientation button:focus-visible { outline: 2px solid var(--wpgv-accent, #2c4bd9); outline-offset: -2px; }
+.wpgv-mo__orientation button[aria-pressed="true"] { background: var(--wpgv-accent-tint, #eef3ff); color: var(--wpgv-accent, #2c4bd9); font-weight: 600; }
+.wpgv-mo__orientation button[aria-pressed="true"] span { color: inherit; }
+.wpgv-mo__shape { flex: none; box-sizing: border-box; width: 15px; height: 10px; border: 1.5px solid currentColor; border-radius: 2px; }
+.wpgv-mo__shape--portrait { width: 10px; height: 15px; }
+.wpgv-mo__count { margin-left: auto; color: var(--wpgv-text-muted, #637493); white-space: nowrap; }
+.wpgv-mo__no-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; padding: 40px 16px; border: 1px dashed #b8c3d9; border-radius: 12px; }
+.wpgv-mo__no-cards strong { flex: 1 0 100%; color: var(--wpgv-text, #1e2f57); font-size: 14px; text-align: center; }
+
+/* About two rows and a half, then the list scrolls, so step 2 stays close. The padding keeps
+   the ring and shadow of a card clear of the scroll box. */
+.wpgv-mo__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; max-height: 600px; margin: 0 -10px; padding: 6px 10px 16px; overflow-y: auto; scrollbar-width: thin; border-radius: 12px; }
+.wpgv-mo__cards.is-invalid { outline: 2px solid #d63638; outline-offset: -1px; }
+.wpgv-mo__card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--wpgv-border, #d7dfef); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .08); cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.wpgv-mo__card:hover { border-color: #b9c4dc; box-shadow: 0 6px 18px rgba(16, 24, 40, .08); }
+.wpgv-mo__card input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.wpgv-mo__card:has(input:focus-visible) { outline: 2px solid var(--wpgv-accent, #2c4bd9); outline-offset: 2px; }
+.wpgv-mo__card.is-selected { border-color: var(--wpgv-accent, #2c4bd9); background: var(--wpgv-accent-tint, #eef3ff); box-shadow: 0 0 0 3px rgba(44, 75, 217, .35), 0 6px 18px rgba(16, 24, 40, .08); }
+/* The whole card on a blurred copy of itself, as in the shop's grid view. */
+.wpgv-mo__card-image { position: relative; display: block; flex: none; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--wpgv-border, #d7dfef); background: #eff2f8; }
+.wpgv-mo__card-image img { position: relative; display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 14px; object-fit: contain; transition: transform .25s ease; }
+.wpgv-mo__card:hover .wpgv-mo__card-image img { transform: scale(1.03); }
+.wpgv-mo__card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 10px 12px 0; color: var(--wpgv-text, #1e2f57); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.wpgv-mo__card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin: auto 12px 0; padding: 4px 0 10px; }
+.wpgv-mo__card-kind { color: var(--wpgv-text-muted, #637493); font-size: 12px; line-height: 1.5; }
+.wpgv-mo__card-price { color: var(--wpgv-text, #1e2f57); font-size: 12px; font-weight: 600; }
+.wpgv-mo__tick { position: absolute; top: 12px; right: 12px; box-sizing: border-box; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: rgba(29, 45, 75, .28); color: transparent; font-size: 20px; line-height: 24px; }
+.wpgv-mo__card.is-selected .wpgv-mo__tick { border-color: var(--wpgv-accent, #2c4bd9); background: var(--wpgv-accent, #2c4bd9); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .wpgv-mo__card, .wpgv-mo__card-image img { transition: none; } }
+
+/* Fields */
+.wpgv-mo__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.wpgv-mo__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wpgv-mo__field[hidden] { display: none; }
+.wpgv-mo__field--wide { grid-column: 1 / -1; }
+.wpgv-mo .wpgv-mo__sub { margin: 4px 0 -4px; padding-top: 10px; border-top: 1px solid var(--wpgv-border-soft, #e6ebf5); font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--wpgv-text-muted, #637493); }
+.wpgv-mo__fields > .wpgv-mo__field:first-child .wpgv-mo__sub { padding-top: 0; border-top: 0; }
+.wpgv-mo__field > label, .wpgv-mo__label { font-weight: 600; color: var(--wpgv-text, #1e2f57); }
+.wpgv-mo__req { color: var(--wpgv-danger, #b32d2e); }
+.wpgv-mo__optional { font-weight: 400; color: var(--wpgv-text-muted, #637493); }
+.wpgv-mo__field input[type="text"], .wpgv-mo__field input[type="email"], .wpgv-mo__field input[type="tel"],
+.wpgv-mo__field input[type="number"], .wpgv-mo__field textarea,
+.wpgv-mo__field input[type="date"], .wpgv-mo .wpgv-mo__field select { width: 100%; max-width: none; min-height: 40px; padding: 6px 10px; border: 1px solid var(--wpgv-border-input, #c3c4c7); border-radius: 6px; box-sizing: border-box; }
+/* One height: WordPress gives a select and a date field a taller line than a text field. */
+.wpgv-mo .wpgv-mo__field input:not([type="radio"]):not([type="checkbox"]), .wpgv-mo .wpgv-mo__field select { height: 40px; line-height: 26px; }
+.wpgv-mo__field textarea { min-height: 80px; resize: vertical; }
+.wpgv-mo__field .is-invalid { border-color: #d63638; box-shadow: 0 0 0 1px #d63638; }
+.wpgv-mo__error { margin: 0; color: var(--wpgv-danger, #b32d2e); font-size: 12px; }
+.wpgv-mo__error[hidden] { display: none; }
+.wpgv-mo__field .description, .wpgv-mo__send .description { margin: 0; color: var(--wpgv-text-muted, #637493); font-size: 12px; }
+.wpgv-mo__counter { align-self: flex-end; color: var(--wpgv-text-muted, #637493); font-size: 12px; }
+.wpgv-mo__static { display: flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; padding: 0 10px; border: 1px dashed var(--wpgv-border, #d7dfef); border-radius: 6px; background: var(--wpgv-surface-soft, #f6f8fc); color: var(--wpgv-text, #1e2f57); }
+
+/* Value with the currency inside the field */
+.wpgv-mo__money { position: relative; }
+.wpgv-mo__currency { position: absolute; top: 50%; transform: translateY(-50%); color: var(--wpgv-text-muted, #637493); font-weight: 600; pointer-events: none; }
+.wpgv-mo__money--left .wpgv-mo__currency { left: 12px; }
+.wpgv-mo__money--right .wpgv-mo__currency { right: 12px; }
+.wpgv-mo__money--left input[type="number"] { padding-left: 34px; }
+.wpgv-mo__money--right input[type="number"] { padding-right: 34px; }
+
+/* Segmented choices (buying for, delivery) */
+.wpgv-mo__segmented { display: inline-flex; flex-wrap: wrap; margin: 0 0 14px; padding: 3px; border: 1px solid var(--wpgv-border, #d7dfef); border-radius: 8px; background: var(--wpgv-surface-soft, #f6f8fc); }
+.wpgv-mo__field .wpgv-mo__segmented { margin: 0; align-self: flex-start; }
+.wpgv-mo__segmented label { position: relative; margin: 0; cursor: pointer; }
+.wpgv-mo__segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.wpgv-mo__segmented label > span { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 6px; color: var(--wpgv-text-muted, #637493); font-weight: 600; }
+.wpgv-mo__segmented label.is-checked > span { background: #fff; color: var(--wpgv-text, #1e2f57); border: 1px solid #c9d6fb; }
+.wpgv-mo__segmented label:focus-within > span { outline: 2px solid var(--wpgv-accent, #2c4bd9); outline-offset: 1px; }
+.wpgv-mo__segmented .dashicons { width: 16px; height: 16px; font-size: 16px; }
+
+/* Summary */
+.wpgv-mo__summary-card { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.wpgv-mo__summary-preview { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 160px; padding: 10px; border: 1px solid var(--wpgv-border-soft, #e6ebf5); border-radius: 10px; background: #f6f7f9; box-sizing: border-box; }
+.wpgv-mo__summary-card.is-empty .wpgv-mo__backdrop { display: none; }
+.wpgv-mo__summary-preview img { position: relative; display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.wpgv-mo__summary-preview img[hidden], .wpgv-mo__summary-empty[hidden], .wpgv-mo__summary-info[hidden], .wpgv-mo__summary-line[hidden] { display: none; }
+.wpgv-mo__summary-card.is-empty .wpgv-mo__summary-preview { padding: 0; border-style: dashed; border-color: #b8c3d9; background: #fafbfc; }
+.wpgv-mo__summary-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; padding: 12px; border: 0; border-radius: 10px; background: none; color: var(--wpgv-text-muted, #637493); font-size: 12px; cursor: pointer; }
+.wpgv-mo__summary-empty strong { color: var(--wpgv-text, #1e2f57); font-size: 14px; }
+.wpgv-mo__summary-empty:hover strong, .wpgv-mo__summary-empty:focus-visible strong { color: var(--wpgv-accent, #2c4bd9); }
+.wpgv-mo__summary-empty:focus-visible { outline: 2px solid var(--wpgv-accent, #2c4bd9); outline-offset: 2px; }
+.wpgv-mo__summary-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wpgv-mo__preview.button { align-self: flex-start; margin-top: 6px; border-color: #c9d6fb; border-radius: 8px; background: #fff; color: var(--wpgv-accent, #2c4bd9); }
+.wpgv-mo__preview[hidden] { display: none; }
+.wpgv-mo__summary-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.wpgv-mo__summary-head strong { color: var(--wpgv-text, #1e2f57); font-size: 14px; overflow-wrap: anywhere; }
+.wpgv-mo__summary-change.button-link { flex: 0 0 auto; color: var(--wpgv-accent, #2c4bd9); font-size: 13px; text-decoration: none; }
+.wpgv-mo__summary-change.button-link:hover { text-decoration: underline; }
+.wpgv-mo__summary-line { color: var(--wpgv-text-muted, #637493); font-size: 12px; overflow-wrap: anywhere; }
+.wpgv-mo__lines { margin: 0; border-top: 1px solid var(--wpgv-border-soft, #e6ebf5); }
+.wpgv-mo__lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--wpgv-border-soft, #e6ebf5); }
+.wpgv-mo__lines > div[hidden] { display: none; }
+.wpgv-mo__lines dt { color: var(--wpgv-text-muted, #637493); }
+.wpgv-mo__lines dd { margin: 0; color: var(--wpgv-text, #1e2f57); font-weight: 600; text-align: right; white-space: nowrap; }
+.wpgv-mo__lines .wpgv-mo__total dt, .wpgv-mo__lines .wpgv-mo__total dd { font-size: 16px; font-weight: 700; color: var(--wpgv-text, #1e2f57); }
+.wpgv-mo__paid { display: flex; align-items: center; gap: 6px; margin: 12px 0; color: var(--wpgv-success-text, #00632b); font-size: 12px; }
+.wpgv-mo__paid .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.wpgv-mo__send { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--wpgv-border-soft, #e6ebf5); border-radius: 8px; background: var(--wpgv-surface-soft, #f6f8fc); cursor: pointer; }
+.wpgv-mo__send input { margin-top: 2px; }
+.wpgv-mo__send > span { display: flex; flex-direction: column; gap: 2px; }
+.wpgv-mo__form-error { margin: 0 0 12px; }
+.wpgv-mo__form-error[hidden] { display: none; }
+.wpgv-mo .wpgv-mo__submit { width: 100%; min-height: 42px; justify-content: center; font-size: 14px; }
+.wpgv-mo .wpgv-mo__submit.is-busy { opacity: .75; cursor: progress; }
+
+@media (max-width: 1100px) {
+	.wpgv-mo__grid { grid-template-columns: minmax(0, 1fr); }
+	.wpgv-mo__side { position: static; }
+}
+
+@media (max-width: 600px) {
+	.wpgv-mo__fields { grid-template-columns: minmax(0, 1fr); }
+	.wpgv-mo__panel { padding: 14px; }
+	.wpgv-mo__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+	.wpgv-mo__search, .wpgv-mo__orientation { flex: 1 1 100%; max-width: none; }
+	.wpgv-mo__orientation button { flex: 1 1 0; padding: 0 6px; }
+	.wpgv-mo .wpgv-mo__filters select { flex: 1 1 0; min-width: 0; }
+	.wpgv-mo__segmented, .wpgv-mo__field .wpgv-mo__segmented { display: flex; align-self: stretch; }
+	.wpgv-mo__segmented label { flex: 1 1 0; min-width: 0; }
+	.wpgv-mo__segmented label > span { justify-content: center; width: 100%; box-sizing: border-box; padding: 0 8px; white-space: nowrap; }
+}
+
+/* Only here: the select that the cards set. It stays in the form, one pixel large. */
+.wpgv-mo__source { position: relative; }
+.wpgv-mo .wpgv-mo__source.is-replaced select { position: absolute; top: 0; left: 50%; width: 1px; min-width: 0; height: 1px; min-height: 0; padding: 0; border: 0; opacity: 0; }
